@@ -149,28 +149,31 @@
                     <div class="col-span-2 sm:col-span-1">
                         <div class="flex items-center justify-between mb-1.5">
                             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400">Mitra Ekspedisi <span class="text-rose-500">*</span></label>
-                            <span class="text-[11px] text-cyan-600 dark:text-cyan-400 font-medium">{{ count($carriers) }} Mitra</span>
+                            <span class="text-[11px] text-cyan-600 dark:text-cyan-400 font-medium">{{ count($carriers) }} Mitra Tersedia</span>
                         </div>
-                        <select id="carrier_select" name="carrier_id" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('carrier_id') border-rose-400 @enderror">
-                            <option value="">— Pilih Ekspedisi Resmi Global —</option>
-                            @foreach($carriers as $c)
-                                <option value="{{ $c->id }}" {{ old('carrier_id') == $c->id ? 'selected' : '' }}>
-                                    {{ $c->name }} ({{ $c->code }}) — {{ $c->country }}
-                                </option>
-                            @endforeach
-                        </select>
+                        <div class="space-y-1.5">
+                            <input type="text" id="carrier_filter" placeholder="Cari nama ekspedisi, kode, atau negara..." onkeyup="filterCarriers(this.value)" class="w-full px-3 py-1.5 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500">
+                            <select id="carrier_select" name="carrier_id" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('carrier_id') border-rose-400 @enderror" required>
+                                <option value="">— Pilih Ekspedisi Resmi Global —</option>
+                                @foreach($carriers as $c)
+                                    <option value="{{ $c->id }}" data-search="{{ strtolower($c->name . ' ' . $c->code . ' ' . $c->country) }}" {{ old('carrier_id') == $c->id ? 'selected' : '' }}>
+                                        {{ $c->name }} ({{ $c->code }}) — {{ $c->country }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
                         @error('carrier_id')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
                     <div class="col-span-2 sm:col-span-1">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Komoditas Kargo <span class="text-rose-500">*</span></label>
-                        <input type="text" name="cargo_type" value="{{ old('cargo_type', 'Kopi Ekspor Brazil Santos (Specialty Coffee)') }}" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('cargo_type') border-rose-400 @enderror">
+                        <input type="text" name="cargo_type" value="{{ old('cargo_type', 'Kopi Ekspor Brazil Santos (Specialty Coffee)') }}" required class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('cargo_type') border-rose-400 @enderror">
                         @error('cargo_type')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
                     <div class="col-span-2 sm:col-span-1">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Varietas Kopi Brazil Santos</label>
-                        <select name="coffee_variety" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                        <select name="coffee_variety" onchange="calculateEstimates()" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
                             <option value="Kopi Brazil Santos Bourbon Specialty" {{ old('coffee_variety') === 'Kopi Brazil Santos Bourbon Specialty' ? 'selected' : '' }}>Kopi Brazil Santos Bourbon Specialty</option>
                             <option value="Brazil Santos Strictly Soft Fine Cup (SSFC)" {{ old('coffee_variety') === 'Brazil Santos Strictly Soft Fine Cup (SSFC)' ? 'selected' : '' }}>Brazil Santos Strictly Soft Fine Cup (SSFC)</option>
                             <option value="Brazil Santos Yellow Catuai Natural Micro-lot" {{ old('coffee_variety') === 'Brazil Santos Yellow Catuai Natural Micro-lot' ? 'selected' : '' }}>Brazil Santos Yellow Catuai Natural Micro-lot</option>
@@ -180,14 +183,52 @@
                         </select>
                     </div>
 
-                    <div class="col-span-2">
+                    <div class="col-span-2 sm:col-span-1">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Grade / Kualitas Kopi Ekspor</label>
-                        <select name="coffee_grade" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                        <select name="coffee_grade" onchange="calculateEstimates()" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
                             <option value="Specialty Grade 1 (SCA Score 84+)" {{ old('coffee_grade') === 'Specialty Grade 1 (SCA Score 84+)' ? 'selected' : '' }}>Specialty Grade 1 (SCA Score 84+) — Premium Green Beans</option>
                             <option value="Strictly Soft Fine Cup NY 2/3" {{ old('coffee_grade') === 'Strictly Soft Fine Cup NY 2/3' ? 'selected' : '' }}>Strictly Soft Fine Cup NY 2/3 — Export Standard</option>
                             <option value="Exclusive Micro-Lot Nano Batch" {{ old('coffee_grade') === 'Exclusive Micro-Lot Nano Batch' ? 'selected' : '' }}>Exclusive Micro-Lot Nano Batch — Roasted / Green</option>
                             <option value="Commercial Export Grade A" {{ old('coffee_grade') === 'Commercial Export Grade A' ? 'selected' : '' }}>Commercial Export Grade A</option>
                         </select>
+                    </div>
+
+                    {{-- JUMLAH PEMESANAN KOPI (BERAT KG) LANGSUNG DI BAGIAN 2 --}}
+                    <div class="col-span-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                Jumlah Pesanan Biji Kopi (kg) <span class="text-rose-500">*</span>
+                            </label>
+                            <span class="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium">Standar Ekspor Santos (@60 kg / Karung Goni)</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="relative flex-1">
+                                <input type="number" step="10" min="10" name="weight" id="cargo-weight-input" oninput="calculateEstimates()" value="{{ old('weight', 1000) }}" placeholder="1000" required class="w-full px-3 py-2 text-xs font-bold border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('weight') border-rose-400 @enderror">
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">kg</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <button type="button" onclick="setQuickWeight(500)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-cyan-50 hover:text-cyan-600 dark:bg-slate-800 dark:hover:bg-cyan-950/60 dark:text-slate-300 transition-colors">500 kg</button>
+                                <button type="button" onclick="setQuickWeight(1000)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-cyan-50 hover:text-cyan-600 dark:bg-slate-800 dark:hover:bg-cyan-950/60 dark:text-slate-300 transition-colors">1 Ton</button>
+                                <button type="button" onclick="setQuickWeight(3000)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-cyan-50 hover:text-cyan-600 dark:bg-slate-800 dark:hover:bg-cyan-950/60 dark:text-slate-300 transition-colors">3 Ton</button>
+                                <button type="button" onclick="setQuickWeight(5000)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-cyan-50 hover:text-cyan-600 dark:bg-slate-800 dark:hover:bg-cyan-950/60 dark:text-slate-300 transition-colors">5 Ton</button>
+                            </div>
+                        </div>
+                        @error('weight')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
+
+                        <div class="grid grid-cols-3 gap-2 mt-3">
+                            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
+                                <div class="text-[10px] text-slate-400">📦 Total Kemasan:</div>
+                                <div id="stat-bags-display" class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5">17 Karung Goni</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
+                                <div class="text-[10px] text-slate-400">📐 Est. Volume:</div>
+                                <div id="stat-volume-display" class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5">1.60 m³</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-center">
+                                <div class="text-[10px] text-slate-400">💵 Est. Nilai Kargo:</div>
+                                <div id="stat-value-display" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">$15,000 USD</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -337,86 +378,118 @@
                 </div>
             </div>
 
-            {{-- Spesifikasi & Jadwal --}}
-            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-                <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-4 flex items-center gap-2">
-                    <i data-lucide="scale" class="w-4 h-4 text-cyan-500"></i>
-                    5. Spesifikasi & Jadwal
-                </h3>
-                <div class="grid grid-cols-2 gap-4">
+            {{-- 4. JADWAL KEBERANGKATAN & ESTIMASI TIBA (OTOMATIS) --}}
+            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Berat (kg) <span class="text-rose-500">*</span></label>
-                        <input type="number" name="weight" value="{{ old('weight', '1000') }}" step="0.01" min="0.1" placeholder="1000" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                        @error('weight')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <i data-lucide="calendar-clock" class="w-4 h-4 text-cyan-500"></i>
+                            <span>4. Jadwal Keberangkatan & Estimasi Tiba (Otomatis)</span>
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Dihitung otomatis: waktu sortir/packing di gudang Santos + durasi rute pelayaran ke negara tujuan.</p>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Volume (m³) <span class="text-rose-500">*</span></label>
-                        <input type="number" name="volume" value="{{ old('volume', '10') }}" step="0.01" min="0.1" placeholder="10" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                        @error('volume')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Jadwal Keberangkatan <span class="text-rose-500">*</span></label>
-                        <input type="datetime-local" name="expected_departure" value="{{ old('expected_departure', date('Y-m-d\TH:i')) }}" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                        @error('expected_departure')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Estimasi Tiba (ETA) <span class="text-rose-500">*</span></label>
-                        <input type="datetime-local" name="expected_arrival" value="{{ old('expected_arrival', date('Y-m-d\TH:i', strtotime('+14 days'))) }}" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                        @error('expected_arrival')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
-                </div>
-            </div>
-
-            {{-- Detail Barang / Item Pertama (Opsional, Expandable) --}}
-            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-                <button type="button" onclick="toggleItemForm()" class="w-full flex items-center justify-between text-left">
-                    <span class="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
-                        <i data-lucide="boxes" class="w-4 h-4 text-cyan-500"></i>
-                        Detail Item Pertama (Opsional)
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-800 shrink-0">
+                        Otomatis Sistem ✓
                     </span>
-                    <i data-lucide="chevron-down" id="item-chevron" class="w-4 h-4 text-slate-400 transition-transform"></i>
-                </button>
-                <div id="item-form" class="mt-4 grid grid-cols-2 gap-4 hidden">
-                    <div class="col-span-2">
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Nama Item</label>
-                        <input type="text" name="item_name" value="{{ old('item_name', 'Green Coffee Beans 60kg Jute Bag') }}" placeholder="cth. Green Coffee Beans..." class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500">Langkah 1</span>
+                                <span class="text-[9px] font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-1.5 py-0.5 rounded">Order Masuk</span>
+                            </div>
+                            <div id="timeline-order-date" class="text-xs font-bold text-slate-800 dark:text-slate-100">{{ date('d M Y') }}</div>
+                            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                                Pemesanan kargo tercatat ke antrian ekspedisi ekspor Santos Brazil.
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Kode HS</label>
-                        <input type="text" name="hs_code" value="{{ old('hs_code', '0901.11') }}" placeholder="0901.11" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 font-mono">
+                    <div class="p-3 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Langkah 2 (ETD)</span>
+                                <span id="timeline-packing-badge" class="text-[9px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/50 px-1.5 py-0.5 rounded">Packing 2 Hari</span>
+                            </div>
+                            <div id="timeline-departure-display" class="text-xs font-bold text-amber-900 dark:text-amber-200">{{ date('d M Y', strtotime('+2 days')) }}</div>
+                            <div id="timeline-departure-note" class="text-[10px] text-amber-700/90 dark:text-amber-400/90 mt-1 leading-snug">
+                                Sortir mutu SCA, karung goni, & stuffing kontainer Santos.
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Kuantitas Karung/Box</label>
-                        <input type="number" name="item_qty" value="{{ old('item_qty', 540) }}" min="1" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                    </div>
-                    <div class="col-span-2">
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Nilai Deklarasi ($ USD)</label>
-                        <input type="number" name="item_value" value="{{ old('item_value', '185000') }}" step="0.01" min="0" placeholder="0.00" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                    <div class="p-3 rounded-xl border border-cyan-200 dark:border-cyan-900/60 bg-cyan-50/50 dark:bg-cyan-950/20 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-1 mb-1">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">Langkah 3 (ETA)</span>
+                                <span id="timeline-transit-badge" class="text-[9px] font-semibold text-cyan-700 dark:text-cyan-300 bg-cyan-100 dark:bg-cyan-900/50 px-1.5 py-0.5 rounded">~21 Hari</span>
+                            </div>
+                            <div id="timeline-arrival-display" class="text-xs font-bold text-cyan-900 dark:text-cyan-200">{{ date('d M Y', strtotime('+23 days')) }}</div>
+                            <div id="timeline-arrival-note" class="text-[10px] text-cyan-700/90 dark:text-cyan-400/90 mt-1 leading-snug">
+                                Estimasi tiba di pelabuhan tujuan & pengantaran ke alamat.
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <input type="hidden" name="expected_departure" id="expected_departure" value="{{ old('expected_departure', date('Y-m-d', strtotime('+2 days'))) }}">
+                <input type="hidden" name="expected_arrival" id="expected_arrival" value="{{ old('expected_arrival', date('Y-m-d', strtotime('+23 days'))) }}">
+                <input type="hidden" name="volume" id="volume-input" value="{{ old('volume', 1.6) }}">
             </div>
 
-            {{-- Catatan --}}
-            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Catatan Tambahan & Sertifikasi</label>
-                <textarea name="notes" rows="3" placeholder="Informasi sertifikasi ICO, GrainPro lining, instruksi penanganan suhu..." class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">{{ old('notes', 'Kantong GrainPro hermetis. Suhu kontainer dijaga stabil 18-22°C. Pengantaran mobil kurir langsung ke roastery.') }}</textarea>
-            </div>
+            {{-- 5. MANIFEST DOKUMEN EKSPOR & CATATAN PENANGANAN --}}
+            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <i data-lucide="file-check-2" class="w-4 h-4 text-cyan-500"></i>
+                            <span>5. Manifest Dokumen Ekspor & Catatan Penanganan</span>
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Rincian deklarasi bea cukai diterbitkan otomatis mengikuti pilihan biji kopi & berat pesanan.</p>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-200 dark:border-emerald-800 shrink-0">
+                        HS Code 0901.11.00 ✓
+                    </span>
+                </div>
 
-            {{-- Submit --}}
-            <div class="flex items-center gap-3">
-                <button type="submit" class="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-cyan-600 hover:bg-cyan-500 transition-colors shadow-sm flex items-center gap-2">
-                    <i data-lucide="check" class="w-4 h-4"></i>
-                    <span>Simpan Pengiriman Kopi Santos</span>
-                </button>
-                <a href="{{ route('operator.shipments.index') }}" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                    Batal
-                </a>
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block mb-0.5">Komoditas Manifest:</span>
+                            <span id="manifest-item-name-text" class="font-bold text-slate-800 dark:text-slate-200">Kopi Brazil Santos Bourbon Specialty</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block mb-0.5">Klasifikasi Bea Cukai:</span>
+                            <span class="font-mono font-bold text-cyan-600 dark:text-cyan-400">0901.11.00 (Green Coffee)</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block mb-0.5">Satuan Kemasan:</span>
+                            <span id="manifest-qty-text" class="font-bold text-slate-800 dark:text-slate-200">17 Karung Goni (@60 kg)</span>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 block mb-0.5">Deklarasi Nilai Kargo:</span>
+                            <span id="manifest-val-text" class="font-bold text-emerald-600 dark:text-emerald-400">$15,000.00 USD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+                        Instruksi Khusus / Catatan Penanganan Kargo (Opsional)
+                    </label>
+                    <input type="text" name="notes" id="notes" value="{{ old('notes', 'Kantong GrainPro hermetis. Suhu kontainer dijaga stabil 18-22°C.') }}" placeholder="cth. Suhu kontainer dijaga 18-20°C, kelembaban udara < 12%..." class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                </div>
+
+                <input type="hidden" name="item_name" id="item-name-input" value="{{ old('item_name', 'Kopi Brazil Santos (Specialty Coffee)') }}">
+                <input type="hidden" name="hs_code" id="hs-code-input" value="{{ old('hs_code', '0901.11.00') }}">
+                <input type="hidden" name="item_qty" id="item-qty-input" value="{{ old('item_qty', 17) }}">
+                <input type="hidden" name="item_value" id="item-value-input" value="{{ old('item_value', 15000) }}">
             </div>
         </div>
 
-        {{-- RIGHT: Live Map Preview --}}
-        <div class="lg:col-span-2">
-            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden sticky top-6">
+        {{-- RIGHT: Live Map Preview & Ringkasan Biaya --}}
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
                 <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                     <h3 class="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
                         <i data-lucide="map" class="w-4 h-4 text-cyan-500"></i>
@@ -426,9 +499,64 @@
                         Pilih Lokasi
                     </span>
                 </div>
-                <div id="route-map" style="height: 340px; background: #0A1128;"></div>
+                <div id="route-map" style="height: 280px; background: #0A1128;"></div>
                 <div id="route-map-footer" class="px-5 py-3 text-xs text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800">
                     Pilih lokasi asal dan tujuan untuk melihat rute di peta.
+                </div>
+            </div>
+
+            {{-- Kalkulator Tarif & Ringkasan Pemesanan --}}
+            <div class="bg-white dark:bg-[#0A1128] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4 sticky top-6">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Ringkasan &amp; Biaya</h4>
+                    <span id="summary-mode-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                        🚢 Kapal Laut
+                    </span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-500">Basis Tarif Kargo:</span>
+                        <span id="rate-per-kg-text" class="font-mono font-semibold text-slate-700 dark:text-slate-200">$0.35 / kg</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-500">Biaya Penanganan / Port Fee:</span>
+                        <span id="handling-fee-text" class="font-mono font-semibold text-slate-700 dark:text-slate-200">$250.00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-500">Estimasi Waktu Tempuh:</span>
+                        <span id="lead-time-text" class="font-semibold text-cyan-600 dark:text-cyan-400">23 Hari Total</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200 dark:border-slate-700/80 flex justify-between items-center">
+                        <div>
+                            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200">Total Estimasi Biaya</div>
+                            <div class="text-[10px] text-slate-400" id="cost-note-text">Pengiriman kontainer laut ekonomis (Santos Port)</div>
+                        </div>
+                        <span id="total-cost-estimate" class="text-base font-extrabold font-mono text-cyan-600 dark:text-cyan-400">
+                            $600.00
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 text-xs divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+                    <div class="flex justify-between pt-1">
+                        <span>Diinput Oleh</span>
+                        <span class="font-semibold text-slate-800 dark:text-white">{{ auth()->user()->name }} (Operator)</span>
+                    </div>
+                    <div class="flex justify-between pt-2">
+                        <span>Status Awal</span>
+                        <span class="font-bold text-amber-600 dark:text-amber-400">Dipesan (Booked)</span>
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                    <button type="submit" class="w-full py-2.5 px-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl text-xs shadow-sm transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        <span>Simpan Pengiriman Kopi Santos</span>
+                    </button>
+                    <a href="{{ route('operator.shipments.index') }}" class="w-full py-2 px-4 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center">
+                        Batal
+                    </a>
                 </div>
             </div>
         </div>
@@ -643,6 +771,24 @@ function setTransportMode(mode, resetSelections = true) {
             originInput.setAttribute('data-lat', '-23.9610');
             originInput.setAttribute('data-lng', '-46.3020');
         }
+    }
+
+    const summaryPill = document.getElementById('summary-mode-pill');
+    if (summaryPill) {
+        if (mode === 'AIR') {
+            summaryPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300';
+            summaryPill.textContent = '✈️ Pesawat Udara';
+        } else if (mode === 'LAND') {
+            summaryPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+            summaryPill.textContent = '🚚 Mobil / Truk';
+        } else {
+            summaryPill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300';
+            summaryPill.textContent = '🚢 Kapal Laut';
+        }
+    }
+
+    if (typeof calculateEstimates === 'function') {
+        calculateEstimates();
     }
 
     if (window.lucide) {
@@ -1058,5 +1204,125 @@ function toggleItemForm() {
         chevron.style.transform = '';
     }
 }
+function filterCarriers(query) {
+    const select = document.getElementById('carrier_select');
+    if (!select) return;
+    const q = (query || '').toLowerCase().trim();
+    Array.from(select.options).forEach((opt, idx) => {
+        if (idx === 0) return;
+        const txt = (opt.getAttribute('data-search') || opt.textContent || '').toLowerCase();
+        opt.hidden = q !== '' && !txt.includes(q);
+    });
+}
+
+function setQuickWeight(kg) {
+    const input = document.getElementById('cargo-weight-input');
+    if (input) {
+        input.value = kg;
+        calculateEstimates();
+    }
+}
+
+function formatDateIndo(dateObj) {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    const m = months[dateObj.getMonth()];
+    const y = dateObj.getFullYear();
+    return `${d} ${m} ${y}`;
+}
+
+function calculateEstimates() {
+    const weightInput = document.getElementById('cargo-weight-input');
+    const weight = Math.max(1, parseFloat(weightInput ? weightInput.value : 1000) || 1000);
+    const bags = Math.max(1, Math.ceil(weight / 60));
+    const volume = Math.max(0.1, +(weight * 0.0016).toFixed(2));
+
+    const varietySelect = document.querySelector('select[name="coffee_variety"]');
+    const gradeSelect = document.querySelector('select[name="coffee_grade"]');
+    const varietyName = varietySelect ? varietySelect.value : 'Kopi Brazil Santos Bourbon Specialty';
+    const gradeName = gradeSelect ? gradeSelect.value : 'Specialty Grade 1 (SCA Score 84+)';
+
+    let pricePerKg = 15.00;
+    if (gradeName.includes('Micro-Lot')) pricePerKg = 22.50;
+    else if (gradeName.includes('Strictly Soft')) pricePerKg = 12.00;
+    else if (gradeName.includes('Commercial')) pricePerKg = 8.50;
+
+    const totalDeclaredVal = +(weight * pricePerKg).toFixed(2);
+
+    const statBags = document.getElementById('stat-bags-display');
+    const statVol = document.getElementById('stat-volume-display');
+    const statVal = document.getElementById('stat-value-display');
+    if (statBags) statBags.textContent = `${bags} Karung Goni`;
+    if (statVol) statVol.textContent = `${volume.toFixed(2)} m³`;
+    if (statVal) statVal.textContent = `$${totalDeclaredVal.toLocaleString('en-US')} USD`;
+
+    const manifestItemText = document.getElementById('manifest-item-name-text');
+    const manifestQtyText = document.getElementById('manifest-qty-text');
+    const manifestValText = document.getElementById('manifest-val-text');
+    if (manifestItemText) manifestItemText.textContent = varietyName;
+    if (manifestQtyText) manifestQtyText.textContent = `${bags} Karung Goni (@60 kg)`;
+    if (manifestValText) manifestValText.textContent = `$${totalDeclaredVal.toLocaleString('en-US', { minimumFractionDigits: 2 })} USD`;
+
+    const volInput = document.getElementById('volume-input');
+    const qtyInput = document.getElementById('item-qty-input');
+    const valInput = document.getElementById('item-value-input');
+    const nameInput = document.getElementById('item-name-input');
+    if (volInput) volInput.value = volume;
+    if (qtyInput) qtyInput.value = bags;
+    if (valInput) valInput.value = totalDeclaredVal;
+    if (nameInput) nameInput.value = `${varietyName} (${gradeName})`;
+
+    const packingDays = (weight > 5000) ? 4 : ((weight > 2000) ? 3 : 2);
+    const transitDays = (currentMode === 'AIR') ? 3 : (currentMode === 'LAND' ? 2 : 21);
+
+    const today = new Date();
+    const departureDate = new Date();
+    departureDate.setDate(today.getDate() + packingDays);
+    const arrivalDate = new Date(departureDate);
+    arrivalDate.setDate(departureDate.getDate() + transitDays);
+
+    const depHidden = document.getElementById('expected_departure');
+    const arrHidden = document.getElementById('expected_arrival');
+    if (depHidden) depHidden.value = departureDate.toISOString().split('T')[0];
+    if (arrHidden) arrHidden.value = arrivalDate.toISOString().split('T')[0];
+
+    const depDisplay = document.getElementById('timeline-departure-display');
+    const arrDisplay = document.getElementById('timeline-arrival-display');
+    const packingBadge = document.getElementById('timeline-packing-badge');
+    const transitBadge = document.getElementById('timeline-transit-badge');
+    const depNote = document.getElementById('timeline-departure-note');
+
+    if (depDisplay) depDisplay.textContent = formatDateIndo(departureDate);
+    if (arrDisplay) arrDisplay.textContent = formatDateIndo(arrivalDate);
+    if (packingBadge) packingBadge.textContent = `Packing ${packingDays} Hari`;
+    if (transitBadge) transitBadge.textContent = (currentMode === 'AIR') ? 'Penerbangan Kilat ~3 Hari' : (currentMode === 'LAND' ? 'Pengantaran ~2 Hari' : 'Pelayaran Samudra ~21 Hari');
+    if (depNote) {
+        depNote.textContent = (weight > 5000)
+            ? 'Sortir muatan besar (>5 Ton), bagging karung goni, & stuffing kontainer pelabuhan.'
+            : 'Sortir mutu SCA, pengemasan karung goni, & stuffing kontainer di Pelabuhan Santos.';
+    }
+
+    const ratePerKgText = document.getElementById('rate-per-kg-text');
+    const handlingFeeText = document.getElementById('handling-fee-text');
+    const leadTimeText = document.getElementById('lead-time-text');
+    const costNoteText = document.getElementById('cost-note-text');
+    const totalCostEstimate = document.getElementById('total-cost-estimate');
+
+    let ratePerKg = 0.35, handlingFee = 250, leadTime = `${packingDays + transitDays} Hari Total`, note = 'Pengiriman kontainer laut ekonomis (Santos Port)';
+    if (currentMode === 'AIR') {
+        ratePerKg = 2.80; handlingFee = 450; leadTime = `${packingDays + transitDays} Hari (Super Kilat)`; note = 'Pengiriman udara prioritas kilat (GRU Airport)';
+    } else if (currentMode === 'LAND') {
+        ratePerKg = 0.85; handlingFee = 120; leadTime = 'Same-Day / 1 - 2 Hari'; note = 'Pengantaran langsung armada mobil kargo kopi';
+    }
+
+    const totalCost = (weight * ratePerKg) + handlingFee;
+    if (ratePerKgText) ratePerKgText.textContent = `$${ratePerKg.toFixed(2)} / kg`;
+    if (handlingFeeText) handlingFeeText.textContent = `$${handlingFee.toFixed(2)}`;
+    if (leadTimeText) leadTimeText.textContent = leadTime;
+    if (costNoteText) costNoteText.textContent = note;
+    if (totalCostEstimate) totalCostEstimate.textContent = `$${totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+document.addEventListener('DOMContentLoaded', calculateEstimates);
 </script>
 @endpush
