@@ -241,6 +241,11 @@
         }
         .ct-intro-logo { animation: ctIntroFloat 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .ct-intro-bar { animation: ctIntroBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+        /* Skala proporsional ~80% di laptop/desktop agar tampilan 100% browser tidak terlihat terlalu nge-zoom */
+        @media (min-width: 1024px) {
+            html { font-size: 13px; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-[#00C2FF] selection:text-[#060C1E]">
@@ -360,39 +365,39 @@
                 </a>
 
                 {{-- Center Navigation Links (6 Menu Items) --}}
-                <nav class="hidden md:flex items-center gap-1.5 lg:gap-2">
-                    <a href="#beranda" class="nav-link px-4 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition"
+                <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
+                    <a href="#beranda" class="nav-link whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition"
                        style="background: var(--nav-active-bg); color: var(--nav-active-text);">
                         {{ __('Beranda') }}
                     </a>
-                    <a href="#tentang-kami" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#tentang-kami" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Tentang Kami') }}
                     </a>
-                    <a href="#produk" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#produk" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Produk') }}
                     </a>
-                    <a href="#alur-sistem" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#alur-sistem" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Alur Sistem') }}
                     </a>
-                    <a href="#fitur" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#fitur" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Fitur') }}
                     </a>
-                    <a href="#kontak" class="nav-link px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#kontak" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Kontak') }}
                     </a>
                 </nav>
 
                 {{-- Right Controls: Theme Switcher (Clean/Dark) + Language + Masuk / Login --}}
-                <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
                     
                     {{-- Clean / Dark Theme Switcher Button --}}
                     <button id="themeToggleBtn" onclick="toggleTheme()" type="button" 
-                            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition shadow-sm"
+                            class="whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition shadow-sm"
                             style="border-color: var(--nav-border); color: var(--text-heading); background: rgba(255,255,255,0.08);"
                             title="Beralih Tema (Clean / Dark Mode)">
                         <span id="themeToggleIcon" class="text-sm">☀️</span>
@@ -400,7 +405,7 @@
                     </button>
 
                     {{-- Language Toggle (ID / EN) --}}
-                    <div class="flex items-center border rounded-full p-0.5 text-xs" style="border-color: var(--nav-border); background: rgba(255,255,255,0.04);">
+                    <div class="flex items-center border rounded-full p-0.5 text-xs shrink-0" style="border-color: var(--nav-border); background: rgba(255,255,255,0.04);">
                         <a href="{{ route('locale.switch', 'id') }}" 
                            class="px-2 py-0.5 rounded-full transition {{ app()->getLocale() == 'id' ? 'font-bold shadow' : 'opacity-60 hover:opacity-100' }}"
                            style="{{ app()->getLocale() == 'id' ? 'background: var(--brand-cyan); color: var(--btn-primary-text);' : 'color: var(--text-body);' }}">
@@ -423,14 +428,14 @@
                             $roleLabel = $currentUser->isOperator() ? 'Operator' : ($currentUser->isCustomer() ? 'Customer' : 'Admin');
                         @endphp
                         <a href="{{ $targetDashboard }}" 
-                           class="flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full border transition font-semibold text-xs sm:text-sm shadow-md"
+                           class="whitespace-nowrap flex items-center gap-2 px-4 py-1.5 rounded-full border transition font-semibold text-xs lg:text-sm shadow-md"
                            style="border-color: var(--brand-cyan); background: var(--brand-cyan); color: var(--btn-primary-text);">
                             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                             <span>{{ __('Dasbor') }} ({{ $roleLabel }})</span>
                         </a>
                     @else
                         <a href="{{ route('login') }}" 
-                           class="flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full border transition font-semibold text-xs sm:text-sm shadow-sm hover:scale-105"
+                           class="whitespace-nowrap flex items-center gap-2 px-4 py-1.5 rounded-full border transition font-semibold text-xs lg:text-sm shadow-sm hover:scale-105"
                            style="border-color: var(--brand-cyan); color: var(--brand-cyan); background: rgba(255,255,255,0.06);">
                             <i data-lucide="user" class="w-4 h-4"></i>
                             <span>{{ __('Masuk / Login') }}</span>
@@ -474,7 +479,7 @@
                 
                 {{-- Interactive Floating Glass Card: Real-time Shipment Tracking --}}
                 <a href="#alur-sistem"
-                   class="hero-anim-1 hero-track-card group relative w-full max-w-xl sm:max-w-2xl rounded-2xl p-4 sm:p-5 mb-7 flex items-center justify-between gap-4 text-left overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                   class="hero-anim-1 hero-track-card group relative w-full max-w-lg sm:max-w-xl rounded-2xl p-4 sm:p-5 mb-6 flex items-center justify-between gap-4 text-left overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
                     <div class="relative z-10 flex-1 min-w-0">
                         <div class="flex items-center gap-2 mb-1.5">
                             <span class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -515,18 +520,17 @@
                     <div class="hidden sm:block h-[1.5px] w-10 sm:w-14" style="background: linear-gradient(to right, var(--brand-cyan), transparent);"></div>
                 </div>
 
-                {{-- Main Headline --}}
-                <h1 class="hero-anim-3 font-outfit text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight leading-[1.1] mb-5 w-full"
+                {{-- Main Headline: Baris 1 "Ekspor Kopi Spesialti Brasil ke", Baris 2 "Pasar Dunia" --}}
+                <h1 class="hero-anim-3 font-outfit text-3xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.8rem] font-extrabold tracking-tight leading-[1.12] mb-5 w-full"
                     style="color: var(--text-heading)">
-                    {{ __('Ekspor Kopi Spesialti') }} <br class="hidden sm:inline">
-                    {{ __('Brasil ke') }}
+                    <span class="lg:whitespace-nowrap">{{ __('Ekspor Kopi Spesialti Brasil ke') }}</span><br>
                     <span class="italic font-extrabold drop-shadow-[0_0_24px_var(--brand-glow)]" style="color: var(--brand-cyan)">
                         {{ __('Pasar Dunia') }}
                     </span>
                 </h1>
 
                 {{-- Descriptive Paragraph --}}
-                <p class="hero-anim-4 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 max-w-2xl mx-auto font-normal" style="color: var(--text-body)">
+                <p class="hero-anim-4 text-sm sm:text-base leading-relaxed mb-7 max-w-xl mx-auto font-normal" style="color: var(--text-body)">
                     {{ __('CargoTrace adalah platform terpadu untuk pemesanan, pelacakan, dan manajemen pengiriman kopi spesialti dari Brasil secara transparan dan real-time.') }}
                 </p>
 
