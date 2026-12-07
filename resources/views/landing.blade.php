@@ -242,9 +242,9 @@
         .ct-intro-logo { animation: ctIntroFloat 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .ct-intro-bar { animation: ctIntroBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
-        /* Skala proporsional ~80% di laptop/desktop agar tampilan 100% browser tidak terlihat terlalu nge-zoom */
+        /* Skala tepat 75% (12px dari 16px) di laptop/desktop khusus landing page */
         @media (min-width: 1024px) {
-            html { font-size: 13px; }
+            html { font-size: 12px; }
         }
     </style>
 </head>
