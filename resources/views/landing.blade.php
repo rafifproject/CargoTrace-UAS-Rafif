@@ -530,7 +530,7 @@
                 </h1>
 
                 {{-- Descriptive Paragraph --}}
-                <p class="hero-anim-4 text-sm sm:text-base leading-relaxed mb-7 max-w-xl mx-auto font-normal" style="color: var(--text-body)">
+                <p class="hero-anim-4 text-sm sm:text-base leading-relaxed mb-7 max-w-2xl mx-auto font-normal" style="color: var(--text-body)">
                     {{ __('CargoTrace adalah platform terpadu untuk pemesanan, pelacakan, dan manajemen pengiriman kopi spesialti dari Brasil secara transparan dan real-time.') }}
                 </p>
 
