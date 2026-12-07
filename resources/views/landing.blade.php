@@ -463,40 +463,40 @@
     {{-- ========================================================================= --}}
     <section id="beranda" class="hero-panoramic relative w-full min-h-[92vh] lg:min-h-[98vh] pt-24 pb-12 flex flex-col justify-between overflow-hidden">
         
-        {{-- Soft Diffuse Overlay on the left to guarantee 100% text readability --}}
+        {{-- Balanced Radial Overlay to guarantee 100% text readability across center --}}
         <div class="absolute inset-0 pointer-events-none z-10"
-             style="background: linear-gradient(to right, var(--hero-overlay-start) 0%, var(--hero-overlay-mid) 44%, transparent 72%);">
+             style="background: radial-gradient(circle at 50% 48%, var(--hero-overlay-start) 0%, var(--hero-overlay-mid) 56%, rgba(6, 12, 30, 0.35) 100%);">
         </div>
 
-        {{-- MAIN HERO CONTENT (Left-Aligned, matching Dark & Clean design references) --}}
-        <div class="relative z-20 w-full px-6 sm:px-10 lg:px-14 xl:px-20 pt-6 sm:pt-10 lg:pt-14 my-auto">
-            <div class="w-full lg:max-w-2xl xl:max-w-[660px] flex flex-col items-start text-left">
+        {{-- MAIN HERO CONTENT (Centered & Full Balanced Layout) --}}
+        <div class="relative z-20 w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-6 sm:pt-10 lg:pt-12 my-auto">
+            <div class="w-full max-w-4xl xl:max-w-5xl mx-auto flex flex-col items-center text-center">
                 
                 {{-- Interactive Floating Glass Card: Real-time Shipment Tracking --}}
                 <a href="#alur-sistem"
-                   class="hero-anim-1 hero-track-card group relative w-full max-w-[440px] rounded-2xl p-4 sm:p-5 mb-7 flex items-center justify-between gap-4 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                   class="hero-anim-1 hero-track-card group relative w-full max-w-xl sm:max-w-2xl rounded-2xl p-4 sm:p-5 mb-7 flex items-center justify-between gap-4 text-left overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
                     <div class="relative z-10 flex-1 min-w-0">
                         <div class="flex items-center gap-2 mb-1.5">
                             <span class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
                                   style="background: rgba(0, 194, 255, 0.14); color: var(--brand-cyan);">
                                 <i data-lucide="ship" class="w-4 h-4"></i>
                             </span>
-                            <span class="font-outfit text-sm sm:text-[15px] font-bold tracking-tight" style="color: var(--text-heading)">
+                            <span class="font-outfit text-sm sm:text-base font-bold tracking-tight" style="color: var(--text-heading)">
                                 {{ __('Real-time Shipment Tracking') }}
                             </span>
                         </div>
-                        <p class="text-xs leading-relaxed" style="color: var(--text-body)">
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-body)">
                             {{ __('Pantau posisi kapal, status kargo, dan estimasi kedatangan secara real-time dalam satu platform terpadu.') }}
                         </p>
                     </div>
 
                     {{-- Right Mini Live Route Map + Arrow --}}
-                    <div class="relative z-10 flex flex-col items-end justify-between self-stretch flex-shrink-0 w-24">
+                    <div class="relative z-10 flex flex-col items-end justify-between self-stretch flex-shrink-0 w-24 sm:w-28">
                         <span class="w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                               style="color: var(--text-heading);">
                             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                         </span>
-                        <svg viewBox="0 0 110 56" class="w-24 h-12 overflow-visible" fill="none">
+                        <svg viewBox="0 0 110 56" class="w-24 sm:w-28 h-12 overflow-visible" fill="none">
                             <path d="M10 44 C 34 40, 48 18, 86 24" stroke="var(--brand-cyan)" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
                             <path d="M10 44 C 34 40, 48 18, 86 24" stroke="var(--brand-cyan)" stroke-width="2.2" stroke-linecap="round" class="route-dash-anim"/>
                             <circle cx="10" cy="44" r="3.5" fill="var(--brand-cyan)" fill-opacity="0.85"/>
@@ -506,18 +506,19 @@
                     </div>
                 </a>
 
-                {{-- Eyebrow with Brand Accent Bar --}}
-                <div class="hero-anim-2 flex items-center gap-3 mb-3.5">
-                    <span class="text-[11px] sm:text-xs uppercase tracking-[0.16em] font-extrabold" style="color: var(--brand-cyan)">
+                {{-- Eyebrow with Brand Accent Bars --}}
+                <div class="hero-anim-2 flex items-center justify-center gap-3 mb-4">
+                    <div class="hidden sm:block h-[1.5px] w-10 sm:w-14" style="background: linear-gradient(to left, var(--brand-cyan), transparent);"></div>
+                    <span class="text-[11px] sm:text-xs uppercase tracking-[0.18em] font-extrabold" style="color: var(--brand-cyan)">
                         {{ __('GLOBAL SHIPMENT VISIBILITY & TRACKING PLATFORM') }}
                     </span>
-                    <div class="h-[1.5px] w-10 sm:w-14" style="background: linear-gradient(to right, var(--brand-cyan), transparent);"></div>
+                    <div class="hidden sm:block h-[1.5px] w-10 sm:w-14" style="background: linear-gradient(to right, var(--brand-cyan), transparent);"></div>
                 </div>
 
                 {{-- Main Headline --}}
-                <h1 class="hero-anim-3 font-outfit text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.85rem] font-extrabold tracking-tight leading-[1.1] mb-5"
+                <h1 class="hero-anim-3 font-outfit text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-extrabold tracking-tight leading-[1.1] mb-5 w-full"
                     style="color: var(--text-heading)">
-                    {{ __('Ekspor Kopi Spesialti') }} <br>
+                    {{ __('Ekspor Kopi Spesialti') }} <br class="hidden sm:inline">
                     {{ __('Brasil ke') }}
                     <span class="italic font-extrabold drop-shadow-[0_0_24px_var(--brand-glow)]" style="color: var(--brand-cyan)">
                         {{ __('Pasar Dunia') }}
@@ -525,14 +526,14 @@
                 </h1>
 
                 {{-- Descriptive Paragraph --}}
-                <p class="hero-anim-4 text-sm sm:text-base lg:text-[17px] leading-relaxed mb-7 max-w-lg font-normal" style="color: var(--text-body)">
+                <p class="hero-anim-4 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 max-w-2xl mx-auto font-normal" style="color: var(--text-body)">
                     {{ __('CargoTrace adalah platform terpadu untuk pemesanan, pelacakan, dan manajemen pengiriman kopi spesialti dari Brasil secara transparan dan real-time.') }}
                 </p>
 
                 {{-- CTA Buttons --}}
-                <div class="hero-anim-5 flex flex-wrap items-center gap-3.5">
+                <div class="hero-anim-5 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
                     <a href="{{ route('login') }}" 
-                       class="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full font-bold text-sm transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-xl shadow-lg"
+                       class="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-xl shadow-lg"
                        style="background: var(--btn-primary-bg); color: var(--btn-primary-text);">
                         <i data-lucide="package" class="w-4 h-4"></i>
                         <span>{{ __('Pesan Kargo Sekarang') }}</span>
@@ -540,7 +541,7 @@
                     </a>
 
                     <a href="#alur-sistem" 
-                       class="inline-flex items-center gap-2 px-6 py-3 sm:py-3.5 rounded-full font-semibold text-sm transition-all duration-300 backdrop-blur-md hover:scale-105"
+                       class="inline-flex items-center gap-2 px-7 sm:px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all duration-300 backdrop-blur-md hover:scale-105"
                        style="background: var(--btn-secondary-bg); border: 1px solid var(--btn-secondary-border); color: var(--btn-secondary-text);">
                         <i data-lucide="play-circle" class="w-4 h-4" style="color: var(--brand-cyan)"></i>
                         <span>{{ __('Lihat Cara Kerja') }}</span>
