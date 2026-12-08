@@ -11,13 +11,14 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ShipmentController extends Controller
 {
     /**
      * Halaman 02: Semua Pengiriman (All Shipments)
      */
-    public function index(Request $request): View|Response
+    public function index(Request $request): View|Response|StreamedResponse
     {
         $query = Shipment::with(['customer', 'carrier', 'origin', 'destination', 'currentLocation'])
             ->withCount('openExceptions');
