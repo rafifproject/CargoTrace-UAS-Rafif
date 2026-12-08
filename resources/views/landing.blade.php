@@ -864,7 +864,7 @@
                         {{-- Card 0: General Cargo --}}
                         <button type="button" onclick="selectProductSlide(0)" id="produk-card-0"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border-2 border-cyan-400 shadow-2xl scale-[1.03]">
-                            <img src="{{ asset('images/hero-port-dark.jpg') }}" alt="General Cargo & Containers" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset('images/cargo-general.png') }}" alt="General Cargo & Containers" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
                             <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/90 text-slate-950">FCL / LCL</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
@@ -876,7 +876,7 @@
                         {{-- Card 1: Electronics & Machinery --}}
                         <button type="button" onclick="selectProductSlide(1)" id="produk-card-1"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/alur-sistem-bg-dark.jpg') }}" alt="Electronics & Machinery" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset('images/cargo-electronics.png') }}" alt="Electronics & Machinery" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
                             <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/90 text-white">Air Priority</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
@@ -888,7 +888,7 @@
                         {{-- Card 2: Pharmaceuticals & Cold-Chain --}}
                         <button type="button" onclick="selectProductSlide(2)" id="produk-card-2"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/fitur-bg-dark.jpg') }}" alt="Pharmaceuticals & Cold-Chain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset('images/cargo-pharma.png') }}" alt="Pharmaceuticals & Cold-Chain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
                             <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/90 text-slate-950">2°C – 8°C</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
@@ -900,7 +900,7 @@
                         {{-- Card 3: Automotive & Industrial --}}
                         <button type="button" onclick="selectProductSlide(3)" id="produk-card-3"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/kontak-port-santos-bg.jpg') }}" alt="Automotive & Industrial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset('images/cargo-automotive.png') }}" alt="Automotive & Industrial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
                             <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/90 text-white">Heavy Cargo</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
@@ -912,7 +912,7 @@
                         {{-- Card 4: Agri-Commodities & Specialty Coffee --}}
                         <button type="button" onclick="selectProductSlide(4)" id="produk-card-4"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/products/coffee-1.png') }}?v={{ filemtime(public_path('images/products/coffee-1.png')) }}" alt="Agri-Commodities & Coffee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset('images/cargo-coffee.png') }}" alt="Agri-Commodities & Coffee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
                             <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/90 text-slate-950">Agri Export</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
@@ -924,7 +924,7 @@
                         {{-- Card 5: Express Retail & Textiles --}}
                         <button type="button" onclick="selectProductSlide(5)" id="produk-card-5"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/tentang-kami-bg.jpg') }}" alt="Express Retail & Textiles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <img src="{{ asset('images/cargo-textile.png') }}" alt="Express Retail & Textiles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
                             <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/90 text-white">Door-to-Door</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">

@@ -475,7 +475,7 @@
                         </div>
                         <div>
                             <span class="text-[10px] text-slate-400 block mb-0.5">Klasifikasi Bea Cukai:</span>
-                            <span class="font-mono font-bold text-cyan-600 dark:text-cyan-400">0901.11.00 (Green Coffee)</span>
+                            <span id="manifest-hs-text" class="font-mono font-bold text-cyan-600 dark:text-cyan-400">9999.00.00 (General Cargo)</span>
                         </div>
                         <div>
                             <span class="text-[10px] text-slate-400 block mb-0.5">Satuan Kemasan:</span>
@@ -1289,18 +1289,25 @@ function calculateEstimates() {
 
     const totalDeclaredVal = +(weight * pricePerKg).toFixed(2);
 
+    const catVal = document.getElementById('cargo-category-select')?.value || 'GENERAL';
+    const statUnit = catVal === 'COFFEE' ? 'Karung Goni' : 'Koli / Unit';
+    const pkgUnit = catVal === 'COFFEE' ? 'Karung Goni (@60 kg)' : 'Koli / Unit (@60 kg)';
+    const hsVal = document.getElementById('hs-code-input')?.value || '9999.00.00';
+
     const statBags = document.getElementById('stat-bags-display');
     const statVol = document.getElementById('stat-volume-display');
     const statVal = document.getElementById('stat-value-display');
-    if (statBags) statBags.textContent = `${bags} Karung Goni`;
+    if (statBags) statBags.textContent = `${bags} ${statUnit}`;
     if (statVol) statVol.textContent = `${volume.toFixed(2)} m³`;
     if (statVal) statVal.textContent = `$${totalDeclaredVal.toLocaleString('en-US')} USD`;
 
     const manifestItemText = document.getElementById('manifest-item-name-text');
+    const manifestHsText = document.getElementById('manifest-hs-text');
     const manifestQtyText = document.getElementById('manifest-qty-text');
     const manifestValText = document.getElementById('manifest-val-text');
     if (manifestItemText) manifestItemText.textContent = varietyName;
-    if (manifestQtyText) manifestQtyText.textContent = `${bags} Karung Goni (@60 kg)`;
+    if (manifestHsText) manifestHsText.textContent = `${hsVal} (${catVal})`;
+    if (manifestQtyText) manifestQtyText.textContent = `${bags} ${pkgUnit}`;
     if (manifestValText) manifestValText.textContent = `$${totalDeclaredVal.toLocaleString('en-US', { minimumFractionDigits: 2 })} USD`;
 
     const volInput = document.getElementById('volume-input');
