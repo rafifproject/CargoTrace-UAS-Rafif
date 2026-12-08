@@ -168,30 +168,6 @@
                 </p>
             </div>
 
-            {{-- Demo Accounts Quick-Fill Badge (For UAS Evaluation) --}}
-            <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-700/50 w-full max-w-md">
-                <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
-                    {{ __('Akun Demo — Klik untuk Isi Cepat:') }}
-                </p>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="fillLogin('admin@cargotrace.id','password')"
-                        class="px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-cyan-500/30 bg-cyan-950/40 text-cyan-300 font-medium hover:bg-cyan-900/60 transition-all flex items-center gap-1.5 cursor-pointer">
-                        <i data-lucide="shield" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400"></i>
-                        <span>Administrator</span>
-                    </button>
-                    <button type="button" onclick="fillLogin('operator@cargotrace.id','password')"
-                        class="px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-emerald-500/30 bg-emerald-950/40 text-emerald-300 font-medium hover:bg-emerald-900/60 transition-all flex items-center gap-1.5 cursor-pointer">
-                        <i data-lucide="settings" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400"></i>
-                        <span>Operator</span>
-                    </button>
-                    <button type="button" onclick="fillLogin('customer@globalmart.com','password')"
-                        class="px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-indigo-500/30 bg-indigo-950/40 text-indigo-300 font-medium hover:bg-indigo-900/60 transition-all flex items-center gap-1.5 cursor-pointer">
-                        <i data-lucide="user" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-400"></i>
-                        <span>Customer</span>
-                    </button>
-                </div>
-            </div>
-
         </div>
 
         {{-- RIGHT COLUMN: Glassmorphism Login Card --}}
