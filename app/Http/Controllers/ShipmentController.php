@@ -116,7 +116,7 @@ class ShipmentController extends Controller
                         $s->origin->name ?? '-',
                         $s->destination->name ?? '-',
                         $s->status,
-                        $s->estimated_time_arrival->format('Y-m-d H:i'),
+                        $s->estimated_time_arrival?->format('Y-m-d H:i') ?? '-',
                         $s->delay_minutes,
                         $s->delay_severity,
                     ]);
