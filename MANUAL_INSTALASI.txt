@@ -1,0 +1,73 @@
+================================================================================
+MANUAL INSTALASI PROYEK CARGOTRACE
+Global Shipment Visibility & Multi-Commodity Export Platform
+================================================================================
+
+Live Demo     : https://cargotrace-santos.up.railway.app
+Repository    : https://github.com/rafifproject/CargoTrace-UAS-Rafif
+
+--------------------------------------------------------------------------------
+1. PRASYARAT SISTEM (PREREQUISITES)
+--------------------------------------------------------------------------------
+- PHP          : ^8.3 atau ^8.5
+                 (Ekstensi wajib: pdo, pdo_mysql, pdo_pgsql, mbstring, openssl, curl, json)
+- Composer     : ^2.8
+- Node.js & npm: Node >= 18.x, npm >= 9.x
+- Database     : MySQL 8.0+ lokal (Laragon / XAMPP) atau Supabase Cloud PostgreSQL
+
+--------------------------------------------------------------------------------
+2. LANGKAH-LANGKAH INSTALASI LOKAL (STEP-BY-STEP)
+--------------------------------------------------------------------------------
+
+1. Clone Repository:
+   git clone https://github.com/rafifproject/CargoTrace-UAS-Rafif.git
+   cd CargoTrace-UAS-Rafif
+
+2. Install Dependensi PHP dan Node.js:
+   composer install
+   npm install
+
+3. Salin File Environment & Generate App Key:
+   cp .env.example .env
+   php artisan key:generate
+
+4. Konfigurasi Koneksi Database di file .env:
+
+   [Opsi A - MySQL Lokal (Laragon / XAMPP)]
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=cargotrace
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   [Opsi B - Supabase Cloud PostgreSQL]
+   DB_CONNECTION=pgsql
+   DB_HOST=aws-0-ap-southeast-1.pooler.supabase.com
+   DB_PORT=5432
+   DB_DATABASE=postgres
+   DB_USERNAME=postgres.your_supabase_project
+   DB_PASSWORD=your_supabase_password
+   DB_SSLMODE=require
+
+5. Jalankan Migrasi & Seeder Data Awal:
+   php artisan migrate:fresh --seed
+
+   (Perintah ini akan mengisi 40+ pelabuhan/bandara internasional, daftar carrier,
+   data pengiriman awal, riwayat tracking, exception, dan akun demo.)
+
+6. Build Aset Frontend:
+   npm run build
+
+7. Jalankan Server Pengembangan Lokal:
+   php artisan serve
+
+   Buka browser dan akses:
+   http://localhost:8000
+
+--------------------------------------------------------------------------------
+3. VERIFIKASI & PENGUJIAN (OPSIONAL)
+--------------------------------------------------------------------------------
+Untuk memastikan seluruh fitur berjalan normal setelah instalasi:
+   php artisan test
+================================================================================
