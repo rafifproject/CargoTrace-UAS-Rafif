@@ -784,7 +784,7 @@
         {{-- Dynamic Full-Bleed Background Layer --}}
         <div class="absolute inset-0 z-0 overflow-hidden bg-[#040C1E]">
             <img id="produk-bg-img"
-                 src="{{ asset('images/hero-port-dark.jpg') }}"
+                 src="{{ asset('images/cargo-general.png') }}"
                  alt="Background Kargo Logistik"
                  class="w-full h-full object-cover object-center transition-all duration-700 ease-out">
             {{-- Subtle Left Readability Scrim (keeps photo sharp & vivid) --}}
@@ -973,7 +973,7 @@
         <script>
             const productCatalog = [
                 {
-                    image: "{{ asset('images/hero-port-dark.jpg') }}",
+                    image: "{{ asset('images/cargo-general.png') }}",
                     origin: "Port of Santos, Brasil • Sea Freight (20ft / 40ft FCL & LCL)",
                     title: "General Cargo & Kontainer Standar",
                     desc: "Pengiriman logistik umum skala kontainer penuh (FCL) maupun konsolidasi (LCL) dari Pelabuhan Santos ke seluruh dunia, dilengkapi pelacakan checkpoint maritim dan manifest bea cukai otomatis.",
@@ -983,7 +983,7 @@
                     packaging: "Kemasan: 20ft / 40ft / Pallet"
                 },
                 {
-                    image: "{{ asset('images/alur-sistem-bg-dark.jpg') }}",
+                    image: "{{ asset('images/cargo-electronics.png') }}",
                     origin: "São Paulo GRU Airport, Brasil • Air Cargo Priority",
                     title: "Elektronik, IT & Mesin Presisi",
                     desc: "Pengiriman udara prioritas tinggi untuk perangkat elektronik, server, komponen semikonduktor, dan mesin industri dengan pelacakan status real-time dan penanganan anti-statis.",
@@ -993,7 +993,7 @@
                     packaging: "Kemasan: Shockproof Crate"
                 },
                 {
-                    image: "{{ asset('images/fitur-bg-dark.jpg') }}",
+                    image: "{{ asset('images/cargo-pharma.png') }}",
                     origin: "Controlled Cold-Chain • IATA CEIV & Reefer Container",
                     title: "Farmasi, Vaksin & Kargo Cold-Chain",
                     desc: "Layanan rantai dingin bersertifikat dengan kontrol suhu 2°C–8°C untuk obat-obatan, vaksin, reagen laboratorium, dan bahan medis yang sensitif terhadap keterlambatan.",
@@ -1003,7 +1003,7 @@
                     packaging: "Kemasan: Thermal Reefer Box"
                 },
                 {
-                    image: "{{ asset('images/kontak-port-santos-bg.jpg') }}",
+                    image: "{{ asset('images/cargo-automotive.png') }}",
                     origin: "Santos & Campinas Hub • Heavy & Breakbulk Logistics",
                     title: "Otomotif & Suku Cadang Industri",
                     desc: "Distribusi komponen otomotif, mesin berat, dan suku cadang manufaktur B2B lintas benua dengan deteksi dini deviasi rute serta manajemen exception bea cukai.",
@@ -1013,7 +1013,7 @@
                     packaging: "Kemasan: Steel Rack / Crate"
                 },
                 {
-                    image: "{{ asset('images/products/coffee-1.png') }}?v={{ filemtime(public_path('images/products/coffee-1.png')) }}",
+                    image: "{{ asset('images/cargo-coffee.png') }}",
                     origin: "Sul de Minas & Port of Santos • GrainPro Hermetic",
                     title: "Kopi Spesialti & Komoditas Pangan",
                     desc: "Ekspor komoditas agrikultur unggulan Brasil—termasuk biji kopi spesialti Arabika & Robusta, kakao, dan bahan pangan terkemas dengan kontrol kelembapan kontainer.",
@@ -1023,7 +1023,7 @@
                     packaging: "Kemasan: 60kg GrainPro / Bulk"
                 },
                 {
-                    image: "{{ asset('images/tentang-kami-bg.jpg') }}",
+                    image: "{{ asset('images/cargo-textile.png') }}",
                     origin: "GRU Airport & Last-Mile Fleet • Door-to-Door Express",
                     title: "Paket Ekspres, Tekstil & E-Commerce",
                     desc: "Pengiriman lintas negara untuk produk garmen, tekstil, alas kaki, serta paket ritel e-commerce yang langsung terhubung ke armada mobil kurir pengantaran alamat tujuan.",
