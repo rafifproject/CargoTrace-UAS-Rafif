@@ -1,8 +1,8 @@
 # CargoTrace — Global Freight Visibility & Tracking Platform
 
 > **Final Project (Ujian Akhir Semester - UAS) • Web Programming 2**  
-> *Enterprise-Grade Multi-Modal Logistics Tracking, B2B Supply Chain Risk Intelligence & Maritime Export Platform*  
-> Built with **Laravel 13**, **PHP 8.5**, **Supabase PostgreSQL / MySQL 8.0+**, **Tailwind CSS**, **Blade**, **Leaflet.js**, **Chart.js**, and deployed on **Vercel**.
+> *Enterprise-Grade Multi-Modal Logistics Tracking, B2B Supply Chain Risk Intelligence & Global Freight Visibility Platform*  
+> Built with **Laravel 13**, **PHP 8.4+**, **Supabase PostgreSQL / MySQL 8.0+**, **Tailwind CSS**, **Blade**, **Leaflet.js**, **Chart.js**, and deployed on **Railway** (`https://cargotrace-santos-rafif-production.up.railway.app`).
 
 ---
 
@@ -30,18 +30,17 @@
 
 **CargoTrace** is a production-grade **Global Freight Visibility and Supply Chain Management Platform** designed to solve cross-border visibility blind spots in maritime, air, and multimodal logistics. Built as a showcase software portfolio project for the Web Programming 2 course (*UAS*), it elevates standard academic requirements by implementing authentic enterprise business engineering rather than a generic CRUD application.
 
-### The Real-World Domain: Santos Exporters S.A.
-The platform models the operations of **Santos Exporters S.A.**, an enterprise logistics and exporting powerhouse headquartered at the **Port of Santos (São Paulo, Brazil)**—the largest maritime container terminal in Latin America.
-- **Export Commodity**: B2B Specialty Green & Roasted Coffee Beans shipped in 20ft/40ft ocean containers.
-- **Featured Coffee Varieties**:
-  1. *Brazil Santos Yellow Catuai Natural Micro-lot*
-  2. *Brazil Santos Cerrado Mineiro Single-Origin*
-  3. *Brazil Santos Strictly Soft Fine Cup (SSFC)*
-  4. *Brazil Santos Decaf Swiss Water Process*
-  5. *Kopi Brasil Santos Bourbon Specialty*
-  6. *Brazil Santos Espresso Roast Master Blend*
-- **Global Buyer Destinations**: Specialty coffee roasteries, wholesale importers, and distributor chains in **Japan (Port of Tokyo)**, **Germany (Port of Hamburg)**, **United States (Port of Los Angeles)**, **Italy (Port of Genoa)**, **Australia (Port Botany, Sydney)**, and **Singapore (Port of Singapore)**.
-- **Carrier Alliances**: Major ocean shipping lines including **Maersk Line**, **MSC**, **CMA CGM**, **Hapag-Lloyd**, and **ONE**.
+### The Real-World Domain: Multi-Commodity Logistics from Brazil
+The platform models global export and freight visibility operations originating from **Brazil** (**Port of Santos** for sea freight and **São Paulo / Guarulhos International Airport (GRU)** for air cargo)—connecting South America's largest logistics hub to worldwide destinations.
+- **Supported Cargo Categories**:
+  1. *General Cargo & FCL/LCL Ocean Containers* (HS `9999.00.00`)
+  2. *Electronics, IT Hardware & Precision Machinery* (HS `8471.30.00`)
+  3. *Pharmaceuticals, Vaccines & Controlled Cold-Chain* (HS `3004.90.00`)
+  4. *Automotive & Industrial Manufacturing Spare Parts* (HS `8708.99.00`)
+  5. *Textiles, Apparel & Express E-Commerce Parcels* (HS `6203.42.00`)
+  6. *Agri-Commodities & Brazil Specialty Coffee* (HS `0901.11.00`)
+- **Global Buyer Destinations**: Importers, manufacturers, medical distributors, and retail chains across **Asia**, **Europe**, **North/South America**, **Africa**, and **Oceania**.
+- **Carrier Alliances**: Major ocean, air, and express carriers including **Maersk Line**, **MSC**, **CMA CGM**, **Hapag-Lloyd**, **ONE**, **DHL**, and **FedEx**.
 
 ### Key Problems Solved:
 1. **Elimination of Tracking Blind Spots**: Provides B2B buyers with interactive, real-time geocoded maps showing current vessel coordinates, route trajectories, and dynamic Estimated Time of Arrival (ETA).
@@ -164,20 +163,14 @@ Below is the complete walkthrough of every functional page across all 3 access l
 
 #### 4. Customer Dashboard (`/customer/dashboard`)
 ![Customer Dashboard](docs/screenshots/06_customer_dashboard.png)
-- **Purpose**: Personalized executive landing page for international coffee buyers.
-- **Key Features**: Metric cards displaying active shipments, containers currently in-transit, completed deliveries, pending invoices, recent order activity feed, and quick link to the B2B catalog.
+- **Purpose**: Personalized executive landing page for international cargo buyers.
+- **Key Features**: Metric cards displaying active shipments, containers currently in-transit, completed deliveries, pending invoices, recent order activity feed, and quick actions to create or track shipments.
 - **Backend Architecture**: Eager-loaded queries scoped strictly to `auth()->id()`. E.g., `Shipment::where('customer_id', auth()->id())->count()`.
 
-#### 5. B2B Specialty Coffee Catalog (`/customer/catalog`)
-![B2B Coffee Catalog](docs/screenshots/07_customer_b2b_catalog.png)
-- **Purpose**: Interactive wholesale showroom displaying Santos Exporters S.A.'s premium coffee varieties.
-- **Key Features**: Product cards detailing coffee altitude (MASL), processing method (Natural, Pulped Natural, Washed), SCAA cupping score, FOB Santos price per metric ton, and an instant **"Order Cargo"** modal.
-- **Backend Architecture**: `CustomerCatalogController@index` serving structured coffee varieties with dynamic currency conversion indicators.
-
-#### 6. Create New Cargo Booking (`/customer/shipments/create`)
-- **Purpose**: Direct B2B order placement form for container shipments.
-- **Key Features**: Dropdown selection of destination port, requested departure date, cargo weight (metric tons), container count, and specialty packaging options (GrainPro / Ecotact vacuum bags).
-- **Backend Architecture**: Database transaction creating both the parent `shipments` record (`status = 'CREATED'`) and nested `shipment_items` manifest.
+#### 5. Create New Cargo Booking (`/customer/shipments/create`)
+- **Purpose**: Direct B2B multi-commodity order placement form for sea, air, and last-mile shipments from Brazil.
+- **Key Features**: Cargo category presets (General Cargo, Electronics, Pharmaceuticals, Automotive, Textiles, Coffee/Agri), searchable carrier selector, cascading Geoapify Country → Province → City → District address picker, automatic HS Code manifest, and live Leaflet route preview.
+- **Backend Architecture**: Database transaction creating both the parent `shipments` record (`status = 'BOOKED'`) and nested `shipment_items` manifest.
 
 #### 7. Customer Cargo Order List (`/customer/shipments`)
 - **Purpose**: Comprehensive list of all orders submitted by the authenticated customer.
@@ -372,7 +365,132 @@ CargoTrace strictly separates HTTP presentation handling from core domain logic 
 
 ---
 
-## 🗄 Database Schema, Migrations & Eloquent Relations
+## 🗄 Database Schema, ERD & Eloquent Relations
+
+### Entity Relationship Diagram (ERD)
+> Full Data Dictionary and column specifications are also documented in [ERD.md](ERD.md).
+
+```mermaid
+erDiagram
+    users ||--o{ shipments : "customer_orders"
+    users ||--o{ tracking_events : "operator_logs"
+    users ||--o{ shipment_exceptions : "reported_by"
+    users ||--o{ shipment_exceptions : "resolved_by"
+    users ||--o{ notifications : "receives"
+    users ||--o{ audit_logs : "performed_by"
+
+    carriers ||--o{ shipments : "carrier_transports"
+
+    locations ||--o{ shipments : "origin_hub"
+    locations ||--o{ shipments : "destination_hub"
+    locations ||--o{ shipments : "current_location"
+    locations ||--o{ tracking_events : "checkpoint_location"
+
+    shipments ||--o{ shipment_items : "manifest_items"
+    shipments ||--o{ tracking_events : "audit_timeline"
+    shipments ||--o{ shipment_exceptions : "route_issues"
+    shipments ||--o{ notifications : "alerts"
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        enum role "ADMINISTRATOR, LOGISTICS_OPERATOR, CUSTOMER"
+        enum status "ACTIVE, INACTIVE"
+    }
+
+    carriers {
+        bigint id PK
+        string code UK
+        string name
+        string country
+        enum status "ACTIVE, INACTIVE"
+    }
+
+    locations {
+        bigint id PK
+        string name
+        string city
+        string country
+        enum location_type "PORT, AIRPORT, WAREHOUSE, CUSTOMS_OFFICE"
+        decimal latitude
+        decimal longitude
+    }
+
+    shipments {
+        bigint id PK
+        string shipment_number UK
+        bigint customer_id FK
+        bigint carrier_id FK
+        bigint origin_location_id FK
+        bigint destination_location_id FK
+        bigint current_location_id FK
+        string cargo_type
+        string transport_mode "SEA, AIR, LAND"
+        boolean is_last_mile
+        decimal weight
+        decimal volume
+        enum status "CREATED, BOOKED, PICKED_UP, IN_TRANSIT, DELIVERED"
+        datetime expected_departure
+        datetime expected_arrival
+        datetime estimated_time_arrival
+        int delay_minutes
+        enum delay_severity "NONE, LOW, MEDIUM, HIGH"
+    }
+
+    shipment_items {
+        bigint id PK
+        bigint shipment_id FK
+        string item_name
+        string hs_code
+        int quantity
+        decimal weight
+        decimal declared_value
+    }
+
+    tracking_events {
+        bigint id PK
+        bigint shipment_id FK
+        enum event_type
+        bigint location_id FK
+        datetime event_time
+        text description
+        bigint created_by FK
+    }
+
+    shipment_exceptions {
+        bigint id PK
+        bigint shipment_id FK
+        enum exception_type
+        enum severity "LOW, MEDIUM, HIGH, CRITICAL"
+        enum status "OPEN, INVESTIGATING, RESOLVED"
+        bigint reported_by FK
+        bigint resolved_by FK
+    }
+
+    notifications {
+        bigint id PK
+        bigint user_id FK
+        bigint shipment_id FK
+        string title
+        boolean is_read
+    }
+
+    audit_logs {
+        bigint id PK
+        bigint user_id FK
+        string action
+        string entity_type
+        bigint entity_id
+    }
+
+    system_settings {
+        bigint id PK
+        string key UK
+        text value
+        string group
+    }
+```
 
 ### Schema Summary:
 1. **`users`**: Platform accounts (`id`, `name`, `email`, `password`, `role`, `status`, `company_name`, `phone`, timestamps).
@@ -405,7 +523,7 @@ The database seeder automatically creates authenticated demo accounts with disti
 | :--- | :--- | :--- | :--- |
 | **Administrator** | `admin@cargotrace.id` | `password` | Executive Business Intelligence, full shipment oversight, carrier & location master data, user RBAC management, audit logs, and system settings. |
 | **Logistics Operator** | `operator@cargotrace.id` | `password` | Order queue validation, carrier dispatching, manual B2B booking, append-only tracking checkpoint logger, and shipment exception handling. |
-| **Customer (Buyer)** | `customer@globalmart.com` | `password` | B2B coffee catalog browsing, cargo order placement, real-time interactive tracking map (Anti-IDOR protected), and shipment notifications. |
+| **Customer (Buyer)** | `customer@globalmart.com` | `password` | Multi-commodity cargo booking from Brazil, real-time interactive tracking map (Anti-IDOR protected), and shipment notifications. |
 
 > *Note: The login page includes convenient **1-Click Quick Fill Badges** for each role.*
 
@@ -558,9 +676,8 @@ php artisan db:seed --force
 
 ### Customer Routes (`role:CUSTOMER`)
 - `GET /customer/dashboard` — Customer overview metrics.
-- `GET /customer/catalog` — B2B Santos coffee wholesale catalog.
 - `GET /customer/shipments` — View own cargo shipments list (Anti-IDOR).
-- `GET /customer/shipments/create` — Place new coffee cargo order.
+- `GET /customer/shipments/create` — Place new multi-commodity cargo order from Brazil.
 - `POST /customer/shipments` — Store cargo booking.
 - `GET /customer/shipments/{id}` — Shipment manifest details.
 - `GET /customer/shipments/{id}/map` — Live interactive Leaflet tracking map.

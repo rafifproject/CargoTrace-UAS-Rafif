@@ -520,10 +520,10 @@
                     <div class="hidden sm:block h-[1.5px] w-10 sm:w-14" style="background: linear-gradient(to right, var(--brand-cyan), transparent);"></div>
                 </div>
 
-                {{-- Main Headline: Baris 1 "Ekspor Kopi Spesialti Brasil ke", Baris 2 "Pasar Dunia" --}}
+                {{-- Main Headline: Baris 1 "Ekspor Logistik & Kargo Brasil ke", Baris 2 "Pasar Dunia" --}}
                 <h1 class="hero-anim-3 font-outfit text-3xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.8rem] font-extrabold tracking-tight leading-[1.12] mb-5 w-full"
                     style="color: var(--text-heading)">
-                    <span class="lg:whitespace-nowrap">{{ __('Ekspor Kopi Spesialti Brasil ke') }}</span><br>
+                    <span class="lg:whitespace-nowrap">{{ __('Ekspor Logistik & Kargo Brasil ke') }}</span><br>
                     <span class="italic font-extrabold drop-shadow-[0_0_24px_var(--brand-glow)]" style="color: var(--brand-cyan)">
                         {{ __('Pasar Dunia') }}
                     </span>
@@ -531,7 +531,7 @@
 
                 {{-- Descriptive Paragraph --}}
                 <p class="hero-anim-4 text-sm sm:text-base leading-relaxed mb-7 max-w-2xl mx-auto font-normal" style="color: var(--text-body)">
-                    {{ __('CargoTrace adalah platform terpadu untuk pemesanan, pelacakan, dan manajemen pengiriman kopi spesialti dari Brasil secara transparan dan real-time.') }}
+                    {{ __('CargoTrace adalah platform terpadu untuk pemesanan, pelacakan, dan manajemen pengiriman multi-komoditas (logistik umum, elektronik, farmasi, otomotif, hingga kopi) dari Brasil secara transparan dan real-time.') }}
                 </p>
 
                 {{-- CTA Buttons --}}
@@ -638,37 +638,37 @@
                         {{-- 3 Value Pillars at the bottom of the card --}}
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t" style="border-color: var(--nav-border)">
                             
-                            {{-- Pillar 1: Single-Origin --}}
+                            {{-- Pillar 1: Multi-Commodity --}}
                             <div class="flex items-start gap-2.5">
                                 <div class="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center flex-shrink-0 text-emerald-500 mt-0.5">
                                     <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">Single-Origin</h4>
-                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Terlacak hingga kebun asal & sertifikat COO') }}</p>
+                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">Multi-Komoditas</h4>
+                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Mendukung kargo umum, elektronik, farmasi & hasil bumi') }}</p>
                                 </div>
                             </div>
 
-                            {{-- Pillar 2: GrainPro Liner --}}
+                            {{-- Pillar 2: Sealed & Cold-Chain --}}
                             <div class="flex items-start gap-2.5">
                                 <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
                                      style="background: rgba(0, 112, 243, 0.12); border: 1px solid var(--card-border); color: var(--brand-cyan);">
                                     <i data-lucide="package" class="w-4 h-4 stroke-[2.5]"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">GrainPro Liner</h4>
-                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Kontainer terlindung menjaga kelembapan 11%') }}</p>
+                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">Cold-Chain &amp; Segel</h4>
+                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Kontainer bersegel GPS & kontrol suhu terstandar') }}</p>
                                 </div>
                             </div>
 
-                            {{-- Pillar 3: SCA 84+ Cupping --}}
+                            {{-- Pillar 3: Customs & SLA --}}
                             <div class="flex items-start gap-2.5">
                                 <div class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center flex-shrink-0 text-amber-500 mt-0.5">
                                     <i data-lucide="award" class="w-4 h-4 stroke-[2.5]"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">SCA 84+ Cupping</h4>
-                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Uji cupping terstandar Q-Grader bersertifikasi') }}</p>
+                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">HS Code &amp; SLA</h4>
+                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Deklarasi bea cukai & pemantauan deviasi otomatis') }}</p>
                                 </div>
                             </div>
 
@@ -689,7 +689,7 @@
                             <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-blue-600/90 text-white shadow-sm backdrop-blur-sm uppercase tracking-wider">
                                 Porto de Santos • Brazil
                             </span>
-                            <span class="text-xs font-semibold text-cyan-200 drop-shadow">Pintu Ekspor 80% Kopi Dunia</span>
+                            <span class="text-xs font-semibold text-cyan-200 drop-shadow">Hub Logistik Ekspor Brasil</span>
                         </div>
                     </div>
 
@@ -744,19 +744,19 @@
                         </div>
                     </div>
 
-                    {{-- Metric 4: 6 Certified Varieties --}}
+                    {{-- Metric 4: 6+ Cargo Categories --}}
                     <div class="theme-card rounded-2xl p-5 flex items-center gap-4 relative overflow-hidden"
                          style="background: var(--card-bg); border: 1px solid var(--card-border);">
                         <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-sm"
                              style="background: rgba(245, 158, 11, 0.15); color: #F59E0B;">
-                            <i data-lucide="coffee" class="w-6 h-6"></i>
+                            <i data-lucide="boxes" class="w-6 h-6"></i>
                         </div>
                         <div>
                             <div class="font-outfit text-2xl sm:text-3xl font-extrabold leading-none mb-1" style="color: var(--text-heading)">
-                                6
+                                6+
                             </div>
-                            <div class="text-xs sm:text-sm font-bold text-amber-500">{{ __('Varietas Kopi Spesialti') }}</div>
-                            <p class="text-[11px] mt-0.5 leading-tight" style="color: var(--text-muted)">Bourbon, Catuai, Cerrado, SSFC & Blend</p>
+                            <div class="text-xs sm:text-sm font-bold text-amber-500">{{ __('Kategori Kargo Global') }}</div>
+                            <p class="text-[11px] mt-0.5 leading-tight" style="color: var(--text-muted)">Kontainer, Elektronik, Farmasi, Otomotif &amp; Kopi</p>
                         </div>
                     </div>
 
@@ -784,13 +784,13 @@
         {{-- Dynamic Full-Bleed Background Layer --}}
         <div class="absolute inset-0 z-0 overflow-hidden bg-[#040C1E]">
             <img id="produk-bg-img"
-                 src="{{ asset('images/products/coffee-1.png') }}?v={{ filemtime(public_path('images/products/coffee-1.png')) }}"
-                 alt="Background Produk Kopi"
+                 src="{{ asset('images/hero-port-dark.jpg') }}"
+                 alt="Background Kargo Logistik"
                  class="w-full h-full object-cover object-center transition-all duration-700 ease-out">
-            {{-- Subtle Left Readability Scrim (keeps product photo sharp & vivid) --}}
+            {{-- Subtle Left Readability Scrim (keeps photo sharp & vivid) --}}
             <div class="absolute inset-0"
-                 style="background: linear-gradient(100deg, rgba(4, 12, 28, 0.72) 0%, rgba(4, 12, 28, 0.36) 44%, rgba(4, 12, 28, 0.06) 76%, transparent 100%);"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040C1E]/55 via-transparent to-[#040C1E]/25"></div>
+                 style="background: linear-gradient(100deg, rgba(4, 12, 28, 0.78) 0%, rgba(4, 12, 28, 0.44) 46%, rgba(4, 12, 28, 0.10) 76%, transparent 100%);"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#040C1E]/60 via-transparent to-[#040C1E]/30"></div>
         </div>
 
         {{-- Main Content Area --}}
@@ -800,46 +800,46 @@
             <div class="flex items-center gap-2.5 mb-8">
                 <div class="h-1 w-8 rounded-full bg-cyan-400"></div>
                 <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-cyan-300">
-                    {{ __('KATALOG KOMODITAS EKSPOR & PROFIL RASA') }}
+                    {{ __('JENIS KARGO & KOMODITAS PENGIRIMAN DARI BRASIL') }}
                 </span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 
-                {{-- Left Column: Active Product Spotlight & Tasting Notes --}}
+                {{-- Left Column: Active Cargo Category Spotlight --}}
                 <div class="lg:col-span-5 flex flex-col items-start text-left" id="produk-spotlight-panel">
                     <div class="h-[3px] w-9 rounded-full bg-amber-400 mb-3 transition-all duration-300"></div>
 
                     <p id="produk-active-origin" class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-cyan-300 mb-2">
-                        Sul de Minas, Brasil • Natural Sun-Dried Process
+                        Port of Santos, Brasil • Sea Freight (20ft / 40ft FCL &amp; LCL)
                     </p>
 
                     <h2 id="produk-active-title" class="font-outfit text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight leading-[1.08] uppercase text-white mb-4">
-                        Kopi Brazil Santos Bourbon Specialty
+                        General Cargo &amp; Kontainer Standar
                     </h2>
 
                     <p id="produk-active-desc" class="text-sm leading-relaxed text-slate-200/90 mb-5 max-w-lg">
-                        Varian unggulan dari dataran tinggi Sul de Minas yang dijemur alami di bawah sinar matahari, menghasilkan karakter manis karamel dengan body lembut yang ideal untuk filter maupun espresso.
+                        Pengiriman logistik umum skala kontainer penuh (FCL) maupun konsolidasi (LCL) dari Pelabuhan Santos ke seluruh dunia, dilengkapi pelacakan checkpoint maritim dan manifest bea cukai otomatis.
                     </p>
 
-                    {{-- Flavor / Tasting Notes Box --}}
+                    {{-- Cargo Specifications Box --}}
                     <div class="w-full max-w-lg rounded-2xl p-4 mb-6 border border-white/15 bg-white/10 backdrop-blur-md">
                         <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">
-                            <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
-                            <span>{{ __('Profil Rasa (Tasting Notes)') }}</span>
+                            <i data-lucide="boxes" class="w-3.5 h-3.5"></i>
+                            <span>{{ __('Cakupan Barang & Penanganan') }}</span>
                         </div>
                         <div id="produk-active-flavor" class="text-sm sm:text-base font-bold text-white mb-3">
-                            Karamel, Cokelat Susu, Hazelnut, Body Lembut
+                            Palet Logistik, Bahan Baku Industri, Barang Dagangan &amp; Kontainer Umum
                         </div>
                         <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                             <span id="produk-active-sca" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                                SCA Score 86.5
+                                Moda: Sea / Air / Land
                             </span>
                             <span id="produk-active-elevation" class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 flex items-center gap-1">
-                                <i data-lucide="mountain" class="w-3 h-3"></i> 1,200 m dpl
+                                <i data-lucide="shield-check" class="w-3 h-3"></i> HS Code Verified
                             </span>
                             <span id="produk-active-packaging" class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/20 flex items-center gap-1">
-                                <i data-lucide="package" class="w-3 h-3"></i> 60kg GrainPro
+                                <i data-lucide="package" class="w-3 h-3"></i> 20ft / 40ft / Pallet
                             </span>
                         </div>
                     </div>
@@ -847,89 +847,89 @@
                     {{-- Action Buttons --}}
                     <div class="flex items-center gap-3">
                         <span class="w-11 h-11 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/30 flex-shrink-0">
-                            <i data-lucide="award" class="w-5 h-5"></i>
+                            <i data-lucide="package-check" class="w-5 h-5"></i>
                         </span>
                         <a href="{{ route('login') }}"
                            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/40 bg-white/10 hover:bg-cyan-500 hover:border-cyan-400 hover:text-slate-950 text-white text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-300">
-                            <span>{{ __('Pesan Kargo Varian Ini') }}</span>
+                            <span>{{ __('Kirim Kategori Kargo Ini') }}</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
                     </div>
                 </div>
 
-                {{-- Right Column: Interactive Portrait Product Cards Strip --}}
+                {{-- Right Column: Interactive Portrait Cargo Category Cards Strip --}}
                 <div class="lg:col-span-7 flex flex-col gap-6">
                     <div id="produk-cards-track" class="flex items-center gap-3.5 sm:gap-4 overflow-x-auto pb-4 pt-2 px-1 no-scrollbar scroll-smooth">
                         
-                        {{-- Card 0 --}}
+                        {{-- Card 0: General Cargo --}}
                         <button type="button" onclick="selectProductSlide(0)" id="produk-card-0"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border-2 border-cyan-400 shadow-2xl scale-[1.03]">
-                            <img src="{{ asset('images/products/coffee-1.png') }}?v={{ filemtime(public_path('images/products/coffee-1.png')) }}" alt="Bourbon Specialty" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/90 text-slate-950">SCA 86.5</div>
+                            <img src="{{ asset('images/hero-port-dark.jpg') }}" alt="General Cargo & Containers" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/90 text-slate-950">FCL / LCL</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Sul de Minas</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Bourbon Specialty</div>
+                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Logistik Umum</div>
+                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">General Cargo &amp; Kontainer</div>
                             </div>
                         </button>
 
-                        {{-- Card 1 --}}
+                        {{-- Card 1: Electronics & Machinery --}}
                         <button type="button" onclick="selectProductSlide(1)" id="produk-card-1"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/products/coffee-2.png') }}?v={{ filemtime(public_path('images/products/coffee-2.png')) }}" alt="Yellow Catuai" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/90 text-white">SCA 87.5</div>
+                            <img src="{{ asset('images/alur-sistem-bg-dark.jpg') }}" alt="Electronics & Machinery" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/90 text-white">Air Priority</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Carmo de Minas</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Yellow Catuai Natural</div>
+                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">High-Tech</div>
+                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Elektronik &amp; Mesin Presisi</div>
                             </div>
                         </button>
 
-                        {{-- Card 2 --}}
+                        {{-- Card 2: Pharmaceuticals & Cold-Chain --}}
                         <button type="button" onclick="selectProductSlide(2)" id="produk-card-2"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/products/coffee-3.png') }}?v={{ filemtime(public_path('images/products/coffee-3.png')) }}" alt="Cerrado Mineiro" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/90 text-slate-950">SCA 85.0</div>
+                            <img src="{{ asset('images/fitur-bg-dark.jpg') }}" alt="Pharmaceuticals & Cold-Chain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/90 text-slate-950">2°C – 8°C</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Cerrado Mineiro</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Cerrado Pulped Natural</div>
+                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Cold-Chain</div>
+                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Farmasi &amp; Vaksin Medis</div>
                             </div>
                         </button>
 
-                        {{-- Card 3 --}}
+                        {{-- Card 3: Automotive & Industrial --}}
                         <button type="button" onclick="selectProductSlide(3)" id="produk-card-3"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/products/coffee-4.png') }}?v={{ filemtime(public_path('images/products/coffee-4.png')) }}" alt="Santos SSFC" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/90 text-white">SCA 84.0</div>
+                            <img src="{{ asset('images/kontak-port-santos-bg.jpg') }}" alt="Automotive & Industrial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/90 text-white">Heavy Cargo</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Mogiana Paulista</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Santos Fine Cup (SSFC)</div>
+                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Manufaktur</div>
+                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Otomotif &amp; Suku Cadang</div>
                             </div>
                         </button>
 
-                        {{-- Card 4 --}}
+                        {{-- Card 4: Agri-Commodities & Specialty Coffee --}}
                         <button type="button" onclick="selectProductSlide(4)" id="produk-card-4"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/products/coffee-5.png') }}?v={{ filemtime(public_path('images/products/coffee-5.png')) }}" alt="Santos Decaf" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/90 text-slate-950">SCA 83.5</div>
+                            <img src="{{ asset('images/products/coffee-1.png') }}?v={{ filemtime(public_path('images/products/coffee-1.png')) }}" alt="Agri-Commodities & Coffee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/90 text-slate-950">Agri Export</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Minas Gerais</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Decaf Swiss Water</div>
+                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Komoditas</div>
+                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Kopi &amp; Komoditas Pangan</div>
                             </div>
                         </button>
 
-                        {{-- Card 5 --}}
+                        {{-- Card 5: Express Retail & Textiles --}}
                         <button type="button" onclick="selectProductSlide(5)" id="produk-card-5"
                                 class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
-                            <img src="{{ asset('images/products/coffee-6.png') }}?v={{ filemtime(public_path('images/products/coffee-6.png')) }}" alt="Espresso Master Blend" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/90 text-white">SCA 85.5</div>
+                            <img src="{{ asset('images/tentang-kami-bg.jpg') }}" alt="Express Retail & Textiles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/90 text-white">Door-to-Door</div>
                             <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Santos Select</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Espresso Master Blend</div>
+                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Ritel &amp; Tekstil</div>
+                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Paket Ekspres &amp; Garmen</div>
                             </div>
                         </button>
 
@@ -973,64 +973,64 @@
         <script>
             const productCatalog = [
                 {
+                    image: "{{ asset('images/hero-port-dark.jpg') }}",
+                    origin: "Port of Santos, Brasil • Sea Freight (20ft / 40ft FCL & LCL)",
+                    title: "General Cargo & Kontainer Standar",
+                    desc: "Pengiriman logistik umum skala kontainer penuh (FCL) maupun konsolidasi (LCL) dari Pelabuhan Santos ke seluruh dunia, dilengkapi pelacakan checkpoint maritim dan manifest bea cukai otomatis.",
+                    flavor: "Palet Logistik, Bahan Baku Industri, Barang Dagangan & Kontainer Umum",
+                    sca: "Moda: Sea / Air / Land",
+                    elevation: "HS Code Verified",
+                    packaging: "Kemasan: 20ft / 40ft / Pallet"
+                },
+                {
+                    image: "{{ asset('images/alur-sistem-bg-dark.jpg') }}",
+                    origin: "São Paulo GRU Airport, Brasil • Air Cargo Priority",
+                    title: "Elektronik, IT & Mesin Presisi",
+                    desc: "Pengiriman udara prioritas tinggi untuk perangkat elektronik, server, komponen semikonduktor, dan mesin industri dengan pelacakan status real-time dan penanganan anti-statis.",
+                    flavor: "Komputer, Server, Komponen Elektronik, Sensor & Mesin Pabrik",
+                    sca: "Moda: Air Freight Kilat",
+                    elevation: "HS 8471.30 / High-Value",
+                    packaging: "Kemasan: Shockproof Crate"
+                },
+                {
+                    image: "{{ asset('images/fitur-bg-dark.jpg') }}",
+                    origin: "Controlled Cold-Chain • IATA CEIV & Reefer Container",
+                    title: "Farmasi, Vaksin & Kargo Cold-Chain",
+                    desc: "Layanan rantai dingin bersertifikat dengan kontrol suhu 2°C–8°C untuk obat-obatan, vaksin, reagen laboratorium, dan bahan medis yang sensitif terhadap keterlambatan.",
+                    flavor: "Vaksin, Obat Biologis, Peralatan Medis & Sampel Klinis",
+                    sca: "Suhu Terjaga: 2°C – 8°C",
+                    elevation: "HS 3004.90 / SLA Ketat",
+                    packaging: "Kemasan: Thermal Reefer Box"
+                },
+                {
+                    image: "{{ asset('images/kontak-port-santos-bg.jpg') }}",
+                    origin: "Santos & Campinas Hub • Heavy & Breakbulk Logistics",
+                    title: "Otomotif & Suku Cadang Industri",
+                    desc: "Distribusi komponen otomotif, mesin berat, dan suku cadang manufaktur B2B lintas benua dengan deteksi dini deviasi rute serta manajemen exception bea cukai.",
+                    flavor: "Suku Cadang Kendaraan, Turbin, Komponen Rakit & Peralatan Berat",
+                    sca: "Moda: RoRo & Container",
+                    elevation: "HS 8708.99 / B2B Heavy",
+                    packaging: "Kemasan: Steel Rack / Crate"
+                },
+                {
                     image: "{{ asset('images/products/coffee-1.png') }}?v={{ filemtime(public_path('images/products/coffee-1.png')) }}",
-                    origin: "Sul de Minas, Brasil • Natural Sun-Dried Process",
-                    title: "Kopi Brazil Santos Bourbon Specialty",
-                    desc: "Varian unggulan dari dataran tinggi Sul de Minas yang dijemur alami di bawah sinar matahari, menghasilkan karakter manis karamel dengan body lembut yang ideal untuk filter maupun espresso.",
-                    flavor: "Karamel, Cokelat Susu, Hazelnut, Body Lembut",
-                    sca: "SCA Score 86.5",
-                    elevation: "1,200 m dpl",
-                    packaging: "Kemasan: 60kg GrainPro"
+                    origin: "Sul de Minas & Port of Santos • GrainPro Hermetic",
+                    title: "Kopi Spesialti & Komoditas Pangan",
+                    desc: "Ekspor komoditas agrikultur unggulan Brasil—termasuk biji kopi spesialti Arabika & Robusta, kakao, dan bahan pangan terkemas dengan kontrol kelembapan kontainer.",
+                    flavor: "Biji Kopi Santos, Kakao, Hasil Bumi & Bahan Pangan Ekspor",
+                    sca: "COO & Phytosanitary Ready",
+                    elevation: "HS 0901.11 / Agro Export",
+                    packaging: "Kemasan: 60kg GrainPro / Bulk"
                 },
                 {
-                    image: "{{ asset('images/products/coffee-2.png') }}?v={{ filemtime(public_path('images/products/coffee-2.png')) }}",
-                    origin: "Carmo de Minas, Brasil • Anaerobic Natural",
-                    title: "Brazil Santos Yellow Catuai Natural",
-                    desc: "Ceri kuning pilihan yang difermentasi secara anaerobik terkontrol, menghadirkan ledakan aroma buah tropis, madu liar, dan rasa manis gula tebu yang kompleks.",
-                    flavor: "Madu Liar, Markisa, Bunga Tropis, Gula Tebu",
-                    sca: "SCA Score 87.5 • Micro-lot",
-                    elevation: "1,250 m dpl",
-                    packaging: "Kemasan: 30kg Vakum Box"
-                },
-                {
-                    image: "{{ asset('images/products/coffee-3.png') }}?v={{ filemtime(public_path('images/products/coffee-3.png')) }}",
-                    origin: "Patrocinio, Cerrado Mineiro • Pulped Natural",
-                    title: "Brazil Santos Cerrado Mineiro",
-                    desc: "Kopi bersertifikat Indikasi Geografis (D.O.) dari sabana Cerrado Mineiro dengan proses pulped natural, menghasilkan keasaman rendah, body tebal, dan aftertaste kakao hitam.",
-                    flavor: "Kakao Hitam, Kacang Almond, Body Tebal, Low Acid",
-                    sca: "SCA Score 85.0 • D.O. Protected",
-                    elevation: "1,050 m dpl",
-                    packaging: "Kemasan: Kontainer 20ft / FCL"
-                },
-                {
-                    image: "{{ asset('images/products/coffee-4.png') }}?v={{ filemtime(public_path('images/products/coffee-4.png')) }}",
-                    origin: "Mogiana Paulista • Natural Sun-Dried",
-                    title: "Santos Strictly Soft Fine Cup (SSFC)",
-                    desc: "Klasifikasi ekspor premium NY 2/3 Strictly Soft Fine Cup dari wilayah Mogiana dengan profil cangkir yang sangat bersih, seimbang, dan manis kacang panggang.",
-                    flavor: "Bersih & Seimbang, Kacang Manis, Halus",
-                    sca: "SCA Score 84.0 • NY 2/3 SSFC",
-                    elevation: "1,000 m dpl",
-                    packaging: "Kemasan: Karung Goni 60kg"
-                },
-                {
-                    image: "{{ asset('images/products/coffee-5.png') }}?v={{ filemtime(public_path('images/products/coffee-5.png')) }}",
-                    origin: "Minas Gerais • 100% Chemical-Free Decaf",
-                    title: "Santos Decaf Swiss Water Process",
-                    desc: "Diproses secara alami menggunakan metode Swiss Water tanpa pelarut kimia untuk mengekstrak 99.9% kafein sambil tetap mempertahankan cita rasa kakao lembut dan walnut.",
-                    flavor: "Tanpa Kimia, Kakao Lembut, Walnut",
-                    sca: "SCA Score 83.5 • 99.9% Bebas Kafein",
-                    elevation: "1,100 m dpl",
-                    packaging: "Kemasan: Multi-Barrier 60kg"
-                },
-                {
-                    image: "{{ asset('images/products/coffee-6.png') }}?v={{ filemtime(public_path('images/products/coffee-6.png')) }}",
-                    origin: "Santos Select Blend • Full City Roast Ready",
-                    title: "Santos Espresso Master Blend",
-                    desc: "Racikan khusus ekspor yang dirancang untuk profil Full City Roast, menghasilkan crema tebal keemasan dengan karakter dark cocoa dan manis molase yang kuat.",
-                    flavor: "Crema Tebal, Dark Cocoa, Molase",
-                    sca: "SCA Score 85.5 • Master Blend",
-                    elevation: "1,150 m dpl",
-                    packaging: "Kemasan: Karung Foil 60kg"
+                    image: "{{ asset('images/tentang-kami-bg.jpg') }}",
+                    origin: "GRU Airport & Last-Mile Fleet • Door-to-Door Express",
+                    title: "Paket Ekspres, Tekstil & E-Commerce",
+                    desc: "Pengiriman lintas negara untuk produk garmen, tekstil, alas kaki, serta paket ritel e-commerce yang langsung terhubung ke armada mobil kurir pengantaran alamat tujuan.",
+                    flavor: "Tekstil, Garmen, Alas Kaki, Paket Ritel & Pengiriman E-Commerce",
+                    sca: "Last-Mile Courier Ready",
+                    elevation: "HS 6203.42 / Express",
+                    packaging: "Kemasan: Carton Box / Parcel"
                 }
             ];
 
@@ -2013,13 +2013,13 @@
                     style="color: var(--kontak-heading-color);">
                     {{ __('Siap Memulai Pengiriman') }}<br>
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
-                        {{ __('Kopi Spesialti Anda?') }}
+                        {{ __('Kargo Global Anda?') }}
                     </span>
                 </h2>
 
                 {{-- Subtitle --}}
                 <p class="text-sm sm:text-base leading-relaxed mb-8 max-w-lg" style="color: var(--kontak-muted-color);">
-                    {{ __('Hubungi perwakilan Santos Exporters S.A. di Pelabuhan Santos atau lacak langsung nomor resi kontainer Anda secara instan.') }}
+                    {{ __('Hubungi perwakilan operasional CargoTrace di Pelabuhan Santos, Brasil atau lacak langsung nomor resi kontainer Anda secara instan.') }}
                 </p>
 
                 {{-- 4 Interactive Contact Info Cards (Tap-friendly for Mobile/HP & Desktop) --}}

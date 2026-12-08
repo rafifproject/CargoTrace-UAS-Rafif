@@ -166,40 +166,55 @@
                     </div>
 
                     <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Kategori Kargo / Barang <span class="text-rose-500">*</span></label>
+                        <select id="cargo_category_select" onchange="applyCargoCategoryPreset(this.value)" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            <option value="GENERAL">📦 General Cargo &amp; Kontainer FCL/LCL (HS 9999.00.00)</option>
+                            <option value="ELECTRONICS">💻 Elektronik, IT &amp; Mesin Presisi (HS 8471.30.00)</option>
+                            <option value="PHARMA">💊 Farmasi, Vaksin &amp; Cold-Chain (HS 3004.90.00)</option>
+                            <option value="AUTOMOTIVE">⚙️ Otomotif &amp; Suku Cadang Industri (HS 8708.99.00)</option>
+                            <option value="TEXTILE">👕 Tekstil, Garmen &amp; Paket Ritel (HS 6203.42.00)</option>
+                            <option value="COFFEE">☕ Komoditas Pangan &amp; Kopi Spesialti Brasil (HS 0901.11.00)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-1">
                         <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Komoditas Kargo <span class="text-rose-500">*</span></label>
-                        <input type="text" name="cargo_type" value="{{ old('cargo_type', 'Kopi Ekspor Brazil Santos (Specialty Coffee)') }}" required class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('cargo_type') border-rose-400 @enderror">
+                        <input type="text" id="cargo_type_input" name="cargo_type" value="{{ old('cargo_type', 'General Cargo & Industrial Containers') }}" oninput="calculateEstimates()" required class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 @error('cargo_type') border-rose-400 @enderror">
                         @error('cargo_type')<p class="text-rose-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
-                    <div class="col-span-2 sm:col-span-1">
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Varietas Kopi Brazil Santos</label>
-                        <select name="coffee_variety" onchange="calculateEstimates()" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                            <option value="Kopi Brazil Santos Bourbon Specialty" {{ old('coffee_variety') === 'Kopi Brazil Santos Bourbon Specialty' ? 'selected' : '' }}>Kopi Brazil Santos Bourbon Specialty</option>
-                            <option value="Brazil Santos Strictly Soft Fine Cup (SSFC)" {{ old('coffee_variety') === 'Brazil Santos Strictly Soft Fine Cup (SSFC)' ? 'selected' : '' }}>Brazil Santos Strictly Soft Fine Cup (SSFC)</option>
-                            <option value="Brazil Santos Yellow Catuai Natural Micro-lot" {{ old('coffee_variety') === 'Brazil Santos Yellow Catuai Natural Micro-lot' ? 'selected' : '' }}>Brazil Santos Yellow Catuai Natural Micro-lot</option>
-                            <option value="Brazil Santos Cerrado Mineiro Single-Origin" {{ old('coffee_variety') === 'Brazil Santos Cerrado Mineiro Single-Origin' ? 'selected' : '' }}>Brazil Santos Cerrado Mineiro Single-Origin</option>
-                            <option value="Brazil Santos Decaf Swiss Water Process" {{ old('coffee_variety') === 'Brazil Santos Decaf Swiss Water Process' ? 'selected' : '' }}>Brazil Santos Decaf Swiss Water Process</option>
-                            <option value="Brazil Santos Espresso Roast Master Blend" {{ old('coffee_variety') === 'Brazil Santos Espresso Roast Master Blend' ? 'selected' : '' }}>Brazil Santos Espresso Roast Master Blend</option>
-                        </select>
+                    <div id="coffee-fields-wrapper" class="col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 hidden">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Varietas Kopi Brazil Santos (Opsional)</label>
+                            <select name="coffee_variety" onchange="calculateEstimates()" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                <option value="">— Non-Kopi / Umum —</option>
+                                <option value="Kopi Brazil Santos Bourbon Specialty" {{ old('coffee_variety') === 'Kopi Brazil Santos Bourbon Specialty' ? 'selected' : '' }}>Kopi Brazil Santos Bourbon Specialty</option>
+                                <option value="Brazil Santos Strictly Soft Fine Cup (SSFC)" {{ old('coffee_variety') === 'Brazil Santos Strictly Soft Fine Cup (SSFC)' ? 'selected' : '' }}>Brazil Santos Strictly Soft Fine Cup (SSFC)</option>
+                                <option value="Brazil Santos Yellow Catuai Natural Micro-lot" {{ old('coffee_variety') === 'Brazil Santos Yellow Catuai Natural Micro-lot' ? 'selected' : '' }}>Brazil Santos Yellow Catuai Natural Micro-lot</option>
+                                <option value="Brazil Santos Cerrado Mineiro Single-Origin" {{ old('coffee_variety') === 'Brazil Santos Cerrado Mineiro Single-Origin' ? 'selected' : '' }}>Brazil Santos Cerrado Mineiro Single-Origin</option>
+                                <option value="Brazil Santos Decaf Swiss Water Process" {{ old('coffee_variety') === 'Brazil Santos Decaf Swiss Water Process' ? 'selected' : '' }}>Brazil Santos Decaf Swiss Water Process</option>
+                                <option value="Brazil Santos Espresso Roast Master Blend" {{ old('coffee_variety') === 'Brazil Santos Espresso Roast Master Blend' ? 'selected' : '' }}>Brazil Santos Espresso Roast Master Blend</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Grade / Kualitas Komoditas</label>
+                            <select name="coffee_grade" onchange="calculateEstimates()" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                                <option value="Standard Export Commercial Grade" {{ old('coffee_grade') === 'Standard Export Commercial Grade' ? 'selected' : '' }}>Standard Export Commercial Grade</option>
+                                <option value="Specialty Grade 1 (SCA Score 84+)" {{ old('coffee_grade') === 'Specialty Grade 1 (SCA Score 84+)' ? 'selected' : '' }}>Specialty Grade 1 (SCA Score 84+) — Premium</option>
+                                <option value="Industrial / High-Value Priority" {{ old('coffee_grade') === 'Industrial / High-Value Priority' ? 'selected' : '' }}>Industrial / High-Value Priority</option>
+                                <option value="Cold-Chain Temperature Controlled" {{ old('coffee_grade') === 'Cold-Chain Temperature Controlled' ? 'selected' : '' }}>Cold-Chain Temperature Controlled</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <div class="col-span-2 sm:col-span-1">
-                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">Grade / Kualitas Kopi Ekspor</label>
-                        <select name="coffee_grade" onchange="calculateEstimates()" class="w-full px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                            <option value="Specialty Grade 1 (SCA Score 84+)" {{ old('coffee_grade') === 'Specialty Grade 1 (SCA Score 84+)' ? 'selected' : '' }}>Specialty Grade 1 (SCA Score 84+) — Premium Green Beans</option>
-                            <option value="Strictly Soft Fine Cup NY 2/3" {{ old('coffee_grade') === 'Strictly Soft Fine Cup NY 2/3' ? 'selected' : '' }}>Strictly Soft Fine Cup NY 2/3 — Export Standard</option>
-                            <option value="Exclusive Micro-Lot Nano Batch" {{ old('coffee_grade') === 'Exclusive Micro-Lot Nano Batch' ? 'selected' : '' }}>Exclusive Micro-Lot Nano Batch — Roasted / Green</option>
-                            <option value="Commercial Export Grade A" {{ old('coffee_grade') === 'Commercial Export Grade A' ? 'selected' : '' }}>Commercial Export Grade A</option>
-                        </select>
-                    </div>
-
-                    {{-- JUMLAH PEMESANAN KOPI (BERAT KG) LANGSUNG DI BAGIAN 2 --}}
+                    {{-- JUMLAH PEMESANAN / BERAT KARGO (KG) --}}
                     <div class="col-span-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                         <div class="flex items-center justify-between mb-1.5">
                             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                                Jumlah Pesanan Biji Kopi (kg) <span class="text-rose-500">*</span>
+                                Total Berat Kargo (kg) <span class="text-rose-500">*</span>
                             </label>
-                            <span class="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium">Standar Ekspor Santos (@60 kg / Karung Goni)</span>
+                            <span class="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium">Estimasi Koli / Kemasan (@60 kg per Unit)</span>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2">
                             <div class="relative flex-1">
@@ -1215,6 +1230,27 @@ function filterCarriers(query) {
     });
 }
 
+function applyCargoCategoryPreset(cat) {
+    const presets = {
+        GENERAL: { label: 'General Cargo & Industrial Containers', hs: '9999.00.00' },
+        ELECTRONICS: { label: 'Electronics, IT Hardware & Precision Machinery', hs: '8471.30.00' },
+        PHARMA: { label: 'Pharmaceuticals, Vaccines & Cold-Chain Medical Cargo', hs: '3004.90.00' },
+        AUTOMOTIVE: { label: 'Automotive & Industrial Manufacturing Spare Parts', hs: '8708.99.00' },
+        TEXTILE: { label: 'Textiles, Apparel & Express E-Commerce Parcels', hs: '6203.42.00' },
+        COFFEE: { label: 'Brazil Santos Specialty Coffee & Agri-Commodities', hs: '0901.11.00' }
+    };
+    const p = presets[cat] || presets.GENERAL;
+    const cargoInput = document.getElementById('cargo_type_input');
+    const hsInput = document.getElementById('hs-code-input');
+    const coffeeBox = document.getElementById('coffee-fields-wrapper');
+    if (cargoInput) cargoInput.value = p.label;
+    if (hsInput) hsInput.value = p.hs;
+    if (coffeeBox) {
+        coffeeBox.classList.toggle('hidden', cat !== 'COFFEE');
+    }
+    calculateEstimates();
+}
+
 function setQuickWeight(kg) {
     const input = document.getElementById('cargo-weight-input');
     if (input) {
@@ -1237,10 +1273,14 @@ function calculateEstimates() {
     const bags = Math.max(1, Math.ceil(weight / 60));
     const volume = Math.max(0.1, +(weight * 0.0016).toFixed(2));
 
+    const cargoInput = document.getElementById('cargo_type_input');
+    const catSelect = document.getElementById('cargo_category_select');
     const varietySelect = document.querySelector('select[name="coffee_variety"]');
     const gradeSelect = document.querySelector('select[name="coffee_grade"]');
-    const varietyName = varietySelect ? varietySelect.value : 'Kopi Brazil Santos Bourbon Specialty';
-    const gradeName = gradeSelect ? gradeSelect.value : 'Specialty Grade 1 (SCA Score 84+)';
+    const isCoffee = catSelect && catSelect.value === 'COFFEE';
+    const cargoName = cargoInput && cargoInput.value ? cargoInput.value : 'General Cargo & Industrial Containers';
+    const varietyName = isCoffee && varietySelect && varietySelect.value ? varietySelect.value : cargoName;
+    const gradeName = gradeSelect ? gradeSelect.value : 'Standard Export Commercial Grade';
 
     let pricePerKg = 15.00;
     if (gradeName.includes('Micro-Lot')) pricePerKg = 22.50;
