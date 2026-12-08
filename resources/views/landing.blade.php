@@ -1122,8 +1122,8 @@
                 
                 {{-- Header Typography --}}
                 <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-3 shadow-sm border transition-all duration-300"
-                         style="background: var(--brand-glow); color: var(--brand-cyan); border-color: var(--card-border);">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase mb-3 transition-all duration-300"
+                         style="color: var(--brand-cyan);">
                         <i data-lucide="git-merge" class="w-4 h-4 animate-pulse"></i>
                         <span>{{ __('FLOWMAP SISTEM TERINTEGRASI') }}</span>
                     </div>
@@ -1758,7 +1758,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 sm:mb-16">
                 
                 <div class="lg:col-span-7 text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-4 shadow-sm bg-blue-500/10 text-blue-600 dark:text-cyan-400 border border-blue-500/20">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase mb-4 text-blue-600 dark:text-cyan-400">
                         <i data-lucide="package" class="w-3.5 h-3.5"></i>
                         <span>{{ __('Arsitektur & Fitur Unggulan') }}</span>
                     </div>
@@ -2001,9 +2001,9 @@
             {{-- Main Content: Left-Aligned (Leaving the Ship & Crane on the right completely visible) --}}
             <div class="w-full lg:max-w-xl xl:max-w-2xl text-left">
                 
-                {{-- Pill Badge --}}
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-5 shadow-sm backdrop-blur-md"
-                     style="background: var(--brand-glow); color: var(--brand-cyan); border: 1px solid var(--kontak-icon-border);">
+                {{-- Eyebrow Label --}}
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase mb-5"
+                     style="color: var(--brand-cyan);">
                     <i data-lucide="mail" class="w-3.5 h-3.5" style="color: var(--brand-cyan);"></i>
                     <span>{{ __('HUBUNGI KAMI & LACAK CEPAT') }}</span>
                 </div>

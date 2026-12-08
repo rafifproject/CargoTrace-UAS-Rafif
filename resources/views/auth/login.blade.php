@@ -210,7 +210,7 @@
 
                 {{-- Card Header --}}
                 <div class="mb-5">
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[10px] font-semibold mb-2">
+                    <div class="inline-flex items-center gap-1.5 text-amber-300 text-[11px] font-semibold mb-2">
                         <span>☕</span>
                         <span>Santos Exporters Hub</span>
                     </div>

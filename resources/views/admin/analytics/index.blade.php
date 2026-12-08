@@ -44,7 +44,7 @@
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-700">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
                     Executive Analytics Hub
                 </span>
                 <span class="text-xs text-slate-400">&bull;</span>

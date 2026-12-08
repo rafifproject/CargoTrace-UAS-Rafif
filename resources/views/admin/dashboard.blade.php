@@ -272,7 +272,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Ikhtisar Finansial Ekspor Kopi Santos (B2B)</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">T/T Wire Settled</span>
+                        <span class="text-[10px] font-bold text-emerald-300">&bull; T/T Wire Settled</span>
                     </div>
                     <p class="text-xs text-slate-300 mt-0.5">Pemantauan nilai komoditas biji kopi Brazil Santos & omset freight logistik global</p>
                 </div>
