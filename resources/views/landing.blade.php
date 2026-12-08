@@ -2272,11 +2272,11 @@
             applyTheme(isClean ? 'dark' : 'clean');
         }
 
-        // Initialize Theme from URL query or localStorage or Default to Dark
+        // Initialize Theme from URL query or localStorage or Default to Clean
         (function() {
             const urlParams = new URLSearchParams(window.location.search);
             const queryTheme = urlParams.get('theme');
-            const savedTheme = queryTheme || localStorage.getItem('cargotrace_landing_theme') || 'dark';
+            const savedTheme = queryTheme || localStorage.getItem('cargotrace_landing_theme') || 'clean';
             applyTheme(savedTheme);
         })();
 
