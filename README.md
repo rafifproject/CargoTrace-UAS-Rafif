@@ -63,39 +63,41 @@ To provide an immediate and comprehensive understanding of how the system works 
 
 ### Step-by-Step Flowmap Breakdown:
 
-#### 1. Stage 1: Pemesanan Kargo (Cargo Booking Initiation)
+#### 1. Stage 1: Landing Page & Authentication
 
-- **Actor**: Customer (Buyer / Global Roastery).
-- **Process**: The buyer logs into the Customer Portal, browses the B2B Coffee Catalog, selects bean varieties (e.g., _Yellow Catuai_, _Bourbon Specialty_), specifies container tonnage and destination port, and submits an export order.
-- **System Action**: The system initializes a shipment record in the database with status `CREATED`.
+- **Actor**: Public Visitor $\rightarrow$ Authenticated User (`Customer`, `Operator`, `Administrator`).
+- **Process**: Visitors access the public landing page (`/`) to view Brazil multi-commodity export services and can perform public tracking without logging in, or sign in (`/login`) / register (`/register`) to access role-based dashboards.
 
-#### 2. Stage 2: Validasi & Penugasan Ekspedisi (Validation & Dispatch)
+#### 2. Stage 2: Cargo Booking (Customer)
 
-- **Actor**: Logistics Operator (Santos Hub Dispatcher).
-- **Process**: The operator reviews the incoming order queue, validates cargo specifications, allocates an ocean carrier (e.g., _Maersk Line_), designates the origin/destination seaports, and issues an official unique tracking number (e.g., `CT-2026-001`).
-- **System Action**: Shipment status transitions from `CREATED` $\rightarrow$ `BOOKED` $\rightarrow$ `IN_TRANSIT`.
+- **Actor**: Customer (`customer`).
+- **Process**: The customer opens the shipment booking form (`customer/shipments/create`), selects the destination country and port/airport hub (via `/api/geo/country-hubs` and Geoapify), chooses transport mode (`SEA` or `AIR`), selects the commodity category (with automatic HS Code assignment), fills item details (`shipment_items`), and specifies the last-mile `delivery_address`.
+- **System Action**: Initializes the shipment record in `shipments` and `shipment_items`.
 
-#### 3. Stage 3: Pelacakan Perjalanan (In-Transit Voyage Tracking)
+#### 3. Stage 3: Payment & Verification (Proforma Invoice & T/T Wire)
 
-- **Actors**: Logistics Operator $\leftrightarrow$ Customer.
-- **Process**: As the container vessel traverses international waters, the operator logs chronological voyage checkpoints (Port/Strait reached, timestamp, coordinates).
-- **Customer Visibility**: The customer views the vessel's live location, distance traveled, and updated ETA on their interactive **Leaflet.js** map.
-
-#### 4. Stage 4: Deteksi Keterlambatan & Exception (Delay Detection & Incident Management)
-
-- **Actors**: Automated System Engine $\rightarrow$ Logistics Operator $\rightarrow$ Customer.
+- **Actors**: System $\rightarrow$ Customer $\rightarrow$ Logistics Operator / Administrator.
 - **Process**:
-    - The system automatically compares dynamic ETA against expected arrival schedule.
-    - If delay duration exceeds the system threshold (configurable, default: 6 hours), the operator records a `ShipmentException` (_Weather Delay_, _Customs Hold_, or _Port Congestion_).
-    - The automated notification engine immediately fires real-time in-app alert notices to both the customer and operations team.
+    - The system generates a **Proforma Invoice** for the booked shipment.
+    - The customer submits payment via **T/T Wire** (`payment_status`).
+    - **Verification Branch**: If payment is **not yet verified**, the operator/system requests confirmation or re-payment from the customer. Once **verified**, the shipment proceeds to operational dispatch.
 
-#### 5. Stage 5: Penyelesaian & Analitik (Resolution, Delivery & Executive Analytics)
+#### 4. Stage 4: Operations, Tracking & Exception Handling
 
-- **Actors**: Logistics Operator $\rightarrow$ Customer $\rightarrow$ Administrator.
+- **Actor**: Logistics Operator (`operator`).
 - **Process**:
-    - Upon arrival and container handover at the destination seaport, the operator updates the status to `DELIVERED`.
-    - The customer receives delivery confirmation and download receipts.
-    - Completed shipment metrics (freight revenue, commodity GMV, export tonnage, and carrier SLA compliance) are automatically aggregated live into the **Administrator Business Intelligence Dashboard**.
+    - Assigns a `carrier` (shipping line or airline) to the verified shipment.
+    - Updates shipment status and records chronological location checkpoints in `tracking_events`.
+    - If transit disruptions occur (weather, customs hold, delay), logs them into `shipment_exceptions`.
+
+#### 5. Stage 5: Real-Time Monitoring & Executive Reporting
+
+- **Actors**: Customer & Administrator (`admin`).
+- **Process**:
+    - **Customer**: Monitors live route and vessel/aircraft/last-mile position on the interactive map (`map.blade.php`) and receives real-time updates in `notifications`.
+    - **Administrator**: Monitors global operations on the Executive Dashboard (continent, sea/air/last-mile filters, SLA & on-time performance), manages master data (`users`, `locations`, `carriers`), and reviews `audit_logs`.
+
+> **Core Tables Referenced in Flowmap (9 Tables)**: `shipments`, `shipment_items`, `tracking_events`, `shipment_exceptions`, `carriers`, `locations`, `users`, `notifications`, and `audit_logs`.
 
 ---
 
