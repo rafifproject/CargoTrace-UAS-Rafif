@@ -68,24 +68,52 @@
         body { font-family: 'Inter', sans-serif; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); }
+        ::-webkit-scrollbar-thumb { background: rgba(102, 98, 91, 0.28); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(15, 56, 43, 0.45); }
+
+        /* Harmonized Soft Ivory Cards & Interactive Back-Shadow */
+        html:not(.dark) main .bg-white {
+            background-color: #FCF9F4 !important;
+            border-color: #E2DACD !important;
+            box-shadow: 0 2px 6px rgba(15, 56, 43, 0.04);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+        }
+        html:not(.dark) main .rounded-xl.bg-white:hover,
+        html:not(.dark) main .rounded-2xl.bg-white:hover {
+            transform: translateY(-2px);
+            border-color: #D1C5B4 !important;
+            box-shadow: 0 12px 24px -8px rgba(15, 56, 43, 0.14), 0 4px 10px -4px rgba(158, 63, 34, 0.06) !important;
+        }
+        html:not(.dark) main .bg-cyan-600,
+        html:not(.dark) main .bg-sky-600,
+        html:not(.dark) main .bg-blue-600 {
+            background-color: #0F382B !important;
+        }
+        html:not(.dark) main .bg-cyan-600:hover,
+        html:not(.dark) main .hover\:bg-cyan-500:hover {
+            background-color: #164D3B !important;
+        }
+        html:not(.dark) main .text-cyan-600,
+        html:not(.dark) main .text-cyan-500,
+        html:not(.dark) main .text-sky-600 {
+            color: #9E3F22 !important;
+        }
     </style>
     @stack('styles')
 </head>
-<body class="h-full bg-slate-50 text-slate-800 dark:bg-[#070C1E] dark:text-slate-100 transition-colors duration-200 antialiased flex flex-col">
+<body class="h-full bg-[#F4EFE6] text-[#26201B] dark:bg-[#121614] dark:text-slate-100 transition-colors duration-200 antialiased flex flex-col">
 
     <div class="flex h-[100dvh] overflow-hidden relative">
         <!-- Mobile Sidebar Backdrop -->
         <div id="portal-sidebar-backdrop" onclick="closePortalSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
 
         <!-- ==================== SIDEBAR CUSTOMER ==================== -->
-        <aside id="portal-sidebar" class="fixed inset-y-0 left-0 lg:static w-64 bg-[#0A1128] text-slate-300 flex flex-col flex-shrink-0 z-50 lg:z-30 border-r border-slate-800 select-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+        <aside id="portal-sidebar" class="fixed inset-y-0 left-0 lg:static w-56 bg-[#0F382B] text-[#E6E1D6] flex flex-col flex-shrink-0 z-50 lg:z-30 border-r border-[#1A4D3C] select-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
             <!-- Sidebar Header / Unified Brand & Organization Card -->
-            <div class="p-3.5 border-b border-slate-800/80 bg-gradient-to-b from-[#0A1128] to-[#0d1633]">
+            <div class="p-2.5 border-b border-white/10 bg-white/[0.03] backdrop-blur-md">
                 <!-- Main Brand Row -->
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 flex-shrink-0 drop-shadow-[0_0_12px_rgba(0,194,255,0.4)]">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 flex-shrink-0 drop-shadow-[0_0_10px_rgba(0,194,255,0.35)]">
                         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
                             <defs>
                                 <linearGradient id="sbTopCust" x1="60" y1="20" x2="60" y2="55" gradientUnits="userSpaceOnUse">
@@ -122,7 +150,7 @@
                     </div>
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between">
-                            <h1 class="font-extrabold text-white text-[17px] tracking-tight leading-none" style="font-family: 'Outfit', sans-serif;">
+                            <h1 class="font-extrabold text-white text-[15px] tracking-tight leading-none" style="font-family: 'Outfit', sans-serif;">
                                 Cargo<span class="text-[#00C2FF]">Trace</span>
                             </h1>
                             <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-500/25">
@@ -130,18 +158,18 @@
                                 BUYER
                             </span>
                         </div>
-                        <p class="text-[10px] text-slate-400 font-medium mt-1 truncate">Customer Tracking Portal</p>
+                        <p class="text-[10px] text-slate-400 font-medium mt-0.5 truncate">Customer Tracking Portal</p>
                     </div>
                 </div>
 
                 <!-- Enterprise Organization Card -->
-                <div class="mt-3 p-2 rounded-lg bg-slate-900/60 border border-slate-800/80 flex items-center justify-between hover:border-slate-700/60 transition-colors">
+                <div class="mt-2 p-1.5 rounded-md bg-white/[0.05] backdrop-blur-sm border border-white/10 flex items-center justify-between hover:border-white/20 transition-colors">
                     <div class="flex items-center gap-2 min-w-0">
-                        <div class="w-6 h-6 rounded-md bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-xs flex-shrink-0">
-                            ☕
+                        <div class="w-6 h-6 rounded-md bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 flex-shrink-0">
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
                         </div>
                         <div class="min-w-0 flex-1">
-                            <div class="text-[11px] font-bold text-slate-200 truncate leading-tight">Santos Coffee Exporters</div>
+                            <div class="text-[11px] font-bold text-slate-200 truncate leading-tight">Santos Exporters S.A.</div>
                             <div class="text-[9px] text-amber-400 font-medium truncate flex items-center gap-1 mt-0.5">
                                 <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
                                 <span>Mitra Pembeli &bull; Roastery</span>
@@ -153,14 +181,14 @@
             </div>
 
             <!-- Sidebar Navigation Menu -->
-            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5 text-sm">
+            <nav class="flex-1 overflow-y-auto px-2.5 py-2.5 space-y-3.5 text-xs">
                 <!-- Group 1: BERANDA -->
                 <div>
-                    <div class="px-3 mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Beranda') }}</div>
-                    <ul class="space-y-1">
+                    <div class="px-2.5 mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Beranda') }}</div>
+                    <ul class="space-y-0.5">
                         <li>
-                            <a href="{{ route('customer.dashboard') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.dashboard') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30 font-semibold' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <i data-lucide="layout-dashboard" class="w-4 h-4 {{ request()->routeIs('customer.dashboard') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.dashboard') }}" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.dashboard') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50 font-semibold' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 {{ request()->routeIs('customer.dashboard') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                 <span>{{ __('Beranda') }}</span>
                             </a>
                         </li>
@@ -169,29 +197,29 @@
 
                 <!-- Group 2: PENGIRIMAN SAYA -->
                 <div>
-                    <div class="px-3 mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Pengiriman Saya') }}</div>
-                    <ul class="space-y-1">
+                    <div class="px-2.5 mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Pengiriman Saya') }}</div>
+                    <ul class="space-y-0.5">
                         <li>
-                            <a href="{{ route('customer.shipments.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.shipments.index') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <i data-lucide="package" class="w-4 h-4 {{ request()->routeIs('customer.shipments.index') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.shipments.index') }}" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.shipments.index') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <i data-lucide="package" class="w-4 h-4 {{ request()->routeIs('customer.shipments.index') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                 <span>{{ __('Pengiriman Saya') }}</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('customer.shipments.create') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.shipments.create') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <i data-lucide="package-plus" class="w-4 h-4 {{ request()->routeIs('customer.shipments.create') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.shipments.create') }}" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.shipments.create') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <i data-lucide="package-plus" class="w-4 h-4 {{ request()->routeIs('customer.shipments.create') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                 <span>{{ __('Pesan Pengiriman') }}</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('customer.tracking.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.tracking.index') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <i data-lucide="git-commit" class="w-4 h-4 {{ request()->routeIs('customer.tracking.index') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.tracking.index') }}" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.tracking.index') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <i data-lucide="git-commit" class="w-4 h-4 {{ request()->routeIs('customer.tracking.index') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                 <span>{{ __('Riwayat Pelacakan') }}</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('customer.shipments.map') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.shipments.map') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <i data-lucide="globe-2" class="w-4 h-4 {{ request()->routeIs('customer.shipments.map') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.shipments.map') }}" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.shipments.map') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <i data-lucide="globe-2" class="w-4 h-4 {{ request()->routeIs('customer.shipments.map') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                 <span>{{ __('Peta Pengiriman') }}</span>
                             </a>
                         </li>
@@ -200,12 +228,12 @@
 
                 <!-- Group 3: KENDALA & BANTUAN -->
                 <div>
-                    <div class="px-3 mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Kendala & Bantuan') }}</div>
-                    <ul class="space-y-1">
+                    <div class="px-2.5 mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Kendala & Bantuan') }}</div>
+                    <ul class="space-y-0.5">
                         <li>
-                            <a href="{{ route('customer.exceptions.index') }}" class="flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.exceptions.index') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <div class="flex items-center gap-3">
-                                    <i data-lucide="alert-triangle" class="w-4 h-4 {{ request()->routeIs('customer.exceptions.index') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.exceptions.index') }}" class="flex items-center justify-between px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.exceptions.index') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="alert-triangle" class="w-4 h-4 {{ request()->routeIs('customer.exceptions.index') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                     <span>{{ __('Pengecualian / Kendala') }}</span>
                                 </div>
                                 @php
@@ -224,12 +252,12 @@
 
                 <!-- Group 4: AKUN SAYA -->
                 <div>
-                    <div class="px-3 mb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Akun Saya') }}</div>
-                    <ul class="space-y-1">
+                    <div class="px-2.5 mb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">{{ __('Akun Saya') }}</div>
+                    <ul class="space-y-0.5">
                         <li>
-                            <a href="{{ route('customer.notifications.index') }}" class="flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.notifications.index') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <div class="flex items-center gap-3">
-                                    <i data-lucide="bell" class="w-4 h-4 {{ request()->routeIs('customer.notifications.index') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.notifications.index') }}" class="flex items-center justify-between px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.notifications.index') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="bell" class="w-4 h-4 {{ request()->routeIs('customer.notifications.index') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                     <span>{{ __('Pusat Notifikasi') }}</span>
                                 </div>
                                 @php
@@ -238,13 +266,13 @@
                                     })->where('is_read', false)->count();
                                 @endphp
                                 @if($custUnreadNotifs > 0)
-                                    <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">{{ $custUnreadNotifs }}</span>
+                                    <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-[#E8A089] border border-cyan-500/30">{{ $custUnreadNotifs }}</span>
                                 @endif
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('customer.profile.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors {{ request()->routeIs('customer.profile.index') ? 'bg-cyan-600/20 text-cyan-300 border border-cyan-500/30' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
-                                <i data-lucide="user-circle" class="w-4 h-4 {{ request()->routeIs('customer.profile.index') ? 'text-cyan-400' : 'text-slate-400' }}"></i>
+                            <a href="{{ route('customer.profile.index') }}" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md font-medium transition-colors {{ request()->routeIs('customer.profile.index') ? 'bg-[#9E3F22]/25 text-[#FCF9F4] border border-[#9E3F22]/50' : 'hover:bg-slate-800/60 hover:text-white text-slate-300' }}">
+                                <i data-lucide="user-circle" class="w-4 h-4 {{ request()->routeIs('customer.profile.index') ? 'text-[#E8A089]' : 'text-slate-400' }}"></i>
                                 <span>{{ __('Profil Akun') }}</span>
                             </a>
                         </li>
@@ -253,10 +281,10 @@
             </nav>
 
             <!-- Sidebar Footer -->
-            <div class="p-3 border-t border-slate-800/80 bg-slate-900/40">
+            <div class="p-2.5 border-t border-white/10 bg-white/[0.03] backdrop-blur-md">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors border border-rose-500/20">
+                    <button type="submit" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold text-rose-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors border border-rose-500/20">
                         <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                         <span>{{ __('Keluar dari Akun') }}</span>
                     </button>
@@ -267,64 +295,64 @@
         <!-- ==================== MAIN CONTENT AREA ==================== -->
         <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
             <!-- Top Navbar -->
-            <header class="h-16 bg-white dark:bg-[#0A1128] border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 z-20 flex-shrink-0 transition-colors">
+            <header class="h-12 bg-[#FCF9F4] dark:bg-[#191F1C] border-b border-[#E2DACD] dark:border-slate-800 px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3 z-20 flex-shrink-0 transition-colors">
                 <!-- Mobile Menu Button & Search Bar -->
-                <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 max-w-md">
-                    <button type="button" onclick="togglePortalSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-cyan-500 transition-colors shrink-0" aria-label="Buka Menu">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
+                <div class="flex items-center gap-2 flex-1 min-w-0 max-w-sm">
+                    <button type="button" onclick="togglePortalSidebar()" class="lg:hidden p-1.5 rounded-md text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-cyan-500 transition-colors shrink-0" aria-label="Buka Menu">
+                        <i data-lucide="menu" class="w-4 h-4"></i>
                     </button>
                     <form method="GET" action="{{ route('customer.shipments.index') }}" class="relative w-full min-w-0">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('Lacak nomor resi pengiriman Anda...') }}" class="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-900/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-1 focus:ring-cyan-500 placeholder-slate-400 transition-colors">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('Lacak nomor resi pengiriman Anda...') }}" class="w-full pl-8 pr-2.5 py-1 text-xs bg-slate-100 dark:bg-slate-900/60 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-md focus:outline-none focus:ring-1 focus:ring-cyan-500 placeholder-slate-400 transition-colors">
                     </form>
                 </div>
 
                 <!-- Right Actions: Live Clock, Language Toggle, Theme Toggle, Notification Bell, User Menu -->
-                <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <!-- Live Global Clock -->
-                    <div class="hidden md:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800">
-                        <i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-500"></i>
+                    <div class="hidden md:flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800">
+                        <i data-lucide="clock" class="w-3 h-3 text-cyan-500"></i>
                         <span id="global-clock" class="font-mono font-medium">UTC --:-- | WIB --:--</span>
                     </div>
 
                     <!-- Quick Language Switcher Pill (ID / EN) -->
                     <a href="{{ route('locale.switch', app()->getLocale() === 'en' ? 'id' : 'en') }}"
-                       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-cyan-500/40 hover:text-cyan-500"
+                       class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold transition-all border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-cyan-500/40 hover:text-cyan-500"
                        title="{{ app()->getLocale() === 'en' ? 'Ganti ke Bahasa Indonesia' : 'Switch to English' }}">
                         <span>{{ app()->getLocale() === 'en' ? '🇬🇧 EN' : '🇮🇩 ID' }}</span>
                     </a>
 
                     <!-- Single Global Dark/Light Toggle Button -->
-                    <button id="theme-toggle" type="button" onclick="toggleGlobalTheme()" class="p-2 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-colors" title="{{ __('Beralih Tema (Terang / Gelap)') }}">
-                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
+                    <button id="theme-toggle" type="button" onclick="toggleGlobalTheme()" class="p-1.5 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-colors" title="{{ __('Beralih Tema (Terang / Gelap)') }}">
+                        <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden text-slate-600"></i>
                     </button>
 
                     <!-- Notifications Dropdown / Shortcut -->
-                    <a href="{{ route('customer.notifications.index') }}" class="relative p-2 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-colors" title="{{ __('Pusat Notifikasi') }}">
-                        <i data-lucide="bell" class="w-4 h-4"></i>
+                    <a href="{{ route('customer.notifications.index') }}" class="relative p-1.5 rounded-md text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-colors" title="{{ __('Pusat Notifikasi') }}">
+                        <i data-lucide="bell" class="w-3.5 h-3.5"></i>
                         @if($custUnreadNotifs > 0)
-                            <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-cyan-500 text-white text-[10px] font-bold flex items-center justify-center">
+                            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-cyan-500 text-white text-[9px] font-bold flex items-center justify-center">
                                 {{ $custUnreadNotifs }}
                             </span>
                         @endif
                     </a>
 
                     <!-- User Profile Dropdown / Profile Link -->
-                    <a href="{{ route('customer.profile.index') }}" class="flex items-center gap-3 pl-3 border-l border-slate-200 dark:border-slate-800 hover:opacity-90 transition-opacity">
-                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-700 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                    <a href="{{ route('customer.profile.index') }}" class="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800 hover:opacity-90 transition-opacity">
+                        <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-cyan-600 to-blue-700 text-white flex items-center justify-center font-bold text-[11px] shadow-sm">
                             {{ substr(auth()->user()->name ?? 'Customer', 0, 2) }}
                         </div>
                         <div class="hidden sm:block text-left">
                             <div class="text-xs font-semibold text-slate-800 dark:text-white leading-tight">{{ auth()->user()->company_name ?: auth()->user()->name }}</div>
-                            <div class="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium">{{ __('Customer Portal') }}</div>
+                            <div class="text-[10px] text-cyan-600 dark:text-[#E8A089] font-medium leading-tight">{{ __('Customer Portal') }}</div>
                         </div>
                     </a>
                 </div>
             </header>
 
             <!-- Main Page Body -->
-            <main class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5 lg:p-6 bg-slate-50 dark:bg-[#070C1E] transition-colors">
+            <main class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-4 bg-[#F4EFE6] dark:bg-[#121614] transition-colors">
                 <!-- Session Alerts -->
                 @if(session('status') || session('success'))
                     <div class="mb-5 flex items-center gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800/60 dark:text-emerald-300 text-sm">

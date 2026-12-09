@@ -16,9 +16,9 @@
         transform: translateY(-2px);
     }
     .tab-btn.active {
-        background: linear-gradient(135deg, #00A8E8 0%, #034078 100%) !important;
-        color: #ffffff !important;
-        box-shadow: 0 4px 14px -2px rgba(0, 168, 232, 0.4);
+        background: #0F382B !important;
+        color: #FCF9F4 !important;
+        box-shadow: 0 4px 10px -2px rgba(15, 56, 43, 0.25);
     }
     .tab-btn:not(.active) {
         background-color: transparent;
@@ -38,36 +38,36 @@
 @endpush
 
 @section('content')
-<div class="space-y-6 pb-12">
+<div class="space-y-3 pb-8">
 
     <!-- Header & Action Toolbar -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 border-b border-[#E2DACD] dark:border-slate-800 pb-3">
         <div>
-            <div class="flex items-center gap-2 mb-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+            <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#9E3F22] dark:text-amber-400">
                     Executive Analytics Hub
                 </span>
-                <span class="text-xs text-slate-400">&bull;</span>
-                <span class="text-xs text-slate-500 dark:text-slate-400">Santos Exporters S.A. Global Operations</span>
+                <span class="text-[10px] text-slate-400">&bull;</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Santos Exporters S.A. Global Operations</span>
             </div>
-            <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight font-outfit">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight font-outfit">
                 {{ __('Kecerdasan Bisnis & Analitik Rantai Pasok') }}
             </h1>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
                 {{ __('Pilih subfitur yang ingin dianalisis untuk menampilkan metrik, grafik, dan tabel data terkait secara fokus.') }}
             </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 no-print">
+        <div class="flex items-center gap-2 shrink-0 no-print">
             <!-- Period Pill -->
-            <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 shadow-2xs">
-                <i data-lucide="calendar" class="w-3.5 h-3.5 text-cyan-500"></i>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-300 shadow-2xs">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#9E3F22]"></i>
                 <span>{{ __('Tahun Berjalan 2026') }}</span>
             </div>
 
             <!-- Print / Export Report -->
             <button onclick="window.print()" type="button"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-2xs">
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-2xs">
                 <i data-lucide="printer" class="w-3.5 h-3.5 text-slate-400"></i>
                 <span>{{ __('Cetak / Ekspor PDF') }}</span>
             </button>
@@ -77,18 +77,18 @@
     <!-- ==========================================
          SUB-FEATURE TAB BAR (PILIHAN 5 SUBFITUR)
          ========================================== -->
-    <div class="tab-nav-bar bg-white dark:bg-[#0A1128] p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap gap-1.5 items-center">
+    <div class="tab-nav-bar bg-white dark:bg-[#0A1128] p-1 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap gap-1 items-center">
         <button type="button" onclick="switchAnalyticsTab('financial')" id="tab-btn-financial"
-                class="tab-btn active px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer">
-            <i data-lucide="badge-dollar-sign" class="w-4 h-4"></i>
+                class="tab-btn active px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="badge-dollar-sign" class="w-3.5 h-3.5"></i>
             <span>{{ __('1. Finansial & Pendapatan') }}</span>
         </button>
 
         <button type="button" onclick="switchAnalyticsTab('varieties')" id="tab-btn-varieties"
-                class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer">
-            <i data-lucide="coffee" class="w-4 h-4"></i>
-            <span>{{ __('2. Komoditas Kopi Terlaris') }}</span>
-            <span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-cyan-100 text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200">
+                class="tab-btn px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="package" class="w-3.5 h-3.5"></i>
+            <span>{{ __('2. Komoditas Terlaris') }}</span>
+            <span class="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] bg-[#F4EFE6] text-[#0F382B] dark:bg-slate-800 dark:text-slate-200">
                 {{ count($topVarieties) }}
             </span>
         </button>

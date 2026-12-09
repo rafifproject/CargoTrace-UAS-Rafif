@@ -28,19 +28,19 @@
            THEME VARIABLES: DARK MODE (Default) & CLEAN LIGHT MODE
            ===================================================================== */
         :root {
-            --bg-page: #060C1E;
-            --bg-alt: #08122B;
-            --text-heading: #FFFFFF;
-            --text-body: #CBD5E1;
-            --text-muted: #94A3B8;
-            --brand-cyan: #00C2FF;
-            --brand-glow: rgba(0, 194, 255, 0.5);
+            --bg-page: #0B261D;
+            --bg-alt: #0F382B;
+            --text-heading: #FCF9F4;
+            --text-body: #E2DACD;
+            --text-muted: #B8B0A2;
+            --brand-cyan: #529463;
+            --brand-glow: rgba(82, 148, 99, 0.35);
             
-            --nav-bg: rgba(6, 12, 30, 0.75);
+            --nav-bg: rgba(11, 38, 29, 0.85);
             --nav-border: rgba(255, 255, 255, 0.12);
-            --nav-link: #CBD5E1;
-            --nav-active-bg: #00C2FF;
-            --nav-active-text: #060C1E;
+            --nav-link: #E2DACD;
+            --nav-active-bg: #3E6B48;
+            --nav-active-text: #FCF9F4;
             
             --hero-bg-img: url('{{ asset('images/hero-bg-dark-v2.jpg') }}?v={{ filemtime(public_path('images/hero-bg-dark-v2.jpg')) }}');
             --hero-overlay-start: rgba(4, 14, 34, 0.76);
@@ -65,31 +65,31 @@
             --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
             --card-hover-border: rgba(0, 194, 255, 0.5);
             
-            --btn-primary-bg: #00C2FF;
-            --btn-primary-text: #060C1E;
+            --btn-primary-bg: #3E6B48;
+            --btn-primary-text: #FCF9F4;
             --btn-secondary-bg: rgba(255, 255, 255, 0.12);
             --btn-secondary-border: rgba(255, 255, 255, 0.3);
-            --btn-secondary-text: #FFFFFF;
+            --btn-secondary-text: #FCF9F4;
             
-            --wave-1: #00C2FF;
-            --wave-2: #0284C7;
+            --wave-1: #3E6B48;
+            --wave-2: #0F382B;
         }
 
-        /* Clean / Light Mode (Exact matches to user provided Clean Background & Mockup) */
+        /* Clean / Light Mode (Warm Cream & Deep Forest Green) */
         html.theme-clean {
-            --bg-page: #F8FAFC;
-            --bg-alt: #FFFFFF;
-            --text-heading: #0A1938;
-            --text-body: #334155;
-            --text-muted: #64748B;
-            --brand-cyan: #0070F3;
-            --brand-glow: rgba(0, 112, 243, 0.3);
+            --bg-page: #F4EFE6;
+            --bg-alt: #FCF9F4;
+            --text-heading: #0F382B;
+            --text-body: #3D3832;
+            --text-muted: #66625B;
+            --brand-cyan: #0F382B;
+            --brand-glow: rgba(15, 56, 43, 0.2);
             
-            --nav-bg: rgba(255, 255, 255, 0.88);
-            --nav-border: rgba(226, 232, 240, 0.9);
-            --nav-link: #334155;
-            --nav-active-bg: #0070F3;
-            --nav-active-text: #FFFFFF;
+            --nav-bg: rgba(252, 249, 244, 0.92);
+            --nav-border: rgba(226, 218, 205, 0.9);
+            --nav-link: #3D3832;
+            --nav-active-bg: #0F382B;
+            --nav-active-text: #FCF9F4;
             
             --hero-bg-img: url('{{ asset('images/hero-bg-clean-v2.jpg') }}?v={{ filemtime(public_path('images/hero-bg-clean-v2.jpg')) }}');
             --hero-overlay-start: rgba(255, 255, 255, 0.86);
@@ -114,14 +114,14 @@
             --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
             --card-hover-border: rgba(0, 112, 243, 0.4);
             
-            --btn-primary-bg: #0070F3;
-            --btn-primary-text: #FFFFFF;
-            --btn-secondary-bg: rgba(255, 255, 255, 0.9);
-            --btn-secondary-border: #CBD5E1;
-            --btn-secondary-text: #0A1938;
+            --btn-primary-bg: #0F382B;
+            --btn-primary-text: #FCF9F4;
+            --btn-secondary-bg: rgba(252, 249, 244, 0.92);
+            --btn-secondary-border: #D5C9B8;
+            --btn-secondary-text: #0F382B;
             
-            --wave-1: #0070F3;
-            --wave-2: #38BDF8;
+            --wave-1: #0F382B;
+            --wave-2: #3E6B48;
         }
 
         body {
@@ -129,6 +129,12 @@
             color: var(--text-body);
             overflow-x: hidden;
             transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        html.theme-clean .text-forest-gradient {
+            background: linear-gradient(135deg, #0F382B 0%, #2D6A4F 55%, #40916C 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent !important;
         }
 
         /* Dynamic Glassmorphism Cards */
@@ -242,9 +248,9 @@
         .ct-intro-logo { animation: ctIntroFloat 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .ct-intro-bar { animation: ctIntroBar 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
-        /* Skala tepat 75% (12px dari 16px) di laptop/desktop khusus landing page */
+        /* Skala proporsional padat (14.5px) di laptop/desktop khusus landing page */
         @media (min-width: 1024px) {
-            html { font-size: 12px; }
+            html { font-size: 14.5px; }
         }
     </style>
 </head>
@@ -254,10 +260,10 @@
     {{-- SPLASH INTRO OVERLAY (Animasi Logo CargoTrace sebelum Landing Page)       --}}
     {{-- ========================================================================= --}}
     <div id="cargotrace-intro" onclick="dismissCargoIntro()"
-         class="fixed inset-0 z-[9999] bg-[#060C1E] flex flex-col items-center justify-center px-6 transition-all duration-500 cursor-pointer select-none">
+         class="fixed inset-0 z-[9999] bg-[#0F382B] flex flex-col items-center justify-center px-6 transition-all duration-500 cursor-pointer select-none">
         <div class="relative flex flex-col items-center text-center ct-intro-logo">
-            <div class="relative w-24 h-24 sm:w-28 sm:h-28 mb-5 flex items-center justify-center">
-                <div class="absolute inset-0 rounded-full bg-cyan-500/20 blur-2xl animate-pulse"></div>
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 mb-4 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full bg-[#3E6B48]/30 blur-2xl animate-pulse"></div>
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_0_28px_rgba(0,194,255,0.75)] relative z-10">
                     <defs>
                         <linearGradient id="introCubeTop" x1="60" y1="20" x2="60" y2="55" gradientUnits="userSpaceOnUse">
@@ -288,12 +294,12 @@
                     </g>
                 </svg>
             </div>
-            <div class="font-outfit text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-1.5">
-                Cargo<span class="text-[#00C2FF]">Trace</span>
+            <div class="font-outfit text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FCF9F4] mb-1">
+                Cargo<span class="text-[#9E3F22]">Trace</span>
             </div>
-            <p class="text-xs sm:text-sm text-slate-400 tracking-wide mb-5">Global Shipment Visibility &amp; Tracking Platform</p>
-            <div class="w-44 h-1 rounded-full bg-slate-800 overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 ct-intro-bar"></div>
+            <p class="text-xs text-[#E2DACD]/80 tracking-wide mb-4">Global Shipment Visibility &amp; Tracking Platform</p>
+            <div class="w-40 h-1 rounded-full bg-white/15 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-[#3E6B48] to-[#9E3F22] ct-intro-bar"></div>
             </div>
         </div>
     </div>
@@ -317,12 +323,12 @@
     {{-- TOP NAVIGATION BAR (Floating Transparent - No Rectangle)                  --}}
     {{-- ========================================================================= --}}
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
-        <div class="w-full px-4 sm:px-8 lg:px-14 xl:px-20">
-            <div class="flex items-center justify-between h-20">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14">
                 
                 {{-- Brand Lockup: Logo 3D Box + Wordmark + Tagline --}}
-                <a href="#beranda" class="flex items-center gap-3.5 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0 drop-shadow-[0_0_15px_rgba(0,194,255,0.6)] group-hover:scale-105 transition">
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 flex-shrink-0 drop-shadow-[0_0_10px_rgba(0,194,255,0.5)] group-hover:scale-105 transition">
                         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
                             <defs>
                                 <linearGradient id="navCubeTop" x1="60" y1="20" x2="60" y2="55" gradientUnits="userSpaceOnUse">
@@ -355,64 +361,64 @@
                     </div>
 
                     <div class="flex flex-col justify-center">
-                        <span class="font-outfit text-xl sm:text-2xl font-extrabold tracking-tight leading-none" style="color: var(--text-heading)">
+                        <span class="font-outfit text-base sm:text-lg font-extrabold tracking-tight leading-none" style="color: var(--text-heading)">
                             Cargo<span style="color: var(--brand-cyan)">Trace</span>
                         </span>
-                        <span class="hidden sm:inline-block text-[10px] sm:text-[11px] font-normal tracking-wide mt-1" style="color: var(--text-muted)">
+                        <span class="hidden sm:inline-block text-[9px] sm:text-[10px] font-normal tracking-wide mt-0.5" style="color: var(--text-muted)">
                             Global Shipment Visibility & Tracking Platform
                         </span>
                     </div>
                 </a>
 
                 {{-- Center Navigation Links (6 Menu Items) --}}
-                <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
-                    <a href="#beranda" class="nav-link whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-semibold transition"
+                <nav class="hidden md:flex items-center gap-0.5 lg:gap-1">
+                    <a href="#beranda" class="nav-link whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-semibold transition"
                        style="background: var(--nav-active-bg); color: var(--nav-active-text);">
                         {{ __('Beranda') }}
                     </a>
-                    <a href="#tentang-kami" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#tentang-kami" class="nav-link whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Tentang Kami') }}
                     </a>
-                    <a href="#produk" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#produk" class="nav-link whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Produk') }}
                     </a>
-                    <a href="#alur-sistem" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#alur-sistem" class="nav-link whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Alur Sistem') }}
                     </a>
-                    <a href="#fitur" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#fitur" class="nav-link whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Fitur') }}
                     </a>
-                    <a href="#kontak" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition hover:opacity-80"
+                    <a href="#kontak" class="nav-link whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-medium transition hover:opacity-80"
                        style="color: var(--nav-link)">
                         {{ __('Kontak') }}
                     </a>
                 </nav>
 
                 {{-- Right Controls: Theme Switcher (Clean/Dark) + Language + Masuk / Login --}}
-                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     
                     {{-- Clean / Dark Theme Switcher Button --}}
                     <button id="themeToggleBtn" onclick="toggleTheme()" type="button" 
-                            class="whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold transition shadow-sm"
+                            class="whitespace-nowrap flex items-center gap-1 px-2.5 py-1 rounded-md border text-xs font-semibold transition shadow-sm"
                             style="border-color: var(--nav-border); color: var(--text-heading); background: rgba(255,255,255,0.08);"
                             title="Beralih Tema (Clean / Dark Mode)">
-                        <span id="themeToggleIcon" class="text-sm">☀️</span>
+                        <span id="themeToggleIcon" class="text-xs">☀️</span>
                         <span id="themeToggleText" class="hidden sm:inline">Clean Mode</span>
                     </button>
 
                     {{-- Language Toggle (ID / EN) --}}
-                    <div class="flex items-center border rounded-full p-0.5 text-xs shrink-0" style="border-color: var(--nav-border); background: rgba(255,255,255,0.04);">
+                    <div class="flex items-center border rounded-md p-0.5 text-[11px] shrink-0" style="border-color: var(--nav-border); background: rgba(255,255,255,0.04);">
                         <a href="{{ route('locale.switch', 'id') }}" 
-                           class="px-2 py-0.5 rounded-full transition {{ app()->getLocale() == 'id' ? 'font-bold shadow' : 'opacity-60 hover:opacity-100' }}"
+                           class="px-1.5 py-0.5 rounded transition {{ app()->getLocale() == 'id' ? 'font-bold shadow' : 'opacity-60 hover:opacity-100' }}"
                            style="{{ app()->getLocale() == 'id' ? 'background: var(--brand-cyan); color: var(--btn-primary-text);' : 'color: var(--text-body);' }}">
                             ID
                         </a>
                         <a href="{{ route('locale.switch', 'en') }}" 
-                           class="px-2 py-0.5 rounded-full transition {{ app()->getLocale() == 'en' ? 'font-bold shadow' : 'opacity-60 hover:opacity-100' }}"
+                           class="px-1.5 py-0.5 rounded transition {{ app()->getLocale() == 'en' ? 'font-bold shadow' : 'opacity-60 hover:opacity-100' }}"
                            style="{{ app()->getLocale() == 'en' ? 'background: var(--brand-cyan); color: var(--btn-primary-text);' : 'color: var(--text-body);' }}">
                             EN
                         </a>
@@ -428,23 +434,23 @@
                             $roleLabel = $currentUser->isOperator() ? 'Operator' : ($currentUser->isCustomer() ? 'Customer' : 'Admin');
                         @endphp
                         <a href="{{ $targetDashboard }}" 
-                           class="whitespace-nowrap flex items-center gap-2 px-4 py-1.5 rounded-full border transition font-semibold text-xs lg:text-sm shadow-md"
+                           class="whitespace-nowrap flex items-center gap-1.5 px-3 py-1 rounded-md border transition font-semibold text-xs shadow-sm"
                            style="border-color: var(--brand-cyan); background: var(--brand-cyan); color: var(--btn-primary-text);">
-                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
                             <span>{{ __('Dasbor') }} ({{ $roleLabel }})</span>
                         </a>
                     @else
                         <a href="{{ route('login') }}" 
-                           class="whitespace-nowrap flex items-center gap-2 px-4 py-1.5 rounded-full border transition font-semibold text-xs lg:text-sm shadow-sm hover:scale-105"
+                           class="whitespace-nowrap flex items-center gap-1.5 px-3 py-1 rounded-md border transition font-semibold text-xs shadow-sm"
                            style="border-color: var(--brand-cyan); color: var(--brand-cyan); background: rgba(255,255,255,0.06);">
-                            <i data-lucide="user" class="w-4 h-4"></i>
+                            <i data-lucide="user" class="w-3.5 h-3.5"></i>
                             <span>{{ __('Masuk / Login') }}</span>
                         </a>
                     @endauth
 
                     {{-- Mobile Hamburger --}}
-                    <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg focus:outline-none" style="color: var(--text-heading)">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    <button id="mobileMenuBtn" type="button" class="md:hidden p-1.5 rounded-md focus:outline-none" style="color: var(--text-heading)">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
@@ -466,42 +472,42 @@
     {{-- ========================================================================= --}}
     {{-- SECTION 1: HERO / BERANDA (Interactive Tracking Card + Panoramic Port)    --}}
     {{-- ========================================================================= --}}
-    <section id="beranda" class="hero-panoramic relative w-full min-h-[92vh] lg:min-h-[98vh] pt-24 pb-12 flex flex-col justify-between overflow-hidden">
+    <section id="beranda" class="hero-panoramic relative w-full min-h-[60vh] lg:min-h-[66vh] pt-16 pb-8 flex flex-col justify-between overflow-hidden">
         
         {{-- Balanced Radial Overlay to guarantee 100% text readability across center --}}
         <div class="absolute inset-0 pointer-events-none z-10"
              style="background: radial-gradient(circle at 50% 48%, var(--hero-overlay-start) 0%, var(--hero-overlay-mid) 56%, rgba(6, 12, 30, 0.35) 100%);">
         </div>
 
-        {{-- MAIN HERO CONTENT (Centered & Full Balanced Layout) --}}
-        <div class="relative z-20 w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-6 sm:pt-10 lg:pt-12 my-auto">
-            <div class="w-full max-w-4xl xl:max-w-5xl mx-auto flex flex-col items-center text-center">
+        {{-- MAIN HERO CONTENT (Centered & Compact Balanced Layout) --}}
+        <div class="relative z-20 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 my-auto">
+            <div class="w-full max-w-3xl mx-auto flex flex-col items-center text-center">
                 
                 {{-- Interactive Floating Glass Card: Real-time Shipment Tracking --}}
                 <a href="#alur-sistem"
-                   class="hero-anim-1 hero-track-card group relative w-full max-w-lg sm:max-w-xl rounded-2xl p-4 sm:p-5 mb-6 flex items-center justify-between gap-4 text-left overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                   class="hero-anim-1 hero-track-card group relative w-full max-w-md sm:max-w-lg rounded-xl p-3 sm:p-3.5 mb-4 flex items-center justify-between gap-3 text-left overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl">
                     <div class="relative z-10 flex-1 min-w-0">
-                        <div class="flex items-center gap-2 mb-1.5">
-                            <span class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0"
                                   style="background: rgba(0, 194, 255, 0.14); color: var(--brand-cyan);">
-                                <i data-lucide="ship" class="w-4 h-4"></i>
+                                <i data-lucide="ship" class="w-3.5 h-3.5"></i>
                             </span>
-                            <span class="font-outfit text-sm sm:text-base font-bold tracking-tight" style="color: var(--text-heading)">
+                            <span class="font-outfit text-xs sm:text-sm font-bold tracking-tight" style="color: var(--text-heading)">
                                 {{ __('Real-time Shipment Tracking') }}
                             </span>
                         </div>
-                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-body)">
+                        <p class="text-[11px] sm:text-xs leading-snug" style="color: var(--text-body)">
                             {{ __('Pantau posisi kapal, status kargo, dan estimasi kedatangan secara real-time dalam satu platform terpadu.') }}
                         </p>
                     </div>
 
                     {{-- Right Mini Live Route Map + Arrow --}}
-                    <div class="relative z-10 flex flex-col items-end justify-between self-stretch flex-shrink-0 w-24 sm:w-28">
-                        <span class="w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    <div class="relative z-10 flex flex-col items-end justify-between self-stretch flex-shrink-0 w-20 sm:w-24">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                               style="color: var(--text-heading);">
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                         </span>
-                        <svg viewBox="0 0 110 56" class="w-24 sm:w-28 h-12 overflow-visible" fill="none">
+                        <svg viewBox="0 0 110 56" class="w-20 sm:w-22 h-9 overflow-visible" fill="none">
                             <path d="M10 44 C 34 40, 48 18, 86 24" stroke="var(--brand-cyan)" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
                             <path d="M10 44 C 34 40, 48 18, 86 24" stroke="var(--brand-cyan)" stroke-width="2.2" stroke-linecap="round" class="route-dash-anim"/>
                             <circle cx="10" cy="44" r="3.5" fill="var(--brand-cyan)" fill-opacity="0.85"/>
@@ -512,42 +518,42 @@
                 </a>
 
                 {{-- Eyebrow with Brand Accent Bars --}}
-                <div class="hero-anim-2 flex items-center justify-center gap-3 mb-4">
-                    <div class="hidden sm:block h-[1.5px] w-10 sm:w-14" style="background: linear-gradient(to left, var(--brand-cyan), transparent);"></div>
-                    <span class="text-[11px] sm:text-xs uppercase tracking-[0.18em] font-extrabold" style="color: var(--brand-cyan)">
+                <div class="hero-anim-2 flex items-center justify-center gap-2.5 mb-2.5">
+                    <div class="hidden sm:block h-[1.5px] w-8 sm:w-10" style="background: linear-gradient(to left, var(--brand-cyan), transparent);"></div>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-extrabold" style="color: var(--brand-cyan)">
                         {{ __('GLOBAL SHIPMENT VISIBILITY & TRACKING PLATFORM') }}
                     </span>
-                    <div class="hidden sm:block h-[1.5px] w-10 sm:w-14" style="background: linear-gradient(to right, var(--brand-cyan), transparent);"></div>
+                    <div class="hidden sm:block h-[1.5px] w-8 sm:w-10" style="background: linear-gradient(to right, var(--brand-cyan), transparent);"></div>
                 </div>
 
-                {{-- Main Headline: Baris 1 "Ekspor Logistik & Kargo Brasil ke", Baris 2 "Pasar Dunia" --}}
-                <h1 class="hero-anim-3 font-outfit text-3xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.8rem] font-extrabold tracking-tight leading-[1.12] mb-5 w-full"
+                {{-- Main Headline --}}
+                <h1 class="hero-anim-3 font-outfit text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.15] mb-3 w-full"
                     style="color: var(--text-heading)">
-                    <span class="lg:whitespace-nowrap">{{ __('Ekspor Logistik & Kargo Brasil ke') }}</span><br>
-                    <span class="italic font-extrabold drop-shadow-[0_0_24px_var(--brand-glow)]" style="color: var(--brand-cyan)">
+                    <span class="lg:whitespace-nowrap text-forest-gradient">{{ __('Ekspor Logistik & Kargo Brasil ke') }}</span><br>
+                    <span class="italic font-extrabold" style="color: #9E3F22">
                         {{ __('Pasar Dunia') }}
                     </span>
                 </h1>
 
                 {{-- Descriptive Paragraph --}}
-                <p class="hero-anim-4 text-sm sm:text-base leading-relaxed mb-7 max-w-2xl mx-auto font-normal" style="color: var(--text-body)">
+                <p class="hero-anim-4 text-xs sm:text-sm leading-relaxed mb-5 max-w-xl mx-auto font-normal" style="color: var(--text-body)">
                     {{ __('CargoTrace adalah platform terpadu untuk pemesanan, pelacakan, dan manajemen pengiriman multi-komoditas (logistik umum, elektronik, farmasi, otomotif, hingga kopi) dari Brasil secara transparan dan real-time.') }}
                 </p>
 
                 {{-- CTA Buttons --}}
-                <div class="hero-anim-5 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+                <div class="hero-anim-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                     <a href="{{ route('login') }}" 
-                       class="group inline-flex items-center gap-2.5 px-7 sm:px-8 py-3.5 rounded-full font-bold text-sm sm:text-base transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-xl shadow-lg"
+                       class="group inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-lg font-bold text-xs sm:text-sm transition-all duration-200 transform hover:-translate-y-0.5 hover:shadow-lg shadow"
                        style="background: var(--btn-primary-bg); color: var(--btn-primary-text);">
-                        <i data-lucide="package" class="w-4 h-4"></i>
+                        <i data-lucide="package" class="w-3.5 h-3.5"></i>
                         <span>{{ __('Pesan Kargo Sekarang') }}</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"></i>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"></i>
                     </a>
 
                     <a href="#alur-sistem" 
-                       class="inline-flex items-center gap-2 px-7 sm:px-8 py-3.5 rounded-full font-semibold text-sm sm:text-base transition-all duration-300 backdrop-blur-md hover:scale-105"
+                       class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg font-semibold text-xs sm:text-sm transition-all duration-200 backdrop-blur-md hover:opacity-90"
                        style="background: var(--btn-secondary-bg); border: 1px solid var(--btn-secondary-border); color: var(--btn-secondary-text);">
-                        <i data-lucide="play-circle" class="w-4 h-4" style="color: var(--brand-cyan)"></i>
+                        <i data-lucide="play-circle" class="w-3.5 h-3.5" style="color: var(--brand-cyan)"></i>
                         <span>{{ __('Lihat Cara Kerja') }}</span>
                     </a>
                 </div>
@@ -556,8 +562,8 @@
         </div>
 
         {{-- Bottom spacing with smooth gradient blend into Section 2 --}}
-        <div class="relative z-20 pb-8 sm:pb-12"></div>
-        <div class="absolute bottom-0 left-0 right-0 h-24 pointer-events-none z-10"
+        <div class="relative z-20 pb-3 sm:pb-4"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-12 pointer-events-none z-10"
              style="background: linear-gradient(to bottom, transparent 0%, var(--bg-alt) 100%);"></div>
     </section>
 
@@ -565,110 +571,109 @@
     {{-- ========================================================================= --}}
     {{-- SECTION 2: TENTANG KAMI (Santos Exporters S.A. Story & Global Hub)       --}}
     {{-- ========================================================================= --}}
-    <section id="tentang-kami" class="py-14 sm:py-18 lg:py-24 relative overflow-hidden transition-colors duration-300"
+    <section id="tentang-kami" class="py-10 lg:py-12 relative overflow-hidden transition-colors duration-300"
              style="background: var(--bg-alt);">
 
         {{-- Ambient Oceanic Glows --}}
-        <div class="absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-10 w-96 h-96 rounded-full bg-blue-600/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 right-1/4 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-blue-600/10 blur-3xl pointer-events-none"></div>
 
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
             {{-- Section Header --}}
-            <div class="w-full lg:max-w-xl xl:max-w-2xl text-left mb-10 sm:mb-12">
-                <div class="flex items-center gap-2.5 mb-3">
-                    <div class="h-1 w-8 rounded-full" style="background: var(--brand-cyan)"></div>
-                    <span class="text-xs sm:text-sm font-bold tracking-wider uppercase" style="color: var(--text-heading)">
+            <div class="w-full lg:max-w-2xl text-left mb-6 sm:mb-7">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="h-0.5 w-6 rounded-full" style="background: var(--brand-cyan)"></div>
+                    <span class="text-[11px] font-bold tracking-wider uppercase" style="color: var(--text-heading)">
                         {{ __('Tentang Kami') }}
                     </span>
                 </div>
                 
-                <h2 class="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4"
+                <h2 class="font-outfit text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug mb-2 text-forest-gradient"
                     style="color: var(--text-heading)">
-                    {{ __('Rantai Pasok Kopi Spesialti') }} <br>
-                    {{ __('Berkelas Dunia dari') }} <br>
+                    {{ __('Rantai Pasok Kopi Spesialti Berkelas Dunia dari') }}
                     <span style="color: var(--brand-cyan)">{{ __('Pelabuhan Santos') }}</span>
                 </h2>
                 
-                <p class="text-sm sm:text-base leading-relaxed font-normal" style="color: var(--text-body)">
+                <p class="text-xs sm:text-sm leading-relaxed font-normal" style="color: var(--text-body)">
                     {{ __('Menghubungkan perkebunan kopi terbaik Brasil dengan roastery spesialti global di Asia, Eropa, dan Amerika melalui pelabuhan maritim terbesar di Amerika Latin.') }}
                 </p>
             </div>
 
             {{-- 2 Columns: Story & Mission (Left) + 4 Metric Cards (Right) --}}
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
                 
                 {{-- Left: Mission, Historical Context & Traceability Card --}}
                 <div class="lg:col-span-7 flex">
-                    <div class="theme-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 w-full h-full"
+                    <div class="theme-card rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-4 w-full h-full"
                          style="background: var(--card-bg); border: 1px solid var(--card-border);">
                         <div>
-                            <div class="flex items-center gap-3.5 mb-5">
-                                <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0"
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
                                      style="background: rgba(0, 112, 243, 0.1); border: 1px solid var(--card-border); color: var(--brand-cyan);">
-                                    <i data-lucide="layers" class="w-6 h-6"></i>
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
                                 </div>
-                                <h3 class="font-outfit text-lg sm:text-xl font-bold leading-snug" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-base sm:text-lg font-bold leading-snug" style="color: var(--text-heading)">
                                     {{ __('Pusat Ekspor Kopi Global') }} <span style="color: var(--brand-cyan)">{{ __('Terbesar di Dunia') }}</span>
                                 </h3>
                             </div>
                             
-                            <p class="text-sm leading-relaxed mb-4" style="color: var(--text-body)">
+                            <p class="text-xs leading-relaxed mb-2.5" style="color: var(--text-body)">
                                 {{ __('Pelabuhan Santos (Porto de Santos), yang terletak di negara bagian São Paulo, Brasil, merupakan pintu gerbang ekspor maritim bagi lebih dari 80% kopi Brasil ke pasar dunia. Berdiri di jantung ekosistem logistik maritim ini, Santos Exporters S.A. mengintegrasikan perkebunan kopi terbaik di Minas Gerais, Sul de Minas, dan Mogiana langsung ke kapal kontainer laut.') }}
                             </p>
                             
-                            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-body)">
+                            <p class="text-xs leading-relaxed mb-3.5" style="color: var(--text-body)">
                                 {{ __('Melalui platform CargoTrace, kami menghilangkan ketidakpastian pengiriman laut: setiap kontainer kopi dipantau kelembapannya, dilengkapi sertifikasi Specialty Coffee Association (SCA), dan dapat dilacak pergerakan AIS kapal secara transparan dari dermaga muat hingga tiba di pelabuhan tujuan pembeli.') }}
                             </p>
 
-                            <div class="flex flex-wrap gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold"
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-semibold"
                                       style="background: rgba(0, 112, 243, 0.08); border: 1px solid var(--card-border); color: var(--brand-cyan);">
-                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                    <i data-lucide="shield-check" class="w-3 h-3"></i>
                                     {{ __('Sertifikasi Ekspor COO & Phytosanitary') }}
                                 </span>
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold"
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[10px] font-semibold"
                                       style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); color: #10B981;">
-                                    <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                                    <i data-lucide="radio" class="w-3 h-3"></i>
                                     {{ __('Pemantauan AIS & IoT Kelembapan Real-Time') }}
                                 </span>
                             </div>
                         </div>
 
                         {{-- 3 Value Pillars at the bottom of the card --}}
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t" style="border-color: var(--nav-border)">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3.5 border-t" style="border-color: var(--nav-border)">
                             
                             {{-- Pillar 1: Multi-Commodity --}}
-                            <div class="flex items-start gap-2.5">
-                                <div class="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center flex-shrink-0 text-emerald-500 mt-0.5">
-                                    <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-md bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center flex-shrink-0 text-emerald-500 mt-0.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">Multi-Komoditas</h4>
-                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Mendukung kargo umum, elektronik, farmasi & hasil bumi') }}</p>
+                                    <h4 class="font-bold text-xs leading-tight" style="color: var(--text-heading)">Multi-Komoditas</h4>
+                                    <p class="text-[10px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Mendukung kargo umum, elektronik, farmasi & hasil bumi') }}</p>
                                 </div>
                             </div>
 
                             {{-- Pillar 2: Sealed & Cold-Chain --}}
-                            <div class="flex items-start gap-2.5">
-                                <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0 mt-0.5"
                                      style="background: rgba(0, 112, 243, 0.12); border: 1px solid var(--card-border); color: var(--brand-cyan);">
-                                    <i data-lucide="package" class="w-4 h-4 stroke-[2.5]"></i>
+                                    <i data-lucide="package" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">Cold-Chain &amp; Segel</h4>
-                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Kontainer bersegel GPS & kontrol suhu terstandar') }}</p>
+                                    <h4 class="font-bold text-xs leading-tight" style="color: var(--text-heading)">Cold-Chain &amp; Segel</h4>
+                                    <p class="text-[10px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Kontainer bersegel GPS & kontrol suhu terstandar') }}</p>
                                 </div>
                             </div>
 
                             {{-- Pillar 3: Customs & SLA --}}
-                            <div class="flex items-start gap-2.5">
-                                <div class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center flex-shrink-0 text-amber-500 mt-0.5">
-                                    <i data-lucide="award" class="w-4 h-4 stroke-[2.5]"></i>
+                            <div class="flex items-start gap-2">
+                                <div class="w-6 h-6 rounded-md bg-amber-500/15 border border-amber-500/30 flex items-center justify-center flex-shrink-0 text-amber-500 mt-0.5">
+                                    <i data-lucide="award" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-xs sm:text-sm leading-tight" style="color: var(--text-heading)">HS Code &amp; SLA</h4>
-                                    <p class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Deklarasi bea cukai & pemantauan deviasi otomatis') }}</p>
+                                    <h4 class="font-bold text-xs leading-tight" style="color: var(--text-heading)">HS Code &amp; SLA</h4>
+                                    <p class="text-[10px] mt-0.5 leading-snug" style="color: var(--text-muted)">{{ __('Deklarasi bea cukai & pemantauan deviasi otomatis') }}</p>
                                 </div>
                             </div>
 
@@ -677,86 +682,86 @@
                 </div>
 
                 {{-- Right: Santos Port Visual Showcase Card + 4 Metric Cards --}}
-                <div class="lg:col-span-5 flex flex-col gap-4 h-full">
+                <div class="lg:col-span-5 flex flex-col gap-3 h-full">
                     
                     {{-- Santos Port Brazil Visual Showcase Card --}}
-                    <div class="theme-card relative rounded-2xl overflow-hidden shadow-xl border group flex-shrink-0"
+                    <div class="theme-card relative rounded-xl overflow-hidden shadow-md border group flex-shrink-0"
                          style="background: var(--card-bg); border-color: var(--card-border);">
                         <img src="{{ asset('images/tentang-kami-bg.jpg') }}" alt="Porto de Santos Brazil" 
-                             class="w-full h-40 sm:h-44 object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                             class="w-full h-28 sm:h-32 object-cover object-top group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-[var(--card-bg)] via-transparent to-transparent"></div>
-                        <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
-                            <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-blue-600/90 text-white shadow-sm backdrop-blur-sm uppercase tracking-wider">
+                        <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
+                            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-[#0F382B]/90 text-[#FCF9F4] shadow-sm backdrop-blur-sm uppercase tracking-wider">
                                 Porto de Santos • Brazil
                             </span>
-                            <span class="text-xs font-semibold text-cyan-200 drop-shadow">Hub Logistik Ekspor Brasil</span>
+                            <span class="text-[11px] font-semibold text-cyan-200 drop-shadow">Hub Logistik Ekspor Brasil</span>
                         </div>
                     </div>
 
                     {{-- 4 Metric Cards (2x2 Grid) --}}
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+                    <div class="grid grid-cols-2 gap-2.5 flex-1">
                     
                     {{-- Metric 1: 40+ Global Ports --}}
-                    <div class="theme-card rounded-2xl p-5 flex items-center gap-4 relative overflow-hidden"
+                    <div class="theme-card rounded-xl p-3 flex items-center gap-2.5 relative overflow-hidden"
                          style="background: var(--card-bg); border: 1px solid var(--card-border);">
-                        <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-sm"
+                        <div class="w-9 h-9 rounded-lg flex-shrink-0 flex items-center justify-center shadow-sm"
                              style="background: rgba(2, 132, 199, 0.15); color: #0284C7;">
-                            <i data-lucide="globe" class="w-6 h-6"></i>
+                            <i data-lucide="globe" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <div class="font-outfit text-2xl sm:text-3xl font-extrabold leading-none mb-1" style="color: var(--text-heading)">
+                        <div class="min-w-0">
+                            <div class="font-outfit text-lg sm:text-xl font-extrabold leading-none mb-0.5" style="color: var(--text-heading)">
                                 40+
                             </div>
-                            <div class="text-xs sm:text-sm font-bold" style="color: var(--brand-cyan)">{{ __('Pelabuhan & Hub Global') }}</div>
-                            <p class="text-[11px] mt-0.5 leading-tight" style="color: var(--text-muted)">Santos, Priok, Rotterdam, Busan, Haneda, JFK</p>
+                            <div class="text-[11px] font-bold truncate" style="color: var(--brand-cyan)">{{ __('Pelabuhan & Hub') }}</div>
+                            <p class="text-[10px] mt-0.5 leading-tight truncate" style="color: var(--text-muted)">Santos, Priok, Rotterdam</p>
                         </div>
                     </div>
 
                     {{-- Metric 2: $6.4M+ GMV Cargo Value --}}
-                    <div class="theme-card rounded-2xl p-5 flex items-center gap-4 relative overflow-hidden"
+                    <div class="theme-card rounded-xl p-3 flex items-center gap-2.5 relative overflow-hidden"
                          style="background: var(--card-bg); border: 1px solid var(--card-border);">
-                        <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-sm"
+                        <div class="w-9 h-9 rounded-lg flex-shrink-0 flex items-center justify-center shadow-sm"
                              style="background: rgba(16, 185, 129, 0.15); color: #10B981;">
-                            <i data-lucide="layers" class="w-6 h-6"></i>
+                            <i data-lucide="layers" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <div class="font-outfit text-2xl sm:text-3xl font-extrabold leading-none mb-1" style="color: var(--text-heading)">
+                        <div class="min-w-0">
+                            <div class="font-outfit text-lg sm:text-xl font-extrabold leading-none mb-0.5" style="color: var(--text-heading)">
                                 $6.4M+
                             </div>
-                            <div class="text-xs sm:text-sm font-bold text-emerald-500">{{ __('Total Nilai Kargo (GMV)') }}</div>
-                            <p class="text-[11px] mt-0.5 leading-tight" style="color: var(--text-muted)">{{ __('Ekspor komoditas bernilai tinggi terproteksi') }}</p>
+                            <div class="text-[11px] font-bold text-emerald-500 truncate">{{ __('Total Nilai GMV') }}</div>
+                            <p class="text-[10px] mt-0.5 leading-tight truncate" style="color: var(--text-muted)">{{ __('Komoditas terproteksi') }}</p>
                         </div>
                     </div>
 
                     {{-- Metric 3: 88.6% On-Time SLA --}}
-                    <div class="theme-card rounded-2xl p-5 flex items-center gap-4 relative overflow-hidden"
+                    <div class="theme-card rounded-xl p-3 flex items-center gap-2.5 relative overflow-hidden"
                          style="background: var(--card-bg); border: 1px solid var(--card-border);">
-                        <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-sm"
+                        <div class="w-9 h-9 rounded-lg flex-shrink-0 flex items-center justify-center shadow-sm"
                              style="background: rgba(37, 99, 235, 0.15); color: #2563EB;">
-                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <div class="font-outfit text-2xl sm:text-3xl font-extrabold leading-none mb-1" style="color: var(--text-heading)">
+                        <div class="min-w-0">
+                            <div class="font-outfit text-lg sm:text-xl font-extrabold leading-none mb-0.5" style="color: var(--text-heading)">
                                 88.6%
                             </div>
-                            <div class="text-xs sm:text-sm font-bold text-blue-500">{{ __('Ketepatan Waktu (SLA)') }}</div>
-                            <p class="text-[11px] mt-0.5 leading-tight" style="color: var(--text-muted)">{{ __('Deteksi otomatis deviasi rute dan cuaca') }}</p>
+                            <div class="text-[11px] font-bold text-blue-500 truncate">{{ __('Ketepatan SLA') }}</div>
+                            <p class="text-[10px] mt-0.5 leading-tight truncate" style="color: var(--text-muted)">{{ __('Deteksi deviasi rute') }}</p>
                         </div>
                     </div>
 
                     {{-- Metric 4: 6+ Cargo Categories --}}
-                    <div class="theme-card rounded-2xl p-5 flex items-center gap-4 relative overflow-hidden"
+                    <div class="theme-card rounded-xl p-3 flex items-center gap-2.5 relative overflow-hidden"
                          style="background: var(--card-bg); border: 1px solid var(--card-border);">
-                        <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-sm"
+                        <div class="w-9 h-9 rounded-lg flex-shrink-0 flex items-center justify-center shadow-sm"
                              style="background: rgba(245, 158, 11, 0.15); color: #F59E0B;">
-                            <i data-lucide="boxes" class="w-6 h-6"></i>
+                            <i data-lucide="boxes" class="w-4 h-4"></i>
                         </div>
-                        <div>
-                            <div class="font-outfit text-2xl sm:text-3xl font-extrabold leading-none mb-1" style="color: var(--text-heading)">
+                        <div class="min-w-0">
+                            <div class="font-outfit text-lg sm:text-xl font-extrabold leading-none mb-0.5" style="color: var(--text-heading)">
                                 6+
                             </div>
-                            <div class="text-xs sm:text-sm font-bold text-amber-500">{{ __('Kategori Kargo Global') }}</div>
-                            <p class="text-[11px] mt-0.5 leading-tight" style="color: var(--text-muted)">Kontainer, Elektronik, Farmasi, Otomotif &amp; Kopi</p>
+                            <div class="text-[11px] font-bold text-amber-500 truncate">{{ __('Kategori Kargo') }}</div>
+                            <p class="text-[10px] mt-0.5 leading-tight truncate" style="color: var(--text-muted)">Kontainer, Farmasi, Kopi</p>
                         </div>
                     </div>
 
@@ -768,8 +773,8 @@
         </div>
 
         {{-- Flowing Ocean Wave at bottom of Tentang Kami transitioning into Produk --}}
-        <div class="w-full overflow-hidden leading-none pt-12 sm:pt-16 pointer-events-none">
-            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+        <div class="w-full overflow-hidden leading-none pt-6 sm:pt-8 pointer-events-none">
+            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-5 sm:h-6" preserveAspectRatio="none">
                 <path d="M0,25 C320,55 640,10 960,35 C1200,55 1360,20 1440,25 L1440,60 L0,60 Z" fill="var(--brand-cyan)" opacity="0.25"/>
                 <path d="M0,35 C280,15 600,55 920,25 C1180,45 1340,15 1440,35 L1440,60 L0,60 Z" fill="var(--bg-page)"/>
             </svg>
@@ -779,7 +784,7 @@
     {{-- ========================================================================= --}}
     {{-- SECTION 3: PRODUK KOPI SPESIALTI BRASIL (Interactive Full-Bleed Showcase) --}}
     {{-- ========================================================================= --}}
-    <section id="produk" class="relative min-h-[680px] lg:min-h-[760px] flex flex-col justify-between overflow-hidden text-white">
+    <section id="produk" class="relative min-h-[430px] lg:min-h-[470px] flex flex-col justify-between overflow-hidden text-white">
 
         {{-- Dynamic Full-Bleed Background Layer --}}
         <div class="absolute inset-0 z-0 overflow-hidden bg-[#040C1E]">
@@ -794,157 +799,157 @@
         </div>
 
         {{-- Main Content Area --}}
-        <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 sm:pt-20 pb-8 my-auto">
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-5 my-auto">
             
             {{-- Top Eyebrow --}}
-            <div class="flex items-center gap-2.5 mb-8">
-                <div class="h-1 w-8 rounded-full bg-cyan-400"></div>
-                <span class="text-xs sm:text-sm font-bold tracking-widest uppercase text-cyan-300">
+            <div class="flex items-center gap-2 mb-4">
+                <div class="h-0.5 w-6 rounded-full bg-emerald-400"></div>
+                <span class="text-[11px] font-bold tracking-widest uppercase text-emerald-300">
                     {{ __('JENIS KARGO & KOMODITAS PENGIRIMAN DARI BRASIL') }}
                 </span>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
                 
                 {{-- Left Column: Active Cargo Category Spotlight --}}
                 <div class="lg:col-span-5 flex flex-col items-start text-left" id="produk-spotlight-panel">
-                    <div class="h-[3px] w-9 rounded-full bg-amber-400 mb-3 transition-all duration-300"></div>
+                    <div class="h-[2px] w-7 rounded-full bg-amber-400 mb-2 transition-all duration-300"></div>
 
-                    <p id="produk-active-origin" class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-cyan-300 mb-2">
+                    <p id="produk-active-origin" class="text-[11px] font-semibold tracking-wider uppercase text-emerald-300 mb-1.5">
                         Port of Santos, Brasil • Sea Freight (20ft / 40ft FCL &amp; LCL)
                     </p>
 
-                    <h2 id="produk-active-title" class="font-outfit text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight leading-[1.08] uppercase text-white mb-4">
+                    <h2 id="produk-active-title" class="font-outfit text-xl sm:text-2xl lg:text-3xl font-black tracking-tight leading-[1.12] uppercase text-white mb-2.5">
                         General Cargo &amp; Kontainer Standar
                     </h2>
 
-                    <p id="produk-active-desc" class="text-sm leading-relaxed text-slate-200/90 mb-5 max-w-lg">
+                    <p id="produk-active-desc" class="text-xs leading-relaxed text-slate-200/90 mb-3.5 max-w-md">
                         Pengiriman logistik umum skala kontainer penuh (FCL) maupun konsolidasi (LCL) dari Pelabuhan Santos ke seluruh dunia, dilengkapi pelacakan checkpoint maritim dan manifest bea cukai otomatis.
                     </p>
 
                     {{-- Cargo Specifications Box --}}
-                    <div class="w-full max-w-lg rounded-2xl p-4 mb-6 border border-white/15 bg-white/10 backdrop-blur-md">
-                        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1.5">
-                            <i data-lucide="boxes" class="w-3.5 h-3.5"></i>
+                    <div class="w-full max-w-md rounded-xl p-3 mb-4 border border-white/15 bg-white/10 backdrop-blur-md">
+                        <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+                            <i data-lucide="boxes" class="w-3 h-3"></i>
                             <span>{{ __('Cakupan Barang & Penanganan') }}</span>
                         </div>
-                        <div id="produk-active-flavor" class="text-sm sm:text-base font-bold text-white mb-3">
+                        <div id="produk-active-flavor" class="text-xs sm:text-sm font-bold text-white mb-2">
                             Palet Logistik, Bahan Baku Industri, Barang Dagangan &amp; Kontainer Umum
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                            <span id="produk-active-sca" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                        <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                            <span id="produk-active-sca" class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/30">
                                 Moda: Sea / Air / Land
                             </span>
-                            <span id="produk-active-elevation" class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 flex items-center gap-1">
+                            <span id="produk-active-elevation" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 flex items-center gap-1">
                                 <i data-lucide="shield-check" class="w-3 h-3"></i> HS Code Verified
                             </span>
-                            <span id="produk-active-packaging" class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/20 flex items-center gap-1">
+                            <span id="produk-active-packaging" class="px-2 py-0.5 rounded-md bg-white/10 text-slate-200 border border-white/20 flex items-center gap-1">
                                 <i data-lucide="package" class="w-3 h-3"></i> 20ft / 40ft / Pallet
                             </span>
                         </div>
                     </div>
 
                     {{-- Action Buttons --}}
-                    <div class="flex items-center gap-3">
-                        <span class="w-11 h-11 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/30 flex-shrink-0">
-                            <i data-lucide="package-check" class="w-5 h-5"></i>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shadow-md shadow-amber-500/30 flex-shrink-0">
+                            <i data-lucide="package-check" class="w-4 h-4"></i>
                         </span>
                         <a href="{{ route('login') }}"
-                           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full border border-white/40 bg-white/10 hover:bg-cyan-500 hover:border-cyan-400 hover:text-slate-950 text-white text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-300">
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/40 bg-white/10 hover:bg-[#0F382B] hover:border-emerald-400 hover:text-white text-white text-xs font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-200">
                             <span>{{ __('Kirim Kategori Kargo Ini') }}</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
                     </div>
                 </div>
 
                 {{-- Right Column: Interactive Portrait Cargo Category Cards Strip --}}
-                <div class="lg:col-span-7 flex flex-col gap-6">
-                    <div id="produk-cards-track" class="flex items-center gap-3.5 sm:gap-4 overflow-x-auto pb-4 pt-2 px-1 no-scrollbar scroll-smooth">
+                <div class="lg:col-span-7 flex flex-col gap-3.5">
+                    <div id="produk-cards-track" class="flex items-center gap-2.5 sm:gap-3 overflow-x-auto pb-2.5 pt-1.5 px-1 no-scrollbar scroll-smooth">
                         
                         {{-- Card 0: General Cargo --}}
                         <button type="button" onclick="selectProductSlide(0)" id="produk-card-0"
-                                class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border-2 border-cyan-400 shadow-2xl scale-[1.03]">
+                                class="produk-slide-card group relative shrink-0 w-[128px] sm:w-[140px] h-[185px] sm:h-[205px] rounded-xl overflow-hidden text-left transition-all duration-500 border-2 border-cyan-400 shadow-2xl scale-[1.03]">
                             <img src="{{ asset('images/cargo-general.png') }}" alt="General Cargo & Containers" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/90 text-slate-950">FCL / LCL</div>
-                            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Logistik Umum</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">General Cargo &amp; Kontainer</div>
+                            <div class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/90 text-slate-950">FCL / LCL</div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+                                <div class="text-[9px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Logistik Umum</div>
+                                <div class="font-outfit text-xs font-extrabold text-white leading-tight mt-0.5">General Cargo &amp; Kontainer</div>
                             </div>
                         </button>
 
                         {{-- Card 1: Electronics & Machinery --}}
                         <button type="button" onclick="selectProductSlide(1)" id="produk-card-1"
-                                class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
+                                class="produk-slide-card group relative shrink-0 w-[128px] sm:w-[140px] h-[185px] sm:h-[205px] rounded-xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1">
                             <img src="{{ asset('images/cargo-electronics.png') }}" alt="Electronics & Machinery" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/90 text-white">Air Priority</div>
-                            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">High-Tech</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Elektronik &amp; Mesin Presisi</div>
+                            <div class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-500/90 text-white">Air Priority</div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+                                <div class="text-[9px] text-cyan-300 font-semibold uppercase tracking-wider truncate">High-Tech</div>
+                                <div class="font-outfit text-xs font-extrabold text-white leading-tight mt-0.5">Elektronik &amp; Mesin Presisi</div>
                             </div>
                         </button>
 
                         {{-- Card 2: Pharmaceuticals & Cold-Chain --}}
                         <button type="button" onclick="selectProductSlide(2)" id="produk-card-2"
-                                class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
+                                class="produk-slide-card group relative shrink-0 w-[128px] sm:w-[140px] h-[185px] sm:h-[205px] rounded-xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1">
                             <img src="{{ asset('images/cargo-pharma.png') }}" alt="Pharmaceuticals & Cold-Chain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/90 text-slate-950">2°C – 8°C</div>
-                            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Cold-Chain</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Farmasi &amp; Vaksin Medis</div>
+                            <div class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/90 text-slate-950">2°C – 8°C</div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+                                <div class="text-[9px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Cold-Chain</div>
+                                <div class="font-outfit text-xs font-extrabold text-white leading-tight mt-0.5">Farmasi &amp; Vaksin Medis</div>
                             </div>
                         </button>
 
                         {{-- Card 3: Automotive & Industrial --}}
                         <button type="button" onclick="selectProductSlide(3)" id="produk-card-3"
-                                class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
+                                class="produk-slide-card group relative shrink-0 w-[128px] sm:w-[140px] h-[185px] sm:h-[205px] rounded-xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1">
                             <img src="{{ asset('images/cargo-automotive.png') }}" alt="Automotive & Industrial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/90 text-white">Heavy Cargo</div>
-                            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Manufaktur</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Otomotif &amp; Suku Cadang</div>
+                            <div class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-violet-500/90 text-white">Heavy Cargo</div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+                                <div class="text-[9px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Manufaktur</div>
+                                <div class="font-outfit text-xs font-extrabold text-white leading-tight mt-0.5">Otomotif &amp; Suku Cadang</div>
                             </div>
                         </button>
 
                         {{-- Card 4: Agri-Commodities & Specialty Coffee --}}
                         <button type="button" onclick="selectProductSlide(4)" id="produk-card-4"
-                                class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
+                                class="produk-slide-card group relative shrink-0 w-[128px] sm:w-[140px] h-[185px] sm:h-[205px] rounded-xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1">
                             <img src="{{ asset('images/cargo-coffee.png') }}" alt="Agri-Commodities & Coffee" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/90 text-slate-950">Agri Export</div>
-                            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Komoditas</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Kopi &amp; Komoditas Pangan</div>
+                            <div class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/90 text-slate-950">Agri Export</div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+                                <div class="text-[9px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Komoditas</div>
+                                <div class="font-outfit text-xs font-extrabold text-white leading-tight mt-0.5">Kopi &amp; Komoditas Pangan</div>
                             </div>
                         </button>
 
                         {{-- Card 5: Express Retail & Textiles --}}
                         <button type="button" onclick="selectProductSlide(5)" id="produk-card-5"
-                                class="produk-slide-card group relative shrink-0 w-[165px] sm:w-[185px] h-[255px] sm:h-[285px] rounded-2xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1.5">
+                                class="produk-slide-card group relative shrink-0 w-[128px] sm:w-[140px] h-[185px] sm:h-[205px] rounded-xl overflow-hidden text-left transition-all duration-500 border border-white/20 opacity-80 hover:opacity-100 hover:-translate-y-1">
                             <img src="{{ asset('images/cargo-textile.png') }}" alt="Express Retail & Textiles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-                            <div class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/90 text-white">Door-to-Door</div>
-                            <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                                <div class="text-[10px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Ritel &amp; Tekstil</div>
-                                <div class="font-outfit text-sm font-extrabold text-white leading-tight mt-0.5">Paket Ekspres &amp; Garmen</div>
+                            <div class="absolute top-2.5 left-2.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-500/90 text-white">Door-to-Door</div>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+                                <div class="text-[9px] text-cyan-300 font-semibold uppercase tracking-wider truncate">Ritel &amp; Tekstil</div>
+                                <div class="font-outfit text-xs font-extrabold text-white leading-tight mt-0.5">Paket Ekspres &amp; Garmen</div>
                             </div>
                         </button>
 
                     </div>
 
                     {{-- Bottom Controls: Arrows + Progress Bar + Slide Counter --}}
-                    <div class="flex items-center gap-4 sm:gap-6 px-1">
-                        <div class="flex items-center gap-2.5 flex-shrink-0">
+                    <div class="flex items-center gap-3 sm:gap-4 px-1">
+                        <div class="flex items-center gap-2 flex-shrink-0">
                             <button type="button" onclick="stepProductSlide(-1)" aria-label="Produk Sebelumnya"
-                                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/35 bg-white/5 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95">
-                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                    class="w-8 h-8 rounded-lg border border-white/35 bg-white/5 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
                             </button>
                             <button type="button" onclick="stepProductSlide(1)" aria-label="Produk Berikutnya"
-                                    class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-white/35 bg-white/5 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95">
-                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                    class="w-8 h-8 rounded-lg border border-white/35 bg-white/5 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
                             </button>
                         </div>
 
@@ -952,7 +957,7 @@
                             <div id="produk-progress-bar" class="h-full bg-amber-400 transition-all duration-500" style="width: 16.66%;"></div>
                         </div>
 
-                        <div id="produk-slide-counter" class="font-outfit text-3xl sm:text-4xl font-black tracking-tighter text-white/95 flex-shrink-0">
+                        <div id="produk-slide-counter" class="font-outfit text-xl sm:text-2xl font-black tracking-tighter text-white/95 flex-shrink-0">
                             01
                         </div>
                     </div>
@@ -962,8 +967,8 @@
         </div>
 
         {{-- Flowing Ocean Wave at bottom of Produk transitioning into Alur Sistem --}}
-        <div class="relative z-10 w-full overflow-hidden leading-none pt-6 pointer-events-none">
-            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+        <div class="relative z-10 w-full overflow-hidden leading-none pt-4 pointer-events-none">
+            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-5 sm:h-6" preserveAspectRatio="none">
                 <path d="M0,25 C320,55 640,10 960,35 C1200,55 1360,20 1440,25 L1440,60 L0,60 Z" fill="var(--brand-cyan)" opacity="0.2"/>
                 <path d="M0,35 C280,15 600,55 920,25 C1180,45 1340,15 1440,35 L1440,60 L0,60 Z" fill="var(--bg-alt)"/>
             </svg>
@@ -1109,66 +1114,66 @@
     {{-- ========================================================================= --}}
     {{-- SECTION 4: ALUR SISTEM (Interactive 5-Stage Swimlane Flowmap Showcase)   --}}
     {{-- ========================================================================= --}}
-    <section id="alur-sistem" class="py-16 lg:py-24 relative overflow-hidden transition-colors duration-300" style="background: var(--bg-alt);">
+    <section id="alur-sistem" class="py-10 lg:py-12 relative overflow-hidden transition-colors duration-300" style="background: var(--bg-alt);">
         
         {{-- Subtle Ambient Glows --}}
-        <div class="absolute -top-32 left-1/4 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-32 right-1/4 w-96 h-96 rounded-full bg-blue-600/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-32 left-1/4 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 right-1/4 w-72 h-72 rounded-full bg-blue-600/10 blur-3xl pointer-events-none"></div>
 
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
             {{-- 1. Top Section Header & Port Santos Hero Showcase --}}
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 lg:mb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center mb-7 lg:mb-8">
                 
                 {{-- Header Typography --}}
                 <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase mb-3 transition-all duration-300"
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase mb-2 transition-all duration-300"
                          style="color: var(--brand-cyan);">
-                        <i data-lucide="git-merge" class="w-4 h-4 animate-pulse"></i>
+                        <i data-lucide="git-merge" class="w-3.5 h-3.5"></i>
                         <span>{{ __('FLOWMAP SISTEM TERINTEGRASI') }}</span>
                     </div>
 
-                    <h2 class="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-2"
+                    <h2 class="font-outfit text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug mb-1.5"
                         style="color: var(--text-heading)">
-                        {{ __('Alur Kerja Pengiriman Kargo') }}
-                        <span class="block bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 bg-clip-text text-transparent">
+                        <span class="text-forest-gradient">{{ __('Alur Kerja Pengiriman Kargo') }}</span>
+                        <span class="block text-[#9E3F22]">
                             {{ __('(5 Tahap Utama)') }}
                         </span>
                     </h2>
 
-                    <p class="text-base sm:text-lg leading-relaxed font-normal max-w-2xl mt-3" style="color: var(--text-body)">
+                    <p class="text-xs sm:text-sm leading-relaxed font-normal max-w-2xl mt-1.5" style="color: var(--text-body)">
                         {{ __('Diagram alur swimlane yang menghubungkan peran Customer (Buyer), Logistics Operator, Sistem Mesin Otomatis, dan Administrator secara harmonis dalam satu ekosistem logistik maritim.') }}
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3 mt-5">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> End-to-End SLA Guaranteed
+                    <div class="flex flex-wrap items-center gap-2 mt-3">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#0F382B]/10 text-[#0F382B] dark:text-emerald-400 border border-[#0F382B]/20">
+                            <i data-lucide="shield-check" class="w-3 h-3"></i> End-to-End SLA Guaranteed
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                            <i data-lucide="satellite" class="w-3.5 h-3.5"></i> Live AIS Satelit
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#0F382B]/10 text-[#0F382B] dark:text-emerald-400 border border-[#0F382B]/20">
+                            <i data-lucide="satellite" class="w-3 h-3"></i> Live AIS Satelit
                         </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
-                            <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Multi-Role Collaboration
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#9E3F22]/10 text-[#9E3F22] dark:text-amber-400 border border-[#9E3F22]/20">
+                            <i data-lucide="cpu" class="w-3 h-3"></i> Multi-Role Collaboration
                         </span>
                     </div>
                 </div>
 
                 {{-- Santos Port & Ship Interactive Visual Banner --}}
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border transition-all duration-500 hover:shadow-cyan-500/20 hover:scale-[1.01] group"
+                    <div class="relative rounded-xl overflow-hidden shadow-lg border transition-all duration-500 hover:shadow-cyan-500/20 group"
                          style="background: var(--card-bg); border-color: var(--card-border);">
                         <img src="{{ asset('images/alur/port-santos-banner.png') }}" 
                              alt="Pelabuhan Santos & Pengiriman Global Kopi CargoTrace" 
-                             class="w-full h-48 sm:h-56 object-cover object-center group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+                             class="w-full h-32 sm:h-36 object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3">
                             <div class="flex items-center justify-between w-full text-white">
                                 <div>
-                                    <div class="text-xs font-semibold tracking-wider text-cyan-300 uppercase flex items-center gap-1.5">
-                                        <i data-lucide="anchor" class="w-3.5 h-3.5"></i> Port of Santos, Brazil
+                                    <div class="text-[10px] font-semibold tracking-wider text-cyan-300 uppercase flex items-center gap-1">
+                                        <i data-lucide="anchor" class="w-3 h-3"></i> Port of Santos, Brazil
                                     </div>
-                                    <div class="text-sm font-bold">Rute Utama Ekspor Kopi Global</div>
+                                    <div class="text-xs font-bold">Rute Utama Ekspor Kopi Global</div>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-cyan-500/80 text-white shadow-sm backdrop-blur-sm">
+                                <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-cyan-500/80 text-white shadow-sm backdrop-blur-sm">
                                     LIVE TERMINAL
                                 </span>
                             </div>
@@ -1180,199 +1185,199 @@
 
 
             {{-- 2. The 5 Main Stages (Interactive 3D Coverflow Perspective Carousel) --}}
-            <div class="mb-14">
+            <div class="mb-7">
 
                 {{-- Quick Stepper Pills (Desktop & Mobile) --}}
-                <div class="flex items-center justify-center gap-1.5 sm:gap-2 mb-5 p-1.5 rounded-2xl border bg-slate-500/5 backdrop-blur-sm shadow-sm max-w-2xl mx-auto" style="border-color: var(--card-border);">
-                    <button type="button" onclick="selectFlowStep(1)" class="flex-1 py-1.5 px-2 text-center rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-500 hover:text-blue-500" id="mob-step-btn-1">1. Pesan</button>
-                    <button type="button" onclick="selectFlowStep(2)" class="flex-1 py-1.5 px-2 text-center rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-500 hover:text-amber-500" id="mob-step-btn-2">2. Validasi</button>
-                    <button type="button" onclick="selectFlowStep(3)" class="flex-1 py-1.5 px-2 text-center rounded-xl text-[11px] sm:text-xs font-bold transition-all text-cyan-600 bg-cyan-500/15 shadow-sm" id="mob-step-btn-3">3. Tracking</button>
-                    <button type="button" onclick="selectFlowStep(4)" class="flex-1 py-1.5 px-2 text-center rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-500 hover:text-rose-500" id="mob-step-btn-4">4. Alert</button>
-                    <button type="button" onclick="selectFlowStep(5)" class="flex-1 py-1.5 px-2 text-center rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-500 hover:text-purple-500" id="mob-step-btn-5">5. Selesai</button>
+                <div class="flex items-center justify-center gap-1 sm:gap-1.5 mb-3.5 p-1 rounded-xl border bg-slate-500/5 backdrop-blur-sm shadow-xs max-w-xl mx-auto" style="border-color: var(--card-border);">
+                    <button type="button" onclick="selectFlowStep(1)" class="flex-1 py-1 px-2 text-center rounded-lg text-[11px] font-bold transition-all text-slate-500 hover:text-blue-500" id="mob-step-btn-1">1. Pesan</button>
+                    <button type="button" onclick="selectFlowStep(2)" class="flex-1 py-1 px-2 text-center rounded-lg text-[11px] font-bold transition-all text-slate-500 hover:text-amber-500" id="mob-step-btn-2">2. Validasi</button>
+                    <button type="button" onclick="selectFlowStep(3)" class="flex-1 py-1 px-2 text-center rounded-lg text-[11px] font-bold transition-all text-cyan-600 bg-cyan-500/15 shadow-xs" id="mob-step-btn-3">3. Tracking</button>
+                    <button type="button" onclick="selectFlowStep(4)" class="flex-1 py-1 px-2 text-center rounded-lg text-[11px] font-bold transition-all text-slate-500 hover:text-rose-500" id="mob-step-btn-4">4. Alert</button>
+                    <button type="button" onclick="selectFlowStep(5)" class="flex-1 py-1 px-2 text-center rounded-lg text-[11px] font-bold transition-all text-slate-500 hover:text-purple-500" id="mob-step-btn-5">5. Selesai</button>
                 </div>
 
                 {{-- 3D Coverflow Stage --}}
-                <div class="relative w-full h-[380px] sm:h-[410px] flex items-center justify-center overflow-hidden select-none" id="flow-3d-wrapper">
+                <div class="relative w-full h-[275px] sm:h-[295px] flex items-center justify-center overflow-hidden select-none" id="flow-3d-wrapper">
                     
                     {{-- Prev Arrow Button --}}
                     <button type="button" onclick="stepCarousel(-1)" aria-label="Tahap Sebelumnya"
-                            class="absolute left-1 sm:left-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border backdrop-blur-md shadow-lg transition-all hover:scale-110 active:scale-95"
+                            class="absolute left-1 sm:left-3 z-40 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border backdrop-blur-md shadow-md transition-all hover:scale-105 active:scale-95"
                             style="background: var(--card-bg); border-color: var(--card-border); color: var(--text-heading);">
-                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
                     </button>
 
                     {{-- 3D Perspective Container --}}
                     <div id="flow-steps-container"
                          class="relative w-full h-full"
-                         style="perspective: 1300px; transform-style: preserve-3d;">
+                         style="perspective: 1200px; transform-style: preserve-3d;">
                         
                         {{-- STEP 1: Pemesanan Kargo --}}
-                        <div class="flow-3d-card theme-card rounded-3xl p-5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
-                             style="position: absolute; left: 50%; top: 50%; width: min(295px, 76vw); height: 355px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
+                        <div class="flow-3d-card theme-card rounded-xl p-3.5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
+                             style="position: absolute; left: 50%; top: 50%; width: min(235px, 72vw); height: 265px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
                              onclick="selectFlowStep(1)" id="step-card-1">
-                            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-600 to-blue-400"></div>
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-blue-400"></div>
                             <div>
-                                <div class="flex items-center justify-between mb-2.5">
-                                    <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-black text-sm flex items-center justify-center shadow-lg shadow-blue-500/30">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="w-6 h-6 rounded-md bg-blue-600 text-white font-black text-xs flex items-center justify-center shadow shadow-blue-500/30">
                                         1
                                     </span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-500 border border-blue-500/25">
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-blue-500/15 text-blue-500 border border-blue-500/25">
                                         Customer
                                     </span>
                                 </div>
-                                <h3 class="font-outfit text-base font-extrabold leading-snug group-hover:text-blue-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm font-extrabold leading-snug group-hover:text-blue-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Pemesanan Kargo') }}
                                 </h3>
-                                <p class="text-xs leading-relaxed mt-1.5" style="color: var(--text-muted)">
+                                <p class="text-[11px] leading-snug mt-1" style="color: var(--text-muted)">
                                     {{ __('Input pesanan kargo kopi, tonase, spesifikasi bean & penentuan kontainer ekspor.') }}
                                 </p>
                             </div>
 
-                            <div class="mt-3 rounded-2xl overflow-hidden bg-gradient-to-b from-blue-500/5 to-cyan-500/10 p-2.5 flex items-center justify-center border border-blue-500/15">
+                            <div class="mt-2 rounded-lg overflow-hidden bg-gradient-to-b from-blue-500/5 to-cyan-500/10 p-1.5 flex items-center justify-center border border-blue-500/15">
                                 <img src="{{ asset('images/alur/step-1-pedestal.png') }}" 
                                      alt="Step 1 Pemesanan Kargo" 
-                                     class="w-full h-28 object-contain group-hover:scale-105 transition-transform duration-500 animate-float pointer-events-none">
+                                     class="w-full h-18 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500 pointer-events-none">
                             </div>
 
-                            <div class="mt-3 pt-2.5 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-blue-500">
+                            <div class="mt-2 pt-2 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-blue-500">
                                 <span>PO &amp; Verifikasi</span>
-                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                                <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform"></i>
                             </div>
                         </div>
 
                         {{-- STEP 2: Validasi & Pengurusan Ekspedisi --}}
-                        <div class="flow-3d-card theme-card rounded-3xl p-5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
-                             style="position: absolute; left: 50%; top: 50%; width: min(295px, 76vw); height: 355px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
+                        <div class="flow-3d-card theme-card rounded-xl p-3.5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
+                             style="position: absolute; left: 50%; top: 50%; width: min(235px, 72vw); height: 265px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
                              onclick="selectFlowStep(2)" id="step-card-2">
-                            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 to-amber-300"></div>
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-amber-300"></div>
                             <div>
-                                <div class="flex items-center justify-between mb-2.5">
-                                    <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-black text-sm flex items-center justify-center shadow-lg shadow-amber-500/30">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="w-6 h-6 rounded-md bg-amber-500 text-white font-black text-xs flex items-center justify-center shadow shadow-amber-500/30">
                                         2
                                     </span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/25">
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-500 border border-amber-500/25">
                                         Operator
                                     </span>
                                 </div>
-                                <h3 class="font-outfit text-base font-extrabold leading-snug group-hover:text-amber-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm font-extrabold leading-snug group-hover:text-amber-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Validasi & Ekspedisi') }}
                                 </h3>
-                                <p class="text-xs leading-relaxed mt-1.5" style="color: var(--text-muted)">
+                                <p class="text-[11px] leading-snug mt-1" style="color: var(--text-muted)">
                                     {{ __('Pemeriksaan kelayakan kontainer, karantina, bea cukai pelabuhan, & manifest muatan.') }}
                                 </p>
                             </div>
 
-                            <div class="mt-3 rounded-2xl overflow-hidden bg-gradient-to-b from-amber-500/5 to-amber-500/10 p-2.5 flex items-center justify-center border border-amber-500/15">
+                            <div class="mt-2 rounded-lg overflow-hidden bg-gradient-to-b from-amber-500/5 to-amber-500/10 p-1.5 flex items-center justify-center border border-amber-500/15">
                                 <img src="{{ asset('images/alur/step-2-pedestal.png') }}" 
                                      alt="Step 2 Validasi Ekspedisi" 
-                                     class="w-full h-28 object-contain group-hover:scale-105 transition-transform duration-500 animate-float [animation-delay:0.8s] pointer-events-none">
+                                     class="w-full h-18 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500 pointer-events-none">
                             </div>
 
-                            <div class="mt-3 pt-2.5 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-amber-500">
+                            <div class="mt-2 pt-2 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-amber-500">
                                 <span>Stuffing Pelabuhan</span>
-                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                                <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform"></i>
                             </div>
                         </div>
 
                         {{-- STEP 3: Pelacakan Perjalanan --}}
-                        <div class="flow-3d-card theme-card rounded-3xl p-5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
-                             style="position: absolute; left: 50%; top: 50%; width: min(295px, 76vw); height: 355px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
+                        <div class="flow-3d-card theme-card rounded-xl p-3.5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
+                             style="position: absolute; left: 50%; top: 50%; width: min(235px, 72vw); height: 265px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
                              onclick="selectFlowStep(3)" id="step-card-3">
-                            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-cyan-500 to-teal-400"></div>
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-teal-400"></div>
                             <div>
-                                <div class="flex items-center justify-between mb-2.5">
-                                    <span class="w-8 h-8 rounded-full bg-cyan-500 text-white font-black text-sm flex items-center justify-center shadow-lg shadow-cyan-500/30">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="w-6 h-6 rounded-md bg-cyan-500 text-white font-black text-xs flex items-center justify-center shadow shadow-cyan-500/30">
                                         3
                                     </span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 text-cyan-500 border border-cyan-500/25">
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-cyan-500/15 text-cyan-500 border border-cyan-500/25">
                                         Sistem IoT
                                     </span>
                                 </div>
-                                <h3 class="font-outfit text-base font-extrabold leading-snug group-hover:text-cyan-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm font-extrabold leading-snug group-hover:text-cyan-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Pelacakan Perjalanan') }}
                                 </h3>
-                                <p class="text-xs leading-relaxed mt-1.5" style="color: var(--text-muted)">
+                                <p class="text-[11px] leading-snug mt-1" style="color: var(--text-muted)">
                                     {{ __('Telemetri satelit AIS real-time, koordinat lintang/bujur kapal, suhu kontainer, & ETA live.') }}
                                 </p>
                             </div>
 
-                            <div class="mt-3 rounded-2xl overflow-hidden bg-gradient-to-b from-cyan-500/5 to-cyan-500/10 p-2.5 flex items-center justify-center border border-cyan-500/15">
+                            <div class="mt-2 rounded-lg overflow-hidden bg-gradient-to-b from-cyan-500/5 to-cyan-500/10 p-1.5 flex items-center justify-center border border-cyan-500/15">
                                 <img src="{{ asset('images/alur/step-3-pedestal.png') }}" 
                                      alt="Step 3 Pelacakan Perjalanan" 
-                                     class="w-full h-28 object-contain group-hover:scale-105 transition-transform duration-500 animate-float [animation-delay:1.6s] pointer-events-none">
+                                     class="w-full h-18 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500 pointer-events-none">
                             </div>
 
-                            <div class="mt-3 pt-2.5 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-cyan-500">
+                            <div class="mt-2 pt-2 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-cyan-500">
                                 <span>Satelit AIS Live</span>
-                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                                <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform"></i>
                             </div>
                         </div>
 
                         {{-- STEP 4: Deteksi Keterlambatan & Exception --}}
-                        <div class="flow-3d-card theme-card rounded-3xl p-5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
-                             style="position: absolute; left: 50%; top: 50%; width: min(295px, 76vw); height: 355px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
+                        <div class="flow-3d-card theme-card rounded-xl p-3.5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
+                             style="position: absolute; left: 50%; top: 50%; width: min(235px, 72vw); height: 265px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
                              onclick="selectFlowStep(4)" id="step-card-4">
-                            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rose-500 to-orange-400"></div>
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-orange-400"></div>
                             <div>
-                                <div class="flex items-center justify-between mb-2.5">
-                                    <span class="w-8 h-8 rounded-full bg-rose-500 text-white font-black text-sm flex items-center justify-center shadow-lg shadow-rose-500/30">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="w-6 h-6 rounded-md bg-rose-500 text-white font-black text-xs flex items-center justify-center shadow shadow-rose-500/30">
                                         4
                                     </span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-500 border border-rose-500/25">
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-500/15 text-rose-500 border border-rose-500/25">
                                         AI Warning
                                     </span>
                                 </div>
-                                <h3 class="font-outfit text-base font-extrabold leading-snug group-hover:text-rose-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm font-extrabold leading-snug group-hover:text-rose-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Deteksi Exception') }}
                                 </h3>
-                                <p class="text-xs leading-relaxed mt-1.5" style="color: var(--text-muted)">
+                                <p class="text-[11px] leading-snug mt-1" style="color: var(--text-muted)">
                                     {{ __('Peringatan dini cuaca badai, potensi delay rute maritim, & auto-notifikasi multi-kanal.') }}
                                 </p>
                             </div>
 
-                            <div class="mt-3 rounded-2xl overflow-hidden bg-gradient-to-b from-rose-500/5 to-rose-500/10 p-2.5 flex items-center justify-center border border-rose-500/15">
+                            <div class="mt-2 rounded-lg overflow-hidden bg-gradient-to-b from-rose-500/5 to-rose-500/10 p-1.5 flex items-center justify-center border border-rose-500/15">
                                 <img src="{{ asset('images/alur/step-4-pedestal.png') }}" 
                                      alt="Step 4 Deteksi Exception" 
-                                     class="w-full h-28 object-contain group-hover:scale-105 transition-transform duration-500 animate-float [animation-delay:2.4s] pointer-events-none">
+                                     class="w-full h-18 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500 pointer-events-none">
                             </div>
 
-                            <div class="mt-3 pt-2.5 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-rose-500">
+                            <div class="mt-2 pt-2 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-rose-500">
                                 <span>Mitigasi Anomali</span>
-                                <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                                <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform"></i>
                             </div>
                         </div>
 
                         {{-- STEP 5: Penyelesaian & Analitik --}}
-                        <div class="flow-3d-card theme-card rounded-3xl p-5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
-                             style="position: absolute; left: 50%; top: 50%; width: min(295px, 76vw); height: 355px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
+                        <div class="flow-3d-card theme-card rounded-xl p-3.5 flex flex-col justify-between cursor-pointer group overflow-hidden border backdrop-blur-xl"
+                             style="position: absolute; left: 50%; top: 50%; width: min(235px, 72vw); height: 265px; background: var(--card-bg); border-color: var(--card-border); transform-origin: center center; backface-visibility: hidden; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;"
                              onclick="selectFlowStep(5)" id="step-card-5">
-                            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-600 to-indigo-500"></div>
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 to-indigo-500"></div>
                             <div>
-                                <div class="flex items-center justify-between mb-2.5">
-                                    <span class="w-8 h-8 rounded-full bg-purple-600 text-white font-black text-sm flex items-center justify-center shadow-lg shadow-purple-500/30">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="w-6 h-6 rounded-md bg-purple-600 text-white font-black text-xs flex items-center justify-center shadow shadow-purple-500/30">
                                         5
                                     </span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-500 border border-purple-500/25">
+                                    <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-purple-500/15 text-purple-500 border border-purple-500/25">
                                         Admin
                                     </span>
                                 </div>
-                                <h3 class="font-outfit text-base font-extrabold leading-snug group-hover:text-purple-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm font-extrabold leading-snug group-hover:text-purple-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Penyelesaian & Analitik') }}
                                 </h3>
-                                <p class="text-xs leading-relaxed mt-1.5" style="color: var(--text-muted)">
+                                <p class="text-[11px] leading-snug mt-1" style="color: var(--text-muted)">
                                     {{ __('Konfirmasi kargo tiba di tujuan (Delivered), POD digital, & rekap evaluasi analitik bisnis.') }}
                                 </p>
                             </div>
 
-                            <div class="mt-3 rounded-2xl overflow-hidden bg-gradient-to-b from-purple-500/5 to-purple-500/10 p-2.5 flex items-center justify-center border border-purple-500/15">
+                            <div class="mt-2 rounded-lg overflow-hidden bg-gradient-to-b from-purple-500/5 to-purple-500/10 p-1.5 flex items-center justify-center border border-purple-500/15">
                                 <img src="{{ asset('images/alur/step-5-pedestal.png') }}" 
                                      alt="Step 5 Penyelesaian & Analitik" 
-                                     class="w-full h-28 object-contain group-hover:scale-105 transition-transform duration-500 animate-float [animation-delay:3.2s] pointer-events-none">
+                                     class="w-full h-18 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-500 pointer-events-none">
                             </div>
 
-                            <div class="mt-3 pt-2.5 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-purple-500">
+                            <div class="mt-2 pt-2 border-t border-slate-200/40 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-purple-500">
                                 <span>SLA Delivered &amp; BI</span>
-                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
+                                <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-500"></i>
                             </div>
                         </div>
 
@@ -1380,9 +1385,9 @@
 
                     {{-- Next Arrow Button --}}
                     <button type="button" onclick="stepCarousel(1)" aria-label="Tahap Berikutnya"
-                            class="absolute right-1 sm:right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border backdrop-blur-md shadow-lg transition-all hover:scale-110 active:scale-95"
+                            class="absolute right-1 sm:right-3 z-40 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center border backdrop-blur-md shadow-md transition-all hover:scale-105 active:scale-95"
                             style="background: var(--card-bg); border-color: var(--card-border); color: var(--text-heading);">
-                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </button>
 
                 </div>
@@ -1390,59 +1395,59 @@
 
 
             {{-- 3. The Structured Information Cards (Tujuan Sistem & Aktor Hak Akses) --}}
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
                 
                 {{-- Card 1: Tujuan Alur Kerja (4 Cols) --}}
-                <div class="lg:col-span-4 theme-card rounded-2xl p-6 flex flex-col justify-between border hover:border-cyan-500/40 transition-all duration-300">
+                <div class="lg:col-span-4 theme-card rounded-xl p-4 flex flex-col justify-between border hover:border-cyan-500/40 transition-all duration-300">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white mb-4 shadow-md shadow-blue-500/20">
-                            <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#0F382B] text-[#FCF9F4] mb-2.5 shadow-xs">
+                            <i data-lucide="target" class="w-3 h-3"></i>
                             <span>{{ __('Tujuan Alur Kerja') }}</span>
                         </div>
 
-                        <h4 class="font-outfit text-base sm:text-lg font-extrabold mb-2" style="color: var(--text-heading)">
+                        <h4 class="font-outfit text-sm sm:text-base font-extrabold mb-1.5" style="color: var(--text-heading)">
                             {{ __('Transparansi Logistik Kargo Kopi') }}
                         </h4>
 
-                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-body)">
+                        <p class="text-xs leading-relaxed" style="color: var(--text-body)">
                             {{ __('Menggambarkan alur kerja sistem CargoTrace secara menyeluruh, mulai dari pemesanan hingga analitik eksekusi, dengan keterlibatan multi hak akses.') }}
                         </p>
                     </div>
 
-                    <div class="space-y-2 mt-5 pt-4 border-t border-slate-200/40 dark:border-slate-800 text-xs font-medium" style="color: var(--text-body)">
-                        <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                            <i data-lucide="check" class="w-4 h-4"></i>
+                    <div class="space-y-1.5 mt-3.5 pt-3 border-t border-slate-200/40 dark:border-slate-800 text-xs font-medium" style="color: var(--text-body)">
+                        <div class="flex items-center gap-1.5 text-[#0F382B] dark:text-emerald-400">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
                             <span>Akurasi Tracking Satelit 99.8%</span>
                         </div>
-                        <div class="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-                            <i data-lucide="check" class="w-4 h-4"></i>
+                        <div class="flex items-center gap-1.5 text-[#0F382B] dark:text-emerald-400">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
                             <span>Zero Bottleneck Dokumen Pabean</span>
                         </div>
-                        <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400">
-                            <i data-lucide="check" class="w-4 h-4"></i>
+                        <div class="flex items-center gap-1.5 text-[#9E3F22] dark:text-amber-400">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
                             <span>Notifikasi Real-Time Multi-Aktor</span>
                         </div>
                     </div>
                 </div>
 
                 {{-- Card 2: Aktor / Hak Akses (8 Cols - 4 Actor Grid) --}}
-                <div class="lg:col-span-8 theme-card rounded-2xl p-6 border hover:border-cyan-500/40 transition-all duration-300">
-                    <div class="flex items-center justify-between mb-5">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white shadow-md shadow-blue-500/20">
-                            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                <div class="lg:col-span-8 theme-card rounded-xl p-4 border hover:border-cyan-500/40 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#0F382B] text-[#FCF9F4] shadow-xs">
+                            <i data-lucide="users" class="w-3 h-3"></i>
                             <span>{{ __('Aktor / Hak Akses') }}</span>
                         </div>
-                        <span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400">4 Hak Akses Terintegrasi</span>
+                        <span class="text-[11px] font-semibold text-cyan-600 dark:text-cyan-400">4 Hak Akses Terintegrasi</span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         
                         {{-- Actor 1: Customer (Buyer) --}}
-                        <div class="p-3.5 rounded-xl border transition-all duration-300 hover:scale-[1.02] flex items-start gap-3 cursor-pointer"
+                        <div class="p-2.5 rounded-lg border transition-all duration-200 hover:border-blue-400/50 flex items-start gap-2.5 cursor-pointer"
                              id="actor-card-1"
                              onclick="selectActorStep(1)"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-blue-500/40 shadow-sm bg-blue-100 dark:bg-blue-950 flex items-center justify-center">
+                            <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-blue-500/40 bg-blue-100 dark:bg-blue-950 flex items-center justify-center">
                                 <img src="{{ asset('images/alur/avatar-customer.png') }}" alt="Customer" class="w-full h-full object-cover">
                             </div>
                             <div class="min-w-0">
@@ -1456,11 +1461,11 @@
                         </div>
 
                         {{-- Actor 2: Logistics Operator --}}
-                        <div class="p-3.5 rounded-xl border transition-all duration-300 hover:scale-[1.02] flex items-start gap-3 cursor-pointer"
+                        <div class="p-2.5 rounded-lg border transition-all duration-200 hover:border-amber-400/50 flex items-start gap-2.5 cursor-pointer"
                              id="actor-card-2"
                              onclick="selectActorStep(2)"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-amber-500/40 shadow-sm bg-amber-100 dark:bg-amber-950 flex items-center justify-center">
+                            <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-amber-500/40 bg-amber-100 dark:bg-amber-950 flex items-center justify-center">
                                 <img src="{{ asset('images/alur/avatar-operator.png') }}" alt="Operator" class="w-full h-full object-cover">
                             </div>
                             <div class="min-w-0">
@@ -1474,11 +1479,11 @@
                         </div>
 
                         {{-- Actor 3: Sistem Otomatis --}}
-                        <div class="p-3.5 rounded-xl border transition-all duration-300 hover:scale-[1.02] flex items-start gap-3 cursor-pointer"
+                        <div class="p-2.5 rounded-lg border transition-all duration-200 hover:border-cyan-400/50 flex items-start gap-2.5 cursor-pointer"
                              id="actor-card-3"
                              onclick="selectActorStep(3)"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-cyan-500/40 shadow-sm bg-cyan-100 dark:bg-cyan-950 flex items-center justify-center">
+                            <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-cyan-500/40 bg-cyan-100 dark:bg-cyan-950 flex items-center justify-center">
                                 <img src="{{ asset('images/alur/avatar-system.png') }}" alt="Sistem Otomatis" class="w-full h-full object-cover">
                             </div>
                             <div class="min-w-0">
@@ -1492,11 +1497,11 @@
                         </div>
 
                         {{-- Actor 4: Administrator --}}
-                        <div class="p-3.5 rounded-xl border transition-all duration-300 hover:scale-[1.02] flex items-start gap-3 cursor-pointer"
+                        <div class="p-2.5 rounded-lg border transition-all duration-200 hover:border-purple-400/50 flex items-start gap-2.5 cursor-pointer"
                              id="actor-card-4"
                              onclick="selectActorStep(4)"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border-2 border-purple-500/40 shadow-sm bg-purple-100 dark:bg-purple-950 flex items-center justify-center">
+                            <div class="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-purple-500/40 bg-purple-100 dark:bg-purple-950 flex items-center justify-center">
                                 <img src="{{ asset('images/alur/avatar-admin.png') }}" alt="Administrator" class="w-full h-full object-cover">
                             </div>
                             <div class="min-w-0">
@@ -1516,68 +1521,68 @@
 
 
             {{-- 4. Bottom Ribbon Bar: Hasil / Output Sistem --}}
-            <div class="theme-card rounded-2xl p-3 sm:p-4 border shadow-xl transition-all duration-300 hover:shadow-cyan-500/10"
+            <div class="theme-card rounded-xl p-2.5 border shadow-sm transition-all duration-300"
                  style="background: var(--card-bg); border-color: var(--card-border);">
                 
-                <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5">
                     
                     {{-- Left Badge Header --}}
-                    <div class="px-5 py-3 rounded-xl bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 text-white flex items-center justify-between lg:justify-center gap-3 shrink-0 shadow-lg shadow-blue-600/30">
-                        <div class="flex items-center gap-2.5">
-                            <span class="p-1 rounded-full bg-white/20">
-                                <i data-lucide="target" class="w-4 h-4 text-white"></i>
+                    <div class="px-3.5 py-2 rounded-lg bg-[#0F382B] text-[#FCF9F4] flex items-center justify-between lg:justify-center gap-2 shrink-0 shadow-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="p-0.5 rounded bg-white/20">
+                                <i data-lucide="target" class="w-3.5 h-3.5 text-white"></i>
                             </span>
-                            <span class="font-outfit text-sm font-extrabold uppercase tracking-wide">
+                            <span class="font-outfit text-xs font-extrabold uppercase tracking-wide">
                                 {{ __('Hasil / Output Sistem') }}
                             </span>
                         </div>
-                        <i data-lucide="chevron-right" class="w-4 h-4 text-cyan-200"></i>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-cyan-200"></i>
                     </div>
 
                     {{-- 5 Output Cards Grid --}}
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 grow">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 grow">
                         
                         {{-- Output 1 --}}
-                        <div class="p-2.5 rounded-xl border flex items-center gap-2.5 hover:bg-blue-500/5 transition-all hover:border-blue-400/40"
+                        <div class="p-2 rounded-lg border flex items-center gap-2 hover:bg-blue-500/5 transition-all"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <img src="{{ asset('images/alur/icon-box-order.png') }}" alt="Order Kargo" class="w-8 h-8 object-contain shrink-0 drop-shadow-sm">
-                            <span class="text-xs font-semibold leading-snug" style="color: var(--text-heading)">
+                            <img src="{{ asset('images/alur/icon-box-order.png') }}" alt="Order Kargo" class="w-6 h-6 object-contain shrink-0">
+                            <span class="text-[11px] font-semibold leading-tight" style="color: var(--text-heading)">
                                 {{ __('Order kargo tercatat & tervalidasi') }}
                             </span>
                         </div>
 
                         {{-- Output 2 --}}
-                        <div class="p-2.5 rounded-xl border flex items-center gap-2.5 hover:bg-cyan-500/5 transition-all hover:border-cyan-400/40"
+                        <div class="p-2 rounded-lg border flex items-center gap-2 hover:bg-cyan-500/5 transition-all"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <img src="{{ asset('images/alur/icon-ship-tracking.png') }}" alt="Pelacakan Kapal" class="w-8 h-8 object-contain shrink-0 drop-shadow-sm">
-                            <span class="text-xs font-semibold leading-snug" style="color: var(--text-heading)">
+                            <img src="{{ asset('images/alur/icon-ship-tracking.png') }}" alt="Pelacakan Kapal" class="w-6 h-6 object-contain shrink-0">
+                            <span class="text-[11px] font-semibold leading-tight" style="color: var(--text-heading)">
                                 {{ __('Rute & pelacakan real-time di peta') }}
                             </span>
                         </div>
 
                         {{-- Output 3 --}}
-                        <div class="p-2.5 rounded-xl border flex items-center gap-2.5 hover:bg-amber-500/5 transition-all hover:border-amber-400/40"
+                        <div class="p-2 rounded-lg border flex items-center gap-2 hover:bg-amber-500/5 transition-all"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <img src="{{ asset('images/alur/icon-bell-notification.png') }}" alt="Notifikasi Kendala" class="w-8 h-8 object-contain shrink-0 drop-shadow-sm">
-                            <span class="text-xs font-semibold leading-snug" style="color: var(--text-heading)">
+                            <img src="{{ asset('images/alur/icon-bell-notification.png') }}" alt="Notifikasi Kendala" class="w-6 h-6 object-contain shrink-0">
+                            <span class="text-[11px] font-semibold leading-tight" style="color: var(--text-heading)">
                                 {{ __('Notifikasi otomatis jika ada kendala') }}
                             </span>
                         </div>
 
                         {{-- Output 4 --}}
-                        <div class="p-2.5 rounded-xl border flex items-center gap-2.5 hover:bg-emerald-500/5 transition-all hover:border-emerald-400/40"
+                        <div class="p-2 rounded-lg border flex items-center gap-2 hover:bg-emerald-500/5 transition-all"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <img src="{{ asset('images/alur/icon-barchart-status.png') }}" alt="Status Delivered" class="w-8 h-8 object-contain shrink-0 drop-shadow-sm">
-                            <span class="text-xs font-semibold leading-snug" style="color: var(--text-heading)">
+                            <img src="{{ asset('images/alur/icon-barchart-status.png') }}" alt="Status Delivered" class="w-6 h-6 object-contain shrink-0">
+                            <span class="text-[11px] font-semibold leading-tight" style="color: var(--text-heading)">
                                 {{ __('Status pengiriman hingga Delivered') }}
                             </span>
                         </div>
 
                         {{-- Output 5 --}}
-                        <div class="p-2.5 rounded-xl border flex items-center gap-2.5 hover:bg-purple-500/5 transition-all hover:border-purple-400/40"
+                        <div class="p-2 rounded-lg border flex items-center gap-2 hover:bg-purple-500/5 transition-all"
                              style="background: var(--bg-page); border-color: var(--card-border);">
-                            <img src="{{ asset('images/alur/icon-database-bi.png') }}" alt="Analitik Bisnis" class="w-8 h-8 object-contain shrink-0 drop-shadow-sm">
-                            <span class="text-xs font-semibold leading-snug" style="color: var(--text-heading)">
+                            <img src="{{ asset('images/alur/icon-database-bi.png') }}" alt="Analitik Bisnis" class="w-6 h-6 object-contain shrink-0">
+                            <span class="text-[11px] font-semibold leading-tight" style="color: var(--text-heading)">
                                 {{ __('Data analitik bisnis untuk keputusan') }}
                             </span>
                         </div>
@@ -1606,9 +1611,9 @@
                     const btn = document.getElementById('mob-step-btn-' + i);
                     if (btn) {
                         if (i === stepNumber) {
-                            btn.className = `flex-1 py-1.5 px-2 text-center rounded-xl text-[11px] sm:text-xs font-bold transition-all ${colorClasses[i]}`;
+                            btn.className = `flex-1 py-1 px-2 text-center rounded-lg text-[11px] font-bold transition-all ${colorClasses[i]}`;
                         } else {
-                            btn.className = 'flex-1 py-1.5 px-2 text-center rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-500 hover:text-cyan-500';
+                            btn.className = 'flex-1 py-1 px-2 text-center rounded-lg text-[11px] font-bold transition-all text-slate-500 hover:text-cyan-500';
                         }
                     }
                 }
@@ -1616,8 +1621,8 @@
 
             function render3DCarousel(activeStep) {
                 const vw = window.innerWidth;
-                const spread1 = vw >= 1024 ? 210 : (vw >= 640 ? 150 : 72);
-                const spread2 = vw >= 1024 ? 385 : (vw >= 640 ? 265 : 120);
+                const spread1 = vw >= 1024 ? 175 : (vw >= 640 ? 128 : 62);
+                const spread2 = vw >= 1024 ? 320 : (vw >= 640 ? 225 : 104);
 
                 const activeGlows = {
                     1: '0 24px 55px -12px rgba(37, 99, 235, 0.45)',
@@ -1739,8 +1744,8 @@
         </script>
 
         {{-- Flowing Ocean Wave at bottom of Alur Sistem transitioning into Fitur --}}
-        <div class="w-full overflow-hidden leading-none pt-10 sm:pt-14 pointer-events-none">
-            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+        <div class="w-full overflow-hidden leading-none pt-6 sm:pt-8 pointer-events-none">
+            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-5 sm:h-6" preserveAspectRatio="none">
                 <path d="M0,25 C320,55 640,10 960,35 C1200,55 1360,20 1440,25 L1440,60 L0,60 Z" fill="var(--brand-cyan)" opacity="0.2"/>
                 <path d="M0,35 C280,15 600,55 920,25 C1180,45 1340,15 1440,35 L1440,60 L0,60 Z" fill="var(--bg-page)"/>
             </svg>
@@ -1751,78 +1756,78 @@
     {{-- ========================================================================= --}}
     {{-- SECTION 5: FITUR UNGGULAN PLATFORM                                        --}}
     {{-- ========================================================================= --}}
-    <section id="fitur" class="py-16 sm:py-20 lg:py-24 relative overflow-hidden transition-colors duration-300" style="background: var(--bg-page)">
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="fitur" class="py-10 lg:py-12 relative overflow-hidden transition-colors duration-300" style="background: var(--bg-page)">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
             {{-- Section Header: 2 Columns (Text on Left, 3D Telemetry Laptop Artwork on Right) --}}
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 sm:mb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center mb-7 sm:mb-8">
                 
-                <div class="lg:col-span-7 text-left">
-                    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase mb-4 text-blue-600 dark:text-cyan-400">
+                <div class="lg:col-span-8 text-left">
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase mb-2 text-blue-600 dark:text-cyan-400">
                         <i data-lucide="package" class="w-3.5 h-3.5"></i>
                         <span>{{ __('Arsitektur & Fitur Unggulan') }}</span>
                     </div>
-                    <h2 class="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 leading-tight"
+                    <h2 class="font-outfit text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight mb-2 leading-snug text-forest-gradient"
                         style="color: var(--text-heading)">
                         {{ __('Dibangun untuk Kompleksitas Logistik Kopi Maritim') }}
                     </h2>
-                    <p class="text-sm sm:text-base lg:text-lg leading-relaxed font-normal" style="color: var(--text-muted)">
+                    <p class="text-xs sm:text-sm leading-relaxed font-normal max-w-2xl" style="color: var(--text-muted)">
                         {{ __('Integrasi fitur canggih yang memberikan keunggulan operasional, keandalan analitik bisnis, dan transparansi penuh bagi seluruh pemangku kepentingan.') }}
                     </p>
                 </div>
 
-                <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                    <div class="relative w-full max-w-sm sm:max-w-md">
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[200px] sm:max-w-[230px]">
                         {{-- Atmosphere Glow --}}
-                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/20 to-blue-600/20 rounded-full blur-3xl pointer-events-none -z-10"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/15 to-blue-600/15 rounded-full blur-2xl pointer-events-none -z-10"></div>
                         <img src="{{ asset('images/alur/laptop-tracking-containers.png') }}" 
                              alt="Telemetri Global Kargo & Kontainer" 
-                             class="w-full h-auto object-contain animate-float drop-shadow-2xl [animation-duration:6s]">
+                             class="w-full h-auto object-contain drop-shadow-xl">
                     </div>
                 </div>
 
             </div>
 
-            {{-- 4 Core Architectural Features Grid (2x2 Grid with 3D Pedestal on the Left of each Card) --}}
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+            {{-- 4 Core Architectural Features Grid (2x2 Compact Grid) --}}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 
                 {{-- Feature 1: Live Maritime Geolocation Tracking --}}
-                <div class="theme-card rounded-3xl p-6 sm:p-7 border transition-all duration-300 hover:shadow-2xl hover:border-blue-500/40 relative overflow-hidden group">
-                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
+                <div class="theme-card rounded-xl p-4 sm:p-5 border transition-all duration-300 hover:shadow-lg hover:border-blue-500/40 relative overflow-hidden group">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 sm:gap-4">
                         
                         {{-- 3D Pedestal Asset on Left --}}
-                        <div class="w-full sm:w-44 md:w-48 shrink-0 flex items-center justify-center">
+                        <div class="w-24 sm:w-28 shrink-0 flex items-center justify-center">
                             <img src="{{ asset('images/alur/step-3-pedestal.png') }}" 
                                  alt="Pelacakan Geolokasi Maritim" 
-                                 class="w-36 sm:w-44 h-auto object-contain group-hover:scale-105 transition-transform duration-500 animate-float drop-shadow-lg">
+                                 class="w-20 sm:w-24 h-auto object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-md">
                         </div>
 
                         {{-- Text Content on Right --}}
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-3 mb-2.5">
-                                <span class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center shrink-0 shadow-sm">
-                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                                 </span>
-                                <h3 class="font-outfit text-base sm:text-lg font-bold leading-snug group-hover:text-blue-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm sm:text-base font-bold leading-snug group-hover:text-blue-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Pelacakan Geolokasi Maritim Interaktif (Leaflet)') }}
                                 </h3>
                             </div>
 
-                            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--text-muted)">
+                            <p class="text-xs leading-relaxed mb-2.5" style="color: var(--text-muted)">
                                 {{ __('Peta maritim digital berskala global yang memproyeksikan lintasan pelayaran kapal kontainer kopi dari Dermaga Santos ke berbagai pelabuhan tujuan dunia.') }}
                             </p>
 
-                            <ul class="space-y-2 text-xs sm:text-sm font-medium" style="color: var(--text-body)">
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                            <ul class="space-y-1 text-xs font-medium" style="color: var(--text-body)">
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Visualisasi rute Great Circle Atlantik & Pasifik') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Estimasi waktu kedatangan (ETA) adaptif') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Riwayat checkpoint pelabuhan yang tercatat kronologis') }}</span>
                                 </li>
                             </ul>
@@ -1832,42 +1837,42 @@
                 </div>
 
                 {{-- Feature 2: Automated Delay & Exception Engine --}}
-                <div class="theme-card rounded-3xl p-6 sm:p-7 border transition-all duration-300 hover:shadow-2xl hover:border-rose-500/40 relative overflow-hidden group">
-                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
+                <div class="theme-card rounded-xl p-4 sm:p-5 border transition-all duration-300 hover:shadow-lg hover:border-rose-500/40 relative overflow-hidden group">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 sm:gap-4">
                         
                         {{-- 3D Pedestal Asset on Left --}}
-                        <div class="w-full sm:w-44 md:w-48 shrink-0 flex items-center justify-center">
+                        <div class="w-24 sm:w-28 shrink-0 flex items-center justify-center">
                             <img src="{{ asset('images/alur/step-4-pedestal.png') }}" 
                                  alt="Deteksi Keterlambatan" 
-                                 class="w-36 sm:w-44 h-auto object-contain group-hover:scale-105 transition-transform duration-500 animate-float [animation-delay:1.5s] drop-shadow-lg">
+                                 class="w-20 sm:w-24 h-auto object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-md">
                         </div>
 
                         {{-- Text Content on Right --}}
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-3 mb-2.5">
-                                <span class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center shrink-0 shadow-sm">
-                                    <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20 flex items-center justify-center shrink-0">
+                                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
                                 </span>
-                                <h3 class="font-outfit text-base sm:text-lg font-bold leading-snug group-hover:text-rose-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm sm:text-base font-bold leading-snug group-hover:text-rose-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Deteksi Keterlambatan & Exception Otomatis') }}
                                 </h3>
                             </div>
 
-                            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--text-muted)">
+                            <p class="text-xs leading-relaxed mb-2.5" style="color: var(--text-muted)">
                                 {{ __('Engine cerdas yang secara deterministik membandingkan estimasi kedatangan dengan ambang batas (delay threshold).') }}
                             </p>
 
-                            <ul class="space-y-2 text-xs sm:text-sm font-medium" style="color: var(--text-body)">
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                            <ul class="space-y-1 text-xs font-medium" style="color: var(--text-body)">
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Klasifikasi otomatis kendala (cuaca, dokumen, mesin)') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Notifikasi cepat ke buyer dan operator logistik') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Pencatatan tindakan resolusi dan pemulihan jadwal') }}</span>
                                 </li>
                             </ul>
@@ -1877,42 +1882,42 @@
                 </div>
 
                 {{-- Feature 3: Strict RBAC & Anti-IDOR Security --}}
-                <div class="theme-card rounded-3xl p-6 sm:p-7 border transition-all duration-300 hover:shadow-2xl hover:border-emerald-500/40 relative overflow-hidden group">
-                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
+                <div class="theme-card rounded-xl p-4 sm:p-5 border transition-all duration-300 hover:shadow-lg hover:border-emerald-500/40 relative overflow-hidden group">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 sm:gap-4">
                         
                         {{-- 3D Pedestal Asset on Left --}}
-                        <div class="w-full sm:w-44 md:w-48 shrink-0 flex items-center justify-center">
+                        <div class="w-24 sm:w-28 shrink-0 flex items-center justify-center">
                             <img src="{{ asset('images/alur/pedestal-security-shield.png') }}" 
                                  alt="Keamanan Berlapis RBAC" 
-                                 class="w-36 sm:w-44 h-auto object-contain group-hover:scale-105 transition-transform duration-500 animate-float [animation-delay:2.5s] drop-shadow-lg">
+                                 class="w-20 sm:w-24 h-auto object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-md">
                         </div>
 
                         {{-- Text Content on Right --}}
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-3 mb-2.5">
-                                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0 shadow-sm">
-                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                                 </span>
-                                <h3 class="font-outfit text-base sm:text-lg font-bold leading-snug group-hover:text-emerald-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm sm:text-base font-bold leading-snug group-hover:text-emerald-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Keamanan Berlapis (RBAC & Anti-IDOR)') }}
                                 </h3>
                             </div>
 
-                            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--text-muted)">
+                            <p class="text-xs leading-relaxed mb-2.5" style="color: var(--text-muted)">
                                 {{ __('Pemisahan hak akses yang ketat antara 3 peran: Administrator, Logistics Operator, dan Customer, dengan perlindungan policy tingkat lanjut.') }}
                             </p>
 
-                            <ul class="space-y-2 text-xs sm:text-sm font-medium" style="color: var(--text-body)">
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                            <ul class="space-y-1 text-xs font-medium" style="color: var(--text-body)">
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Audit logging aktivitas (IP, User Agent, dan waktu)') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Proteksi manipulasi rute/status di luar kewenangan') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Enkripsi kata sandi mutakhir dan protokol brute-force') }}</span>
                                 </li>
                             </ul>
@@ -1922,42 +1927,42 @@
                 </div>
 
                 {{-- Feature 4: Executive Business Intelligence & Analytics --}}
-                <div class="theme-card rounded-3xl p-6 sm:p-7 border transition-all duration-300 hover:shadow-2xl hover:border-amber-500/40 relative overflow-hidden group">
-                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6">
+                <div class="theme-card rounded-xl p-4 sm:p-5 border transition-all duration-300 hover:shadow-lg hover:border-amber-500/40 relative overflow-hidden group">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-3.5 sm:gap-4">
                         
                         {{-- 3D Pedestal Asset on Left --}}
-                        <div class="w-full sm:w-44 md:w-48 shrink-0 flex items-center justify-center">
+                        <div class="w-24 sm:w-28 shrink-0 flex items-center justify-center">
                             <img src="{{ asset('images/alur/step-5-pedestal.png') }}" 
                                  alt="Dasbor Analitik Bisnis" 
-                                 class="w-36 sm:w-44 h-auto object-contain group-hover:scale-105 transition-transform duration-500 animate-float [animation-delay:3.5s] drop-shadow-lg">
+                                 class="w-20 sm:w-24 h-auto object-contain group-hover:scale-105 transition-transform duration-500 drop-shadow-md">
                         </div>
 
                         {{-- Text Content on Right --}}
                         <div class="flex-1 min-w-0">
-                            <div class="flex items-center gap-3 mb-2.5">
-                                <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0 shadow-sm">
-                                    <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center shrink-0">
+                                    <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i>
                                 </span>
-                                <h3 class="font-outfit text-base sm:text-lg font-bold leading-snug group-hover:text-amber-500 transition-colors" style="color: var(--text-heading)">
+                                <h3 class="font-outfit text-sm sm:text-base font-bold leading-snug group-hover:text-amber-500 transition-colors" style="color: var(--text-heading)">
                                     {{ __('Dasbor Analitik Bisnis & Telemetri Kargo') }}
                                 </h3>
                             </div>
 
-                            <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color: var(--text-muted)">
+                            <p class="text-xs leading-relaxed mb-2.5" style="color: var(--text-muted)">
                                 {{ __('Pusat telemetri bisnis komprehensif bagi Administrator untuk memantau kinerja ekspor kopi secara menyeluruh.') }}
                             </p>
 
-                            <ul class="space-y-2 text-xs sm:text-sm font-medium" style="color: var(--text-body)">
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                            <ul class="space-y-1 text-xs font-medium" style="color: var(--text-body)">
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Grafik interaktif pendapatan bulanan dan tren rute') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Peringkat negara pembeli terbanyak secara real-time') }}</span>
                                 </li>
-                                <li class="flex items-center gap-2">
-                                    <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                <li class="flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i>
                                     <span>{{ __('Ekspor data pelacakan dan analitik untuk audit eksternal') }}</span>
                                 </li>
                             </ul>
@@ -1971,8 +1976,8 @@
         </div>
 
         {{-- Flowing Ocean Wave at bottom of Fitur transitioning into Kontak --}}
-        <div class="w-full overflow-hidden leading-none pt-10 sm:pt-14 pointer-events-none">
-            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+        <div class="w-full overflow-hidden leading-none pt-6 sm:pt-8 pointer-events-none">
+            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-5 sm:h-6" preserveAspectRatio="none">
                 <path d="M0,25 C320,55 640,10 960,35 C1200,55 1360,20 1440,25 L1440,60 L0,60 Z" fill="var(--brand-cyan)" opacity="0.2"/>
                 <path d="M0,35 C280,15 600,55 920,25 C1180,45 1340,15 1440,35 L1440,60 L0,60 Z" fill="var(--kontak-bg-color)"/>
             </svg>
@@ -1983,7 +1988,7 @@
     {{-- ========================================================================= --}}
     {{-- SECTION 6: KONTAK & QUICK TRACK (Santos HQ & Direct Contact)              --}}
     {{-- ========================================================================= --}}
-    <section id="kontak" class="pt-14 pb-40 sm:pt-20 sm:pb-48 lg:py-28 lg:pb-0 relative overflow-hidden transition-colors duration-300 min-h-[620px] flex flex-col justify-between"
+    <section id="kontak" class="pt-10 pb-28 sm:pt-12 sm:pb-32 lg:py-14 lg:pb-0 relative overflow-hidden transition-colors duration-300 min-h-[420px] flex flex-col justify-between"
              style="background: var(--kontak-bg-color); border-color: var(--kontak-border-color);">
 
         {{-- Panoramic Background Layer with Port of Santos Ship (Visible on Mobile/HP & Desktop) --}}
@@ -1996,48 +2001,48 @@
             <div class="hidden lg:block absolute inset-0 transition-all duration-500" style="background: var(--kontak-mask-gradient);"></div>
         </div>
 
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 my-auto pb-8 sm:pb-12 lg:pb-24">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 my-auto pb-6 sm:pb-8 lg:pb-12">
 
             {{-- Main Content: Left-Aligned (Leaving the Ship & Crane on the right completely visible) --}}
-            <div class="w-full lg:max-w-xl xl:max-w-2xl text-left">
+            <div class="w-full lg:max-w-lg xl:max-w-xl text-left">
                 
                 {{-- Eyebrow Label --}}
-                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase mb-5"
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase mb-2.5"
                      style="color: var(--brand-cyan);">
                     <i data-lucide="mail" class="w-3.5 h-3.5" style="color: var(--brand-cyan);"></i>
                     <span>{{ __('HUBUNGI KAMI & LACAK CEPAT') }}</span>
                 </div>
 
                 {{-- Heading --}}
-                <h2 class="font-outfit text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 leading-tight"
+                <h2 class="font-outfit text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight mb-2.5 leading-snug"
                     style="color: var(--kontak-heading-color);">
-                    {{ __('Siap Memulai Pengiriman') }}<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                    <span class="text-forest-gradient">{{ __('Siap Memulai Pengiriman') }}</span>
+                    <span class="block text-[#9E3F22]">
                         {{ __('Kargo Global Anda?') }}
                     </span>
                 </h2>
 
                 {{-- Subtitle --}}
-                <p class="text-sm sm:text-base leading-relaxed mb-8 max-w-lg" style="color: var(--kontak-muted-color);">
+                <p class="text-xs sm:text-sm leading-relaxed mb-5 max-w-md" style="color: var(--kontak-muted-color);">
                     {{ __('Hubungi perwakilan operasional CargoTrace di Pelabuhan Santos, Brasil atau lacak langsung nomor resi kontainer Anda secara instan.') }}
                 </p>
 
-                {{-- 4 Interactive Contact Info Cards (Tap-friendly for Mobile/HP & Desktop) --}}
-                <div class="space-y-3 sm:space-y-4 max-w-xl">
+                {{-- 4 Interactive Contact Info Cards --}}
+                <div class="space-y-1.5 max-w-lg">
                     
                     {{-- Item 1: Kantor Operasional & Dermaga Santos --}}
                     <a href="https://maps.google.com/?q=Terminal+Portuario+de+Santos+Cais+do+Saboo+Brasil" target="_blank" rel="noopener noreferrer"
-                       class="flex items-start gap-3.5 group p-2.5 -mx-2.5 rounded-xl transition-all duration-200 hover:bg-white/5 active:scale-[0.98]">
-                        <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-all"
+                       class="flex items-start gap-2.5 group p-2 -mx-2 rounded-lg transition-all duration-200 hover:bg-white/5 active:scale-[0.99]">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm transition-all"
                              style="background: var(--kontak-icon-bg); border: 1px solid var(--kontak-icon-border); color: var(--kontak-icon-color);">
-                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
                         </div>
-                        <div class="min-w-0 pt-0.5 flex-1">
-                            <div class="text-[11px] font-extrabold uppercase tracking-wider mb-0.5 flex items-center gap-1.5" style="color: var(--kontak-heading-color);">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-0.5 flex items-center gap-1" style="color: var(--kontak-heading-color);">
                                 <span>{{ __('KANTOR OPERASIONAL & DERMAGA SANTOS') }}</span>
                                 <i data-lucide="external-link" class="w-3 h-3 opacity-60"></i>
                             </div>
-                            <div class="text-xs sm:text-sm leading-snug" style="color: var(--kontak-body-color);">
+                            <div class="text-xs leading-snug" style="color: var(--kontak-body-color);">
                                 Santos Exporters S.A., Terminal Portuário de Santos, Cais do Saboó, Santos - SP, 11010-140, Brasil
                             </div>
                         </div>
@@ -2045,33 +2050,33 @@
 
                     {{-- Item 2: Perwakilan Asia Pasifik (Indonesia) --}}
                     <a href="https://maps.google.com/?q=Pelabuhan+Tanjung+Priok+Jakarta+Utara" target="_blank" rel="noopener noreferrer"
-                       class="flex items-start gap-3.5 group p-2.5 -mx-2.5 rounded-xl transition-all duration-200 hover:bg-white/5 active:scale-[0.98]">
-                        <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-all"
+                       class="flex items-start gap-2.5 group p-2 -mx-2 rounded-lg transition-all duration-200 hover:bg-white/5 active:scale-[0.99]">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm transition-all"
                              style="background: var(--kontak-icon-bg); border: 1px solid var(--kontak-icon-border); color: var(--kontak-icon-color);">
-                            <i data-lucide="network" class="w-5 h-5"></i>
+                            <i data-lucide="network" class="w-4 h-4"></i>
                         </div>
-                        <div class="min-w-0 pt-0.5 flex-1">
-                            <div class="text-[11px] font-extrabold uppercase tracking-wider mb-0.5 flex items-center gap-1.5" style="color: var(--kontak-heading-color);">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-0.5 flex items-center gap-1" style="color: var(--kontak-heading-color);">
                                 <span>{{ __('PERWAKILAN ASIA PASIFIK (INDONESIA)') }}</span>
                                 <i data-lucide="external-link" class="w-3 h-3 opacity-60"></i>
                             </div>
-                            <div class="text-xs sm:text-sm leading-snug" style="color: var(--kontak-body-color);">
+                            <div class="text-xs leading-snug" style="color: var(--kontak-body-color);">
                                 Kawasan Logistik Maritim Pelabuhan Tanjung Priok, Jakarta Utara, 14310
                             </div>
                         </div>
                     </a>
 
                     {{-- Item 3: Kontak Email (Clickable mailto) --}}
-                    <div class="flex items-start gap-3.5 group p-2.5 -mx-2.5 rounded-xl transition-all duration-200 hover:bg-white/5">
-                        <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-all"
+                    <div class="flex items-start gap-2.5 group p-2 -mx-2 rounded-lg transition-all duration-200 hover:bg-white/5">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm transition-all"
                              style="background: var(--kontak-icon-bg); border: 1px solid var(--kontak-icon-border); color: var(--kontak-icon-color);">
-                            <i data-lucide="mail" class="w-5 h-5"></i>
+                            <i data-lucide="mail" class="w-4 h-4"></i>
                         </div>
-                        <div class="min-w-0 pt-0.5 flex-1">
-                            <div class="text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color: var(--kontak-heading-color);">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-0.5" style="color: var(--kontak-heading-color);">
                                 {{ __('KONTAK EMAIL') }}
                             </div>
-                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-medium" style="color: var(--brand-cyan);">
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium" style="color: var(--brand-cyan);">
                                 <a href="mailto:ops@cargotrace.com?subject=Konsultasi%20Ekspor%20Kopi%20CargoTrace" class="hover:underline active:opacity-75">ops@cargotrace.com</a>
                                 <span class="opacity-50">/</span>
                                 <a href="mailto:export@santosexporters.br?subject=Export%20Inquiry%20Santos%20Coffee" class="hover:underline active:opacity-75">export@santosexporters.br</a>
@@ -2080,16 +2085,16 @@
                     </div>
 
                     {{-- Item 4: Layanan Telepon Operasional (24/7) (Clickable tel:) --}}
-                    <div class="flex items-start gap-3.5 group p-2.5 -mx-2.5 rounded-xl transition-all duration-200 hover:bg-white/5">
-                        <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-all"
+                    <div class="flex items-start gap-2.5 group p-2 -mx-2 rounded-lg transition-all duration-200 hover:bg-white/5">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm transition-all"
                              style="background: var(--kontak-icon-bg); border: 1px solid var(--kontak-icon-border); color: var(--kontak-icon-color);">
-                            <i data-lucide="phone" class="w-5 h-5"></i>
+                            <i data-lucide="phone" class="w-4 h-4"></i>
                         </div>
-                        <div class="min-w-0 pt-0.5 flex-1">
-                            <div class="text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color: var(--kontak-heading-color);">
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-0.5" style="color: var(--kontak-heading-color);">
                                 {{ __('LAYANAN TELEPON OPERASIONAL (24/7)') }}
                             </div>
-                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-semibold" style="color: var(--kontak-body-color);">
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold" style="color: var(--kontak-body-color);">
                                 <a href="tel:+551332194800" class="hover:text-cyan-400 hover:underline active:opacity-75">+55 (13) 3219-4800</a>
                                 <span class="opacity-50">/</span>
                                 <a href="tel:+622150887200" class="hover:text-cyan-400 hover:underline active:opacity-75">+62 (21) 5088-7200</a>
@@ -2105,7 +2110,7 @@
 
         {{-- Flowing Ocean Wave at bottom of Kontak transitioning into Footer --}}
         <div class="w-full overflow-hidden leading-none pointer-events-none relative z-10">
-            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-5 sm:h-6" preserveAspectRatio="none">
                 <path d="M0,25 C320,55 640,10 960,35 C1200,55 1360,20 1440,25 L1440,60 L0,60 Z" fill="var(--brand-cyan)" opacity="0.2"/>
                 <path d="M0,35 C280,15 600,55 920,25 C1180,45 1340,15 1440,35 L1440,60 L0,60 Z" fill="var(--bg-page)"/>
             </svg>
@@ -2116,16 +2121,16 @@
     {{-- ========================================================================= --}}
     {{-- FOOTER                                                                    --}}
     {{-- ========================================================================= --}}
-    <footer class="pt-16 pb-12 relative text-sm"
+    <footer class="pt-8 pb-6 relative text-xs"
             style="background: var(--bg-page); color: var(--text-muted)">
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b" style="border-color: var(--nav-border)">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 pb-7 border-b" style="border-color: var(--nav-border)">
                 
                 {{-- Col 1 & 2: Brand Lockup --}}
-                <div class="lg:col-span-2 space-y-4">
-                    <a href="#beranda" class="flex items-center gap-3">
-                        <div class="w-9 h-9 flex-shrink-0">
+                <div class="lg:col-span-2 space-y-2.5">
+                    <a href="#beranda" class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 flex-shrink-0">
                             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
                                 <polygon points="60,24 88,40 60,56 32,40" fill="#38BDF8"/>
                                 <polygon points="32,40 60,56 60,88 32,72" fill="#0369A1"/>
@@ -2133,22 +2138,22 @@
                                 <path d="M 16,84 C 18,98 52,106 82,90 C 98,82 106,68 102,52" fill="none" stroke="#00C2FF" stroke-width="4"/>
                             </svg>
                         </div>
-                        <span class="font-outfit text-2xl font-extrabold tracking-tight" style="color: var(--text-heading)">
+                        <span class="font-outfit text-lg font-extrabold tracking-tight" style="color: var(--text-heading)">
                             Cargo<span style="color: var(--brand-cyan)">Trace</span>
                         </span>
                     </a>
-                    <p class="text-xs sm:text-sm leading-relaxed max-w-sm" style="color: var(--text-body)">
+                    <p class="text-xs leading-relaxed max-w-sm" style="color: var(--text-body)">
                         Global Shipment Visibility & Tracking Platform untuk rantai pasok ekspor kopi spesialti Brasil dari Pelabuhan Santos ke pasar roastery dunia secara transparan dan real-time.
                     </p>
-                    <div class="text-xs" style="color: var(--text-muted)">
+                    <div class="text-[11px]" style="color: var(--text-muted)">
                         Santos Exporters S.A. &bull; Terminal Portuário de Santos, Brasil
                     </div>
                 </div>
 
                 {{-- Col 3: Navigasi Cepat --}}
-                <div class="space-y-3">
-                    <h5 class="font-bold text-sm tracking-wider uppercase font-outfit" style="color: var(--text-heading)">Navigasi</h5>
-                    <ul class="space-y-2 text-xs">
+                <div class="space-y-2">
+                    <h5 class="font-bold text-xs tracking-wider uppercase font-outfit" style="color: var(--text-heading)">Navigasi</h5>
+                    <ul class="space-y-1.5 text-xs">
                         <li><a href="#beranda" class="hover:underline transition">Beranda</a></li>
                         <li><a href="#tentang-kami" class="hover:underline transition">Tentang Kami</a></li>
                         <li><a href="#produk" class="hover:underline transition">Katalog Produk Kopi</a></li>
@@ -2159,9 +2164,9 @@
                 </div>
 
                 {{-- Col 4: Akses Akun Sistem --}}
-                <div class="space-y-3">
-                    <h5 class="font-bold text-sm tracking-wider uppercase font-outfit" style="color: var(--text-heading)">Akses Sistem</h5>
-                    <ul class="space-y-2 text-xs">
+                <div class="space-y-2">
+                    <h5 class="font-bold text-xs tracking-wider uppercase font-outfit" style="color: var(--text-heading)">Akses Sistem</h5>
+                    <ul class="space-y-1.5 text-xs">
                         <li><a href="{{ route('login') }}" class="hover:underline transition">Portal Masuk (Login)</a></li>
                         <li><a href="{{ route('login') }}" class="hover:underline transition">Dasbor Administrator</a></li>
                         <li><a href="{{ route('login') }}" class="hover:underline transition">Portal Operator Pelabuhan</a></li>
@@ -2171,19 +2176,19 @@
                 </div>
 
                 {{-- Col 5: Akademik & Sertifikasi --}}
-                <div class="space-y-3">
-                    <h5 class="font-bold text-sm tracking-wider uppercase font-outfit" style="color: var(--text-heading)">Akademik & Lisensi</h5>
-                    <div class="p-3.5 rounded-xl border text-xs space-y-1.5" style="background: rgba(255,255,255,0.04); border-color: var(--nav-border)">
+                <div class="space-y-2">
+                    <h5 class="font-bold text-xs tracking-wider uppercase font-outfit" style="color: var(--text-heading)">Akademik & Lisensi</h5>
+                    <div class="p-2.5 rounded-lg border text-xs space-y-1" style="background: rgba(255,255,255,0.04); border-color: var(--nav-border)">
                         <div class="font-bold" style="color: var(--text-heading)">Final Project UAS</div>
-                        <div style="color: var(--text-body)">Pemrograman Web Berbasis Framework</div>
-                        <div class="text-[11px]" style="color: var(--text-muted)">Teknik Informatika &mdash; Universitas Sriwijaya (UNSRI)</div>
+                        <div class="text-[11px]" style="color: var(--text-body)">Pemrograman Web Berbasis Framework</div>
+                        <div class="text-[10px]" style="color: var(--text-muted)">Teknik Informatika &mdash; Universitas Sriwijaya (UNSRI)</div>
                     </div>
                 </div>
 
             </div>
 
             {{-- Copyright & Bottom Note --}}
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted)">
+            <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]" style="color: var(--text-muted)">
                 <div>
                     &copy; {{ date('Y') }} CargoTrace & Santos Exporters S.A. Seluruh hak cipta dilindungi undang-undang.
                 </div>

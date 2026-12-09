@@ -5,15 +5,29 @@
 @push('styles')
 <style>
     .map-mode-btn {
-        background: #fff;
-        color: #64748b;
-        border-color: #cbd5e1;
+        background: #FCF9F4;
+        color: #57524A;
+        border-color: #E2DACD;
         transition: background .2s, color .2s, border-color .2s;
     }
+    .map-mode-btn:hover {
+        background: #F4EFE6;
+        color: #0F382B;
+    }
+    .map-mode-btn.active {
+        background: #0F382B !important;
+        color: #FCF9F4 !important;
+        border-color: #0F382B !important;
+    }
     .dark .map-mode-btn {
-        background: #0f172a;
+        background: #1A211E;
         color: #94a3b8;
-        border-color: #334155;
+        border-color: #2D3732;
+    }
+    .dark .map-mode-btn.active {
+        background: #9E3F22 !important;
+        color: #FCF9F4 !important;
+        border-color: #9E3F22 !important;
     }
     #dashboard-map { z-index: 1; }
     #country-list { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
@@ -181,173 +195,172 @@
 @endpush
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-3">
     <!-- Page Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-            <h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">Dasbor Administrator</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Platform Visibilitas & Manajemen Pelacakan Pengiriman Global</p>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">Dasbor Administrator</h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Platform Visibilitas & Manajemen Pelacakan Pengiriman Global</p>
         </div>
-        <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+        <div class="flex items-center gap-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
                 Sistem Online & Terhubung
             </span>
-            <a href="{{ route('admin.shipments.index') }}" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-500 transition-colors shadow-sm">
+            <a href="{{ route('admin.shipments.index') }}" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-white bg-cyan-600 hover:bg-cyan-500 transition-colors shadow-xs">
                 Lihat Semua Pengiriman
             </a>
         </div>
     </div>
 
     <!-- 5 KPI Cards -->
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5">
         <!-- 1. Total Shipments -->
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
             <div>
-                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Total Pengiriman') }}</p>
-                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">{{ number_format($totalShipments) }}</h3>
-                <span class="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium mt-0.5 block">{{ __('Seluruh Kargo Aktif & Arsip') }}</span>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Total Pengiriman') }}</p>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 leading-tight">{{ number_format($totalShipments) }}</h3>
+                <span class="text-[10px] text-cyan-600 dark:text-cyan-400 font-medium block">{{ __('Seluruh Kargo Aktif & Arsip') }}</span>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-100 dark:border-blue-900">
-                <i data-lucide="package" class="w-5 h-5"></i>
+            <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-100 dark:border-blue-900 shrink-0">
+                <i data-lucide="package" class="w-4 h-4"></i>
             </div>
         </div>
 
         <!-- 2. In Transit -->
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
             <div>
-                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Dalam Proses') }}</p>
-                <h3 class="text-2xl font-extrabold text-blue-600 dark:text-cyan-400 mt-1">{{ number_format($inTransit) }}</h3>
-                <span class="text-[10px] text-slate-400 font-medium mt-0.5 block">{{ __('Sedang Bergerak') }}</span>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Dalam Proses') }}</p>
+                <h3 class="text-xl font-extrabold text-blue-600 dark:text-cyan-400 mt-0.5 leading-tight">{{ number_format($inTransit) }}</h3>
+                <span class="text-[10px] text-slate-400 font-medium block">{{ __('Sedang Bergerak') }}</span>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center border border-cyan-100 dark:border-cyan-900">
-                <i data-lucide="navigation" class="w-5 h-5"></i>
+            <div class="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center border border-cyan-100 dark:border-cyan-900 shrink-0">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
             </div>
         </div>
 
         <!-- 3. Delivered -->
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
             <div>
-                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Terkirim') }}</p>
-                <h3 class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">{{ number_format($delivered) }}</h3>
-                <span class="text-[10px] text-emerald-600 dark:text-emerald-500 font-medium mt-0.5 block">{{ __('Selesai di Tujuan') }}</span>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Terkirim') }}</p>
+                <h3 class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 leading-tight">{{ number_format($delivered) }}</h3>
+                <span class="text-[10px] text-emerald-600 dark:text-emerald-500 font-medium block">{{ __('Selesai di Tujuan') }}</span>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-100 dark:border-emerald-900">
-                <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-100 dark:border-emerald-900 shrink-0">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
             </div>
         </div>
 
         <!-- 4. Delayed -->
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
             <div>
-                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Terlambat') }}</p>
-                <h3 class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">{{ number_format($delayed) }}</h3>
-                <span class="text-[10px] text-amber-600 dark:text-amber-500 font-medium mt-0.5 block">{{ __('> Batas Waktu ETA') }}</span>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Terlambat') }}</p>
+                <h3 class="text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 leading-tight">{{ number_format($delayed) }}</h3>
+                <span class="text-[10px] text-amber-600 dark:text-amber-500 font-medium block">{{ __('> Batas Waktu ETA') }}</span>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-900">
-                <i data-lucide="clock-alert" class="w-5 h-5"></i>
+            <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-100 dark:border-amber-900 shrink-0">
+                <i data-lucide="clock-alert" class="w-4 h-4"></i>
             </div>
         </div>
 
         <!-- 5. Open Exceptions -->
-        <div class="p-4 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between col-span-2 md:col-span-1">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between col-span-2 md:col-span-1">
             <div>
-                <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Pengecualian') }}</p>
-                <h3 class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">{{ number_format($openExceptions) }}</h3>
-                <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium mt-0.5 block">{{ __('Membutuhkan Tindakan') }}</span>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{{ __('Pengecualian') }}</p>
+                <h3 class="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-0.5 leading-tight">{{ number_format($openExceptions) }}</h3>
+                <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium block">{{ __('Membutuhkan Tindakan') }}</span>
             </div>
-            <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-100 dark:border-rose-900">
-                <i data-lucide="alert-octagon" class="w-5 h-5"></i>
+            <div class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-100 dark:border-rose-900 shrink-0">
+                <i data-lucide="alert-octagon" class="w-4 h-4"></i>
             </div>
         </div>
     </div>
 
-    <!-- Ringkasan Finansial Ekspor Santos & Omset Freight Logistik (Benang Merah B2B) -->
-    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm text-white">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl font-bold">
-                    ☕
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Ikhtisar Finansial Ekspor Kopi Santos (B2B)</span>
-                        <span class="text-[10px] font-bold text-emerald-300">&bull; T/T Wire Settled</span>
-                    </div>
-                    <p class="text-xs text-slate-300 mt-0.5">Pemantauan nilai komoditas biji kopi Brazil Santos & omset freight logistik global</p>
-                </div>
+    <!-- Ringkasan Finansial Ekspor Global (3 Kartu Padat) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
+            <div>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Nilai Komoditas (FOB)</p>
+                <h3 class="font-mono text-lg font-extrabold text-[#0F382B] dark:text-white mt-0.5 leading-tight">${{ number_format($totalCommodityValue, 2) }}</h3>
+                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium block">T/T Wire Settled &bull; Ekspor B2B</span>
             </div>
-            <div class="flex flex-wrap items-center gap-6 text-xs">
-                <div>
-                    <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Total Nilai Komoditas (FOB)</span>
-                    <span class="font-mono text-base font-extrabold text-white">${{ number_format($totalCommodityValue, 2) }}</span>
-                </div>
-                <div class="hidden sm:block h-8 w-px bg-slate-800"></div>
-                <div>
-                    <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Pendapatan Freight Terkumpul</span>
-                    <span class="font-mono text-base font-extrabold text-cyan-400">${{ number_format($totalFreightRevenue, 2) }}</span>
-                </div>
-                <div class="hidden sm:block h-8 w-px bg-slate-800"></div>
-                <div>
-                    <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Tingkat Settlement Proforma</span>
-                    <div class="flex items-center gap-1.5 mt-0.5">
-                        <span class="font-mono text-base font-extrabold text-emerald-400">{{ $settlementRate }}%</span>
-                        <span class="text-[10px] text-slate-400">({{ $paidInvoicesCount }}/{{ $totalShipments }} Lunas)</span>
-                    </div>
-                </div>
+            <div class="w-8 h-8 rounded-lg bg-[#0F382B]/10 text-[#0F382B] dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+            </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
+            <div>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pendapatan Freight Terkumpul</p>
+                <h3 class="font-mono text-lg font-extrabold text-[#9E3F22] dark:text-amber-400 mt-0.5 leading-tight">${{ number_format($totalFreightRevenue, 2) }}</h3>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium block">Omset Freight Logistik Global</span>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-[#9E3F22]/10 text-[#9E3F22] dark:text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+            </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
+            <div>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Tingkat Settlement Proforma</p>
+                <h3 class="font-mono text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 leading-tight">{{ $settlementRate }}%</h3>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium block">{{ $paidInvoicesCount }}/{{ $totalShipments }} Invoice Lunas</span>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="file-check-2" class="w-4 h-4"></i>
             </div>
         </div>
     </div>
 
     <!-- Charts Row: Donut Chart Status & Line Chart 30 Days Trend -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <!-- Status Breakdown Donut Chart -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+        <div class="p-3.5 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div>
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white">Pengiriman by Status</h2>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">Komposisi tahapan kargo aktif dan selesai</p>
+                <h2 class="text-xs font-bold text-slate-900 dark:text-white">Pengiriman by Status</h2>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Komposisi tahapan kargo aktif dan selesai</p>
             </div>
-            <div class="relative my-4 flex items-center justify-center h-48">
+            <div class="relative my-2 flex items-center justify-center h-36">
                 <canvas id="statusChart"></canvas>
             </div>
-            <div class="grid grid-cols-2 gap-2 text-xs pt-3 border-t border-slate-100 dark:border-slate-800/80">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
                     <span class="text-slate-600 dark:text-slate-300">Dalam Proses: <strong class="text-slate-900 dark:text-white">{{ $statusCounts['IN_TRANSIT'] }}</strong></span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span class="text-slate-600 dark:text-slate-300">Terkirim: <strong class="text-slate-900 dark:text-white">{{ $statusCounts['DELIVERED'] }}</strong></span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                     <span class="text-slate-600 dark:text-slate-300">Dipesan: <strong class="text-slate-900 dark:text-white">{{ $statusCounts['BOOKED'] }}</strong></span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
                     <span class="text-slate-600 dark:text-slate-300">Dijemput: <strong class="text-slate-900 dark:text-white">{{ $statusCounts['PICKED_UP'] }}</strong></span>
                 </div>
             </div>
         </div>
 
         <!-- 30-Day Volume Trend Line Chart -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm lg:col-span-2 flex flex-col justify-between">
+        <div class="p-3.5 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs lg:col-span-2 flex flex-col justify-between">
             <div class="flex items-center justify-between">
                 <div>
-                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tren Pengiriman (30 Hari Terakhir)</h2>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Volume kargo yang dikelola jaringan global CargoTrace</p>
+                    <h2 class="text-xs font-bold text-slate-900 dark:text-white">Tren Pengiriman (30 Hari Terakhir)</h2>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Volume kargo yang dikelola jaringan global CargoTrace</p>
                 </div>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                     Bulan Berjalan
                 </span>
             </div>
-            <div class="my-4 h-56">
+            <div class="my-2 h-36">
                 <canvas id="trendChart"></canvas>
             </div>
-            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                 <span>Rata-rata Harian: <strong>~{{ round($totalShipments / 30, 1) }} kargo/hari</strong></span>
                 <span class="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-medium">
-                    <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                    <i data-lucide="trending-up" class="w-3 h-3"></i>
                     Pertumbuhan stabil
                 </span>
             </div>
@@ -355,65 +368,97 @@
     </div>
 
     <!-- ===== PETA INTERAKTIF 3 MODE ===== -->
-    <div class="rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+    <div class="rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
         <!-- Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between px-5 pt-5 pb-4 border-b border-slate-100 dark:border-slate-800/80 gap-3">
-            <div>
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="globe" class="w-4 h-4 text-cyan-500"></i>
-                    <span>Peta Global Interaktif CargoTrace</span>
-                </h2>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Pemantauan real-time kargo aktif, sebaran pelabuhan, dan kondisi cuaca maritim global</p>
-            </div>
-            <!-- Filter Mode Tabs -->
-            <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="switchMapMode('cargo')" id="btn-cargo"
-                    class="map-mode-btn active px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 flex items-center gap-1.5">
-                    🧭 Pemantau CargoTrace
-                </button>
-                <button onclick="switchMapMode('route')" id="btn-route"
-                    class="map-mode-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 flex items-center gap-1.5">
-                    📍 Route Tracker
-                </button>
-                <button onclick="switchMapMode('weather')" id="btn-weather"
-                    class="map-mode-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 flex items-center gap-1.5">
-                    ⛅ Cuaca Langsung
-                </button>
-                <button onclick="switchMapMode('ports')" id="btn-ports"
-                    class="map-mode-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 flex items-center gap-1.5">
-                    ⚓ Sebaran Pelabuhan
-                </button>
-                <button onclick="switchMapMode('airports')" id="btn-airports"
-                    class="map-mode-btn px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all duration-200 flex items-center gap-1.5">
-                    ✈️ Sebaran Bandara
-                </button>
-                <button onclick="resetMapView()" id="btn-reset"
-                    class="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 flex items-center gap-1.5">
-                    🔄 Reset
-                </button>
-            </div>
+        <div class="px-3.5 py-2.5 border-b border-slate-100 dark:border-slate-800/80">
+            <h2 class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-[#9E3F22]"></i>
+                <span>Peta Global Interaktif CargoTrace</span>
+            </h2>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400">Pemantauan real-time kargo aktif, sebaran pelabuhan, dan kondisi cuaca maritim global</p>
         </div>
 
         <!-- Map Body: 2-column layout -->
-        <div class="flex flex-col lg:flex-row" style="min-height:520px">
+        <div class="flex flex-col lg:flex-row" style="min-height:360px">
             <!-- Left: Map + Status Banner -->
             <div class="flex-1 relative flex flex-col">
-                <!-- Active Mode Banner (Standard for Cargo, Weather, Ports, Airports) -->
-                <div id="map-mode-banner" class="px-3 sm:px-4 py-2 text-xs font-semibold text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all duration-300" style="background:linear-gradient(90deg,#0A1128,#0e3a6e);">
-                    <div class="flex items-center gap-2">
+                <!-- Active Mode Banner (Deep Forest Green) -->
+                <div id="map-mode-banner" class="px-3 py-1.5 text-[11px] font-semibold text-[#FCF9F4] flex items-center justify-between gap-2 transition-all duration-300" style="background:#0F382B;">
+                    <div class="flex items-center gap-1.5">
                         <span id="banner-icon">🧭</span>
                         <span id="banner-text">Mode: Pemantau CargoTrace — Kargo Aktif & Jalur Pengiriman</span>
                     </div>
-                    <!-- Sub-filter moda pengiriman & benua tujuan di mode CargoTrace -->
-                    <div id="cargo-mode-subfilter" class="flex flex-wrap items-center gap-1.5">
-                        <div class="flex items-center gap-1 bg-slate-900/80 p-0.5 rounded-lg border border-slate-700/80">
-                            <button type="button" onclick="setCargoTransportFilter('ALL')" id="filter-cargo-all" class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-600 text-white transition-all">Semua</button>
-                            <button type="button" onclick="setCargoTransportFilter('SEA')" id="filter-cargo-sea" class="px-2 py-0.5 rounded text-[10px] font-semibold text-slate-300 hover:text-white transition-all">🚢 Laut</button>
-                            <button type="button" onclick="setCargoTransportFilter('AIR')" id="filter-cargo-air" class="px-2 py-0.5 rounded text-[10px] font-semibold text-slate-300 hover:text-white transition-all">✈️ Udara</button>
-                            <button type="button" onclick="setCargoTransportFilter('LAND')" id="filter-cargo-land" class="px-2 py-0.5 rounded text-[10px] font-semibold text-slate-300 hover:text-white transition-all">🚚 Mobil / Dekat</button>
+                </div>
+
+                <!-- ROUTE TRACKER 2-STEP INTERACTIVE BANNER -->
+                <div id="route-step-banner" class="hidden px-3 py-1.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-xs transition-all duration-200">
+                    <!-- Kiri: Mode Switcher Pelabuhan Laut vs Bandara Udara -->
+                    <div class="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700">
+                        <button type="button" id="trace-btn-port" onclick="setTraceTransportMode('PORT')"
+                            class="px-2 py-0.5 rounded text-[10px] font-bold transition-all bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-xs flex items-center gap-1">
+                            <span>⚓ Pelabuhan (Laut)</span>
+                        </button>
+                        <button type="button" id="trace-btn-air" onclick="setTraceTransportMode('AIR')"
+                            class="px-2 py-0.5 rounded text-[10px] font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1">
+                            <span>✈️ Bandara (Udara)</span>
+                        </button>
+                    </div>
+
+                    <!-- Tengah: Status Teks Interaktif -->
+                    <div class="text-center font-bold text-xs tracking-tight" id="route-step-text-wrap">
+                        <span id="route-step-text" class="text-purple-600 dark:text-purple-400 font-bold">Step 1: Click Origin Country on map</span>
+                    </div>
+
+                    <!-- Kanan: Tombol Reset -->
+                    <div>
+                        <button type="button" onclick="resetRouteTrackerInteractive()"
+                            class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-xs">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Leaflet Map -->
+                <div id="dashboard-map" class="flex-1 z-10" style="min-height:320px"></div>
+                <!-- Bottom Filter & Mode Bar -->
+                <div id="cargo-mode-subfilter" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#F4EFE6] dark:bg-slate-900/60 border-t border-[#E2DACD] dark:border-slate-800/60">
+                    <!-- Mode Tabs -->
+                    <div class="flex items-center gap-1 flex-wrap">
+                        <button onclick="switchMapMode('cargo')" id="btn-cargo"
+                            class="map-mode-btn active px-2 py-1 text-[11px] font-semibold rounded-md border transition-all duration-200 flex items-center gap-1 whitespace-nowrap">
+                            🧭 Pemantau
+                        </button>
+                        <button onclick="switchMapMode('route')" id="btn-route"
+                            class="map-mode-btn px-2 py-1 text-[11px] font-semibold rounded-md border transition-all duration-200 flex items-center gap-1 whitespace-nowrap">
+                            📍 Route Tracker
+                        </button>
+                        <button onclick="switchMapMode('weather')" id="btn-weather"
+                            class="map-mode-btn px-2 py-1 text-[11px] font-semibold rounded-md border transition-all duration-200 flex items-center gap-1 whitespace-nowrap">
+                            ⛅ Cuaca
+                        </button>
+                        <button onclick="switchMapMode('ports')" id="btn-ports"
+                            class="map-mode-btn px-2 py-1 text-[11px] font-semibold rounded-md border transition-all duration-200 flex items-center gap-1 whitespace-nowrap">
+                            ⚓ Pelabuhan
+                        </button>
+                        <button onclick="switchMapMode('airports')" id="btn-airports"
+                            class="map-mode-btn px-2 py-1 text-[11px] font-semibold rounded-md border transition-all duration-200 flex items-center gap-1 whitespace-nowrap">
+                            ✈️ Bandara
+                        </button>
+                        <button onclick="resetMapView()" id="btn-reset"
+                            class="px-2 py-1 text-[11px] font-medium rounded-md border border-[#E2DACD] dark:border-slate-600 bg-[#FCF9F4] text-[#57524A] dark:text-slate-400 hover:bg-[#E2DACD]/50 dark:hover:bg-slate-800 transition-all duration-200 flex items-center gap-1 whitespace-nowrap">
+                            🔄 Reset
+                        </button>
+                    </div>
+                    <!-- Transport & Continent Filters -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <div class="flex items-center gap-0.5 bg-[#FCF9F4] dark:bg-slate-900/80 p-0.5 rounded-md border border-[#E2DACD] dark:border-slate-700/80">
+                            <button type="button" onclick="setCargoTransportFilter('ALL')" id="filter-cargo-all" class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#0F382B] text-[#FCF9F4] transition-all">Semua</button>
+                            <button type="button" onclick="setCargoTransportFilter('SEA')" id="filter-cargo-sea" class="px-2 py-0.5 rounded text-[11px] font-semibold text-[#57524A] dark:text-slate-300 hover:text-[#0F382B] transition-all">🚢 Laut</button>
+                            <button type="button" onclick="setCargoTransportFilter('AIR')" id="filter-cargo-air" class="px-2 py-0.5 rounded text-[11px] font-semibold text-[#57524A] dark:text-slate-300 hover:text-[#0F382B] transition-all">✈️ Udara</button>
+                            <button type="button" onclick="setCargoTransportFilter('LAND')" id="filter-cargo-land" class="px-2 py-0.5 rounded text-[11px] font-semibold text-[#57524A] dark:text-slate-300 hover:text-[#0F382B] transition-all">🚚 Mobil</button>
                         </div>
                         <select id="filter-cargo-continent" onchange="setCargoContinentFilter(this.value)" title="Filter Benua Tujuan"
-                            class="bg-slate-900/90 text-white text-[10px] font-semibold px-2 py-1 rounded-lg border border-slate-700/80 focus:outline-none focus:ring-1 focus:ring-cyan-400 cursor-pointer">
+                            class="bg-[#FCF9F4] dark:bg-slate-900/90 text-[#0F382B] dark:text-white text-[11px] font-semibold px-2 py-1 rounded-md border border-[#E2DACD] dark:border-slate-700/80 focus:outline-none focus:ring-1 focus:ring-[#0F382B] cursor-pointer">
                             <option value="ALL">🌍 Semua Benua</option>
                             <option value="ASIA">🌏 Asia</option>
                             <option value="EUROPE">🌍 Eropa</option>
@@ -423,67 +468,24 @@
                         </select>
                     </div>
                 </div>
-
-                <!-- ROUTE TRACKER 2-STEP INTERACTIVE BANNER (Ref Screenshot 1 & 2: media_1794417156910_bd4e5b31.jpg & media_1794417172832_e6df78b9.jpg) -->
-                <div id="route-step-banner" class="hidden px-4 py-2 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shadow-xs transition-all duration-200">
-                    <!-- Kiri: Mode Switcher Pelabuhan Laut vs Bandara Udara -->
-                    <div class="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
-                        <button type="button" id="trace-btn-port" onclick="setTraceTransportMode('PORT')"
-                            class="px-2.5 py-1 rounded-md text-[11px] font-bold transition-all bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-xs flex items-center gap-1">
-                            <span>⚓ Pelabuhan (Laut)</span>
-                        </button>
-                        <button type="button" id="trace-btn-air" onclick="setTraceTransportMode('AIR')"
-                            class="px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1">
-                            <span>✈️ Bandara (Udara)</span>
-                        </button>
-                    </div>
-
-                    <!-- Tengah: Status Teks Interaktif Persis Screenshot (Step 1 -> Step 2 -> Route Analyzed) -->
-                    <div class="text-center font-bold text-xs sm:text-sm tracking-tight" id="route-step-text-wrap">
-                        <span id="route-step-text" class="text-purple-600 dark:text-purple-400 font-bold">Step 1: Click Origin Country on map</span>
-                    </div>
-
-                    <!-- Kanan: Tombol Reset Persis Screenshot -->
-                    <div>
-                        <button type="button" onclick="resetRouteTrackerInteractive()"
-                            class="px-3.5 py-1 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-xs">
-                            Reset
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Leaflet Map -->
-                <div id="dashboard-map" class="flex-1 z-10" style="min-height:460px"></div>
-                <!-- Legend -->
-                <div id="map-legend" class="flex items-center gap-4 px-4 py-2 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-100 dark:border-slate-800/60 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block border border-white"></span>Hub Asal (Santos Brazil)</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block border border-white"></span>Pelabuhan / Bandara Transit</span>
-                    <span class="flex items-center gap-1.5"><span class="text-sm leading-none">📍</span>Alamat Pengantaran Mobil (Last-Mile)</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-cyan-600 inline-flex items-center justify-center text-[9px] text-white">🚢</span>Kapal Laut</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-sky-500 inline-flex items-center justify-center text-[9px] text-white">✈️</span>Pesawat Udara</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-amber-500 inline-flex items-center justify-center text-[9px] text-white">🚚</span>Mobil Paket</span>
-                    <span class="flex items-center gap-1.5"><span class="w-5 h-0.5 bg-cyan-500 inline-block"></span>Jalur Ditempuh</span>
-                    <span class="flex items-center gap-1.5"><span class="w-5 h-0.5 border-b border-dashed border-cyan-400 inline-block"></span>Estimasi Sisa Rute</span>
-                    <span class="flex items-center gap-1.5"><span class="w-5 h-0.5 border-b border-dashed border-amber-500 inline-block"></span>Rute Mobil Kurir</span>
-                </div>
             </div>
 
             <!-- Right: Search Country Panel -->
-            <div class="w-full lg:w-72 border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-slate-800 flex flex-col">
-                <div class="px-4 pt-4 pb-3 border-b border-slate-100 dark:border-slate-800">
-                    <div class="flex items-center gap-2 mb-2">
-                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400"></i>
-                        <span class="text-xs font-bold text-slate-700 dark:text-slate-200">Cari Negara</span>
+            <div class="w-full lg:w-56 border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-slate-800 flex flex-col">
+                <div class="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-1.5 mb-1.5">
+                        <i data-lucide="search" class="w-3 h-3 text-slate-400"></i>
+                        <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Cari Negara</span>
                     </div>
                     <input type="text" id="country-search-input" oninput="filterCountriesList()"
                         placeholder="Ketik nama negara..."
-                        class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500">
+                        class="w-full px-2.5 py-1 text-xs rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500">
                 </div>
                 <!-- Country Selected Card -->
-                <div id="selected-country-card" class="hidden mx-3 mt-3 p-3 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 text-xs shadow-xs">
-                    <div class="flex items-center gap-2.5 mb-1.5">
-                        <img id="selected-flag-img" src="" alt="" class="w-7 h-5 object-cover rounded shadow-xs border border-slate-200 dark:border-slate-700">
-                        <span id="selected-name" class="font-bold text-slate-800 dark:text-white text-sm"></span>
+                <div id="selected-country-card" class="hidden mx-2.5 mt-2 p-2 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 text-[11px] shadow-xs">
+                    <div class="flex items-center gap-2 mb-1">
+                        <img id="selected-flag-img" src="" alt="" class="w-5 h-3.5 object-cover rounded shadow-xs border border-slate-200 dark:border-slate-700">
+                        <span id="selected-name" class="font-bold text-slate-800 dark:text-white text-xs"></span>
                     </div>
                     <div class="text-slate-600 dark:text-slate-400">
                         <span class="font-semibold text-slate-700 dark:text-slate-300">Hub Utama:</span>
@@ -495,11 +497,11 @@
                     </div>
                 </div>
                 <!-- Scrollable Country List -->
-                <div class="flex-1 overflow-y-auto" style="max-height:400px">
+                <div class="flex-1 overflow-y-auto" style="max-height:285px">
                     <ul id="country-list" class="divide-y divide-slate-100 dark:divide-slate-800">
                         @foreach($countriesList as $country)
                         @php $isoLower = strtolower(str_replace('_EAST', '', $country['code'])); @endphp
-                        <li class="country-item px-4 py-2.5 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
+                        <li class="country-item px-3 py-1.5 flex items-center gap-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
                             data-name="{{ $country['name'] }}"
                             data-code="{{ $country['code'] }}"
                             data-lat="{{ $country['lat'] }}"
@@ -508,14 +510,14 @@
                             data-iso="{{ $isoLower }}"
                             data-hub="{{ $country['hub'] }}"
                             onclick="focusCountry(this)">
-                            <div class="w-6 h-4 rounded overflow-hidden shadow-xs border border-slate-200 dark:border-slate-700 flex-shrink-0 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+                            <div class="w-5 h-3.5 rounded-xs overflow-hidden border border-slate-200 dark:border-slate-700 flex-shrink-0 bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                                 <img src="https://flagcdn.com/w40/{{ $isoLower }}.png"
                                      alt="{{ $country['name'] }}"
                                      class="w-full h-full object-cover"
                                      onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
-                                <span class="text-xs hidden">{{ $country['flag'] }}</span>
+                                <span class="text-[10px] hidden">{{ $country['flag'] }}</span>
                             </div>
-                            <span class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate">{{ $country['name'] }}</span>
+                            <span class="text-[11px] font-medium text-slate-700 dark:text-slate-200 truncate">{{ $country['name'] }}</span>
                         </li>
                         @endforeach
                     </ul>
@@ -525,66 +527,66 @@
     </div>
 
     <!-- Bottom Row: Recent Activities & Carrier Performance -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <!-- Recent Shipment Activities -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800/80">
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="activity" class="w-4 h-4 text-cyan-500"></i>
+        <div class="p-3.5 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+                <h2 class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-500"></i>
                     <span>Aktivitas Pengiriman Terbaru</span>
                 </h2>
-                <a href="{{ route('admin.tracking.index') }}" class="text-xs text-cyan-600 dark:text-cyan-400 hover:underline font-medium">Lihat Semua</a>
+                <a href="{{ route('admin.tracking.index') }}" class="text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline font-medium">Lihat Semua</a>
             </div>
-            <div class="mt-4 space-y-3">
+            <div class="mt-2.5 space-y-1.5">
                 @forelse($recentActivities as $event)
-                    <div class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
-                        <div class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <i data-lucide="git-commit" class="w-4 h-4"></i>
+                    <div class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900/50 transition-colors">
+                        <div class="w-7 h-7 rounded-md bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <i data-lucide="git-commit" class="w-3.5 h-3.5"></i>
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-2">
-                                <a href="{{ route('admin.shipments.show', $event->shipment_id) }}" class="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline">
+                                <a href="{{ route('admin.shipments.show', $event->shipment_id) }}" class="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 hover:underline">
                                     {{ $event->shipment->shipment_number ?? 'CT-SHIP' }}
                                 </a>
                                 <span class="text-[10px] text-slate-400">{{ $event->event_time->diffForHumans() }}</span>
                             </div>
-                            <p class="text-xs text-slate-700 dark:text-slate-300 font-medium truncate">{{ $event->description }}</p>
-                            <span class="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
-                                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                            <p class="text-[11px] text-slate-700 dark:text-slate-300 font-medium truncate">{{ $event->description }}</p>
+                            <span class="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-2.5 h-2.5"></i>
                                 {{ $event->location->name ?? ($event->location_name_custom ?? 'Checkpoint') }}
                             </span>
                         </div>
                     </div>
                 @empty
-                    <p class="text-xs text-slate-400 py-4 text-center">Belum ada aktivitas tracking tercatat.</p>
+                    <p class="text-xs text-slate-400 py-3 text-center">Belum ada aktivitas tracking tercatat.</p>
                 @endforelse
             </div>
         </div>
 
         <!-- Carrier Overview -->
-        <div class="p-5 rounded-2xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-sm">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800/80">
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="truck" class="w-4 h-4 text-cyan-500"></i>
+        <div class="p-3.5 rounded-xl bg-white dark:bg-[#0A1128] border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800/80">
+                <h2 class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <i data-lucide="truck" class="w-3.5 h-3.5 text-cyan-500"></i>
                     <span>Ekspedisi Mitra Global</span>
                 </h2>
-                <a href="{{ route('admin.carriers.index') }}" class="text-xs text-cyan-600 dark:text-cyan-400 hover:underline font-medium">Kelola Ekspedisi</a>
+                <a href="{{ route('admin.carriers.index') }}" class="text-[11px] text-cyan-600 dark:text-cyan-400 hover:underline font-medium">Kelola Ekspedisi</a>
             </div>
-            <div class="mt-4 space-y-3">
+            <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
                 @foreach($carriers as $carrier)
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-lg bg-blue-600 text-white font-extrabold text-xs flex items-center justify-center tracking-wider">
+                    <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-7 h-7 rounded-md bg-blue-600 text-white font-extrabold text-[10px] flex items-center justify-center tracking-wider shrink-0">
                                 {{ $carrier->code }}
                             </span>
-                            <div>
-                                <h3 class="text-xs font-bold text-slate-900 dark:text-white">{{ $carrier->name }}</h3>
-                                <p class="text-[10px] text-slate-400">{{ $carrier->country }} &bull; {{ $carrier->contact_email }}</p>
+                            <div class="min-w-0">
+                                <h3 class="text-xs font-bold text-slate-900 dark:text-white truncate">{{ $carrier->name }}</h3>
+                                <p class="text-[10px] text-slate-400 truncate">{{ $carrier->country }}</p>
                             </div>
                         </div>
-                        <div class="text-right">
+                        <div class="text-right pl-2 shrink-0">
                             <span class="text-xs font-extrabold text-slate-900 dark:text-white">{{ $carrier->shipments_count }}</span>
-                            <span class="block text-[10px] text-slate-400">Pengiriman</span>
+                            <span class="block text-[9px] text-slate-400">Kargo</span>
                         </div>
                     </div>
                 @endforeach
@@ -755,7 +757,7 @@
                                 {{ $statusCounts['PICKED_UP'] ?? 0 }},
                                 {{ $statusCounts['CREATED'] ?? 0 }}
                             ],
-                            backgroundColor: ['#00A8E8', '#10B981', '#3B82F6', '#6366F1', '#94A3B8'],
+                            backgroundColor: ['#0F382B', '#3E6B48', '#C68B2C', '#9E3F22', '#A8A29E'],
                             borderWidth: 0,
                             hoverOffset: 4
                         }]
@@ -1014,42 +1016,36 @@
         // ── MODE BUTTON STYLES ──────────────────────────────────
         function updateModeButtons(mode) {
             document.querySelectorAll('.map-mode-btn').forEach(btn => {
-                btn.classList.remove(
-                    'bg-cyan-600','text-white','border-cyan-600',
-                    'bg-amber-500','border-amber-500',
-                    'bg-purple-600','border-purple-600',
-                    'bg-sky-600','border-sky-600'
-                );
-                btn.classList.add('border-slate-300','text-slate-500','bg-white');
-                btn.style.backgroundColor = '';
-                btn.style.color = '';
-                btn.style.borderColor = '';
+                btn.classList.remove('active');
+                btn.style.backgroundColor = '#FCF9F4';
+                btn.style.color = '#57524A';
+                btn.style.borderColor = '#E2DACD';
             });
             const activeMap = {
-                'cargo':    { id: 'btn-cargo',    bg:'#0e6ba8', border:'#0e6ba8' },
-                'route':    { id: 'btn-route',    bg:'#0284c7', border:'#0284c7' },
-                'weather':  { id: 'btn-weather',  bg:'#d97706', border:'#d97706' },
-                'ports':    { id: 'btn-ports',    bg:'#7c3aed', border:'#7c3aed' },
-                'airports': { id: 'btn-airports', bg:'#0284c7', border:'#0284c7' }
+                'cargo':    { id: 'btn-cargo',    bg:'#0F382B', border:'#0F382B' },
+                'route':    { id: 'btn-route',    bg:'#9E3F22', border:'#9E3F22' },
+                'weather':  { id: 'btn-weather',  bg:'#C68B2C', border:'#C68B2C' },
+                'ports':    { id: 'btn-ports',    bg:'#3E6B48', border:'#3E6B48' },
+                'airports': { id: 'btn-airports', bg:'#0F382B', border:'#0F382B' }
             };
             if (activeMap[mode]) {
                 const btn = document.getElementById(activeMap[mode].id);
                 if (btn) {
-                    btn.classList.remove('border-slate-300','text-slate-500');
+                    btn.classList.add('active');
                     btn.style.backgroundColor = activeMap[mode].bg;
                     btn.style.borderColor = activeMap[mode].border;
-                    btn.style.color = '#fff';
+                    btn.style.color = '#FCF9F4';
                 }
             }
         }
 
         // ── BANNER UPDATE ───────────────────────────────────────
         const banners = {
-            cargo:    { icon:'🧭', text:'Mode: Pemantau CargoTrace — Kargo Aktif & Jalur Pengiriman Global', bg:'linear-gradient(90deg,#0A1128,#0e3a6e)' },
-            route:    { icon:'📍', text:'Mode: Route Tracker — Pelacakan Rute Maritim Global Interaktif & Titik Waypoint Antar Benua', bg:'linear-gradient(90deg,#0c4a6e,#0284c7)' },
-            weather:  { icon:'⛅', text:'Mode: Cuaca Langsung — 60+ Titik Cuaca Maritim Terkalibrasi & Evaluasi Risiko Badai', bg:'linear-gradient(90deg,#431407,#92400e)' },
-            ports:    { icon:'⚓', text:'Mode: Sebaran Pelabuhan — Data Pelabuhan Maritim Dunia Merata Global (ArcGIS Live WPI FeatureServer)', bg:'linear-gradient(90deg,#2e1065,#5b21b6)' },
-            airports: { icon:'✈️', text:'Mode: Sebaran Bandara Kargo Global — 60+ Hub Kargo Udara Internasional (FreeAirportDB Live)', bg:'linear-gradient(90deg,#075985,#0284c7)' }
+            cargo:    { icon:'🧭', text:'Mode: Pemantau CargoTrace — Kargo Aktif & Jalur Pengiriman Global', bg:'#0F382B' },
+            route:    { icon:'📍', text:'Mode: Route Tracker — Pelacakan Rute Maritim Global Interaktif & Titik Waypoint Antar Benua', bg:'#9E3F22' },
+            weather:  { icon:'⛅', text:'Mode: Cuaca Langsung — 60+ Titik Cuaca Maritim Terkalibrasi & Evaluasi Risiko Badai', bg:'#8C5E14' },
+            ports:    { icon:'⚓', text:'Mode: Sebaran Pelabuhan — Data Pelabuhan Maritim Dunia Merata Global (ArcGIS Live WPI FeatureServer)', bg:'#2D4F36' },
+            airports: { icon:'✈️', text:'Mode: Sebaran Bandara Kargo Global — 60+ Hub Kargo Udara Internasional (FreeAirportDB Live)', bg:'#0F382B' }
         };
         function updateBanner(mode) {
             const b = banners[mode];
@@ -1430,14 +1426,14 @@
                         </div>
                     </div>
 
-                    <!-- Komoditas Kopi Brazil Santos -->
-                    <div style="background:#fef3c7; border:1px solid #fde68a; padding:7px 10px; border-radius:8px; font-size:11px; margin-bottom:8px;">
-                        <div style="font-weight:800; color:#92400e; display:flex; align-items:center; gap:4px;">
-                            <span>☕</span>
-                            <span>${s.coffee_variety || s.cargo_type || 'Kopi Brazil Santos Specialty'}</span>
+                    <!-- Komoditas Kargo Global -->
+                    <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:7px 10px; border-radius:8px; font-size:11px; margin-bottom:8px;">
+                        <div style="font-weight:800; color:#0F382B; display:flex; align-items:center; gap:4px;">
+                            <span>📦</span>
+                            <span>${s.cargo_type || 'Kargo Multi-Komoditas'}</span>
                         </div>
-                        <div style="font-size:10px; color:#78350f; margin-top:2px;">
-                            Grade: <b>${s.coffee_grade || 'Specialty Grade 1 (SCA 84+)'}</b> &bull; Total: <b>${parseFloat(s.weight || 0).toLocaleString()} kg</b>
+                        <div style="font-size:10px; color:#475569; margin-top:2px;">
+                            Kategori: <b>${s.hs_code || 'General Freight'}</b> &bull; Total: <b>${parseFloat(s.weight || 0).toLocaleString()} kg</b>
                         </div>
                     </div>
 
@@ -1471,7 +1467,7 @@
                                 ${s.delivery_district ? s.delivery_district + ', ' : ''}${s.delivery_city || ''} (${s.delivery_country || ''})
                             </div>
                             <div style="font-size:10px; color:#b45309; margin-top:2px;">
-                                Armada: <b>${s.courier_name || 'Mobil Kurir Kopi Santos'}</b> &bull; ${s.courier_vehicle || 'Van Kurir'}
+                                Armada: <b>${s.courier_name || 'Mobil Kurir CargoTrace'}</b> &bull; ${s.courier_vehicle || 'Van Kurir'}
                             </div>
                         </div>` : ''}
                         ${curLoc && !s.delivery_address ? `
