@@ -421,7 +421,7 @@
                 <!-- Leaflet Map -->
                 <div id="dashboard-map" class="flex-1 z-10" style="min-height:320px"></div>
                 <!-- Bottom Filter & Mode Bar -->
-                <div id="cargo-mode-subfilter" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#F4EFE6] dark:bg-slate-900/60 border-t border-[#E2DACD] dark:border-slate-800/60">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#F4EFE6] dark:bg-slate-900/60 border-t border-[#E2DACD] dark:border-slate-800/60">
                     <!-- Mode Tabs -->
                     <div class="flex items-center gap-1 flex-wrap">
                         <button onclick="switchMapMode('cargo')" id="btn-cargo"
@@ -449,8 +449,8 @@
                             🔄 Reset
                         </button>
                     </div>
-                    <!-- Transport & Continent Filters -->
-                    <div class="flex items-center gap-1.5 flex-wrap">
+                    <!-- Transport & Continent Filters (Only visible in Cargo mode) -->
+                    <div id="cargo-mode-subfilter" class="flex items-center gap-1.5 flex-wrap">
                         <div class="flex items-center gap-0.5 bg-[#FCF9F4] dark:bg-slate-900/80 p-0.5 rounded-md border border-[#E2DACD] dark:border-slate-700/80">
                             <button type="button" onclick="setCargoTransportFilter('ALL')" id="filter-cargo-all" class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#0F382B] text-[#FCF9F4] transition-all">Semua</button>
                             <button type="button" onclick="setCargoTransportFilter('SEA')" id="filter-cargo-sea" class="px-2 py-0.5 rounded text-[11px] font-semibold text-[#57524A] dark:text-slate-300 hover:text-[#0F382B] transition-all">🚢 Laut</button>
