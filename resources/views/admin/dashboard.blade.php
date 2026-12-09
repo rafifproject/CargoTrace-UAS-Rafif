@@ -1091,7 +1091,8 @@
                        <span class="flex items-center gap-1.5 text-slate-400">Klik marker untuk melihat profil bandara & kapasitas</span>`
         };
         function updateLegend(mode) {
-            document.getElementById('map-legend').innerHTML = legends[mode];
+            const el = document.getElementById('map-legend');
+            if (el) el.innerHTML = legends[mode];
         }
 
         // ── HELPER: CURVED PATH GENERATOR (Natural Geodesic Arc with Lane Separation) ───
