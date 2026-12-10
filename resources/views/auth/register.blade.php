@@ -100,20 +100,15 @@
                             </linearGradient>
                         </defs>
                         <polygon points="60,24 88,40 60,56 32,40" fill="url(#cubeTopReg)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
-                        <polygon points="32,40 60,56 60,88 32,72" fill="url(#cubeLeftReg)" stroke="#0284C7" stroke-width="2.5" stroke-linejoin="round"/>
-                        <polygon points="60,56 88,40 88,72 60,88" fill="url(#cubeRightReg)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
-                        <line x1="60" y1="56" x2="60" y2="88" stroke="#38BDF8" stroke-width="2"/>
-                        <path d="M 16,84 C 18,98 52,106 82,90 C 98,82 106,68 102,52 C 100,44 94,38 88,34" 
-                              fill="none" stroke="url(#orbitGlowReg)" stroke-width="4.5" stroke-linecap="round"/>
-                        <g transform="translate(90, 48) rotate(-42)">
-                            <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
-                        </g>
-                        <g transform="translate(100, 36) rotate(-42) scale(0.85)">
-                            <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="0.8"/>
-                        </g>
                     </svg>
                 </div>
                 <div class="font-outfit">
+                    <div class="mb-2">
+                        <a href="{{ url('/') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-cyan-300 transition-colors px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/60">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                            <span>{{ __('Kembali ke Beranda') }}</span>
+                        </a>
+                    </div>
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-none">
                         Cargo<span class="text-[#00C2FF]">Trace</span>
                     </h1>
