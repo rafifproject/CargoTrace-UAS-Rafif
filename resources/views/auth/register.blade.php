@@ -66,10 +66,6 @@
 </head>
 <body class="h-full min-h-screen flex flex-col justify-between bg-global-logistics relative overflow-x-hidden">
 
-    {{-- Subtle Top & Left Atmospheric Gradient for Crisp Readability --}}
-    <div class="fixed inset-0 pointer-events-none z-0"
-         style="background: linear-gradient(95deg, rgba(244, 239, 230, 0.88) 0%, rgba(244, 239, 230, 0.56) 38%, rgba(244, 239, 230, 0.14) 70%, rgba(15, 56, 43, 0.08) 100%);"></div>
-
     {{-- TOP HEADER BAR (Matches Login Page 90%) --}}
     <header class="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-5 sm:pt-6 flex items-center justify-between">
         <div class="flex items-center gap-3">
@@ -109,7 +105,7 @@
     </header>
 
     {{-- MAIN CONTENT: Split Left Brand Copy + Right Ivory Register Card --}}
-    <main class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-6 sm:py-8 flex-1 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12">
+    <main class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-3 sm:py-4 flex-1 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 lg:-mt-6">
 
         {{-- LEFT COLUMN --}}
         <div class="w-full lg:flex-1 max-w-xl flex flex-col justify-center items-start text-left">
