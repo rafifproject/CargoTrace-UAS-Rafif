@@ -141,11 +141,12 @@
 
                 {{-- Language Selector Pill --}}
                 <div class="flex justify-end mb-2">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-600/60 bg-slate-800/80 text-xs text-white cursor-pointer hover:border-slate-500 transition-colors">
-                        <span class="text-xs">🇮🇩</span>
-                        <span class="font-semibold text-slate-200 text-xs">ID</span>
-                        <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
-                    </div>
+                    <a href="{{ route('locale.switch', app()->getLocale() === 'en' ? 'id' : 'en') }}"
+                       class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-600/60 bg-slate-800/80 text-xs text-white cursor-pointer hover:border-cyan-400 hover:text-cyan-300 transition-colors">
+                        <span class="text-xs">{{ app()->getLocale() === 'en' ? '🇺🇸' : '🇮🇩' }}</span>
+                        <span class="font-semibold text-slate-200 text-xs">{{ strtoupper(app()->getLocale()) }}</span>
+                        <i data-lucide="refresh-cw" class="w-3 h-3 text-slate-400"></i>
+                    </a>
                 </div>
 
                 {{-- Card Header --}}
