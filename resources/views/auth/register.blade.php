@@ -78,29 +78,30 @@
         {{-- LEFT COLUMN: Glowing 3D Logo & Brand Presentation --}}
         <div class="w-full lg:flex-1 max-w-lg xl:max-w-xl flex flex-col justify-center items-start text-left">
             <div class="flex items-center gap-4 sm:gap-5 mb-3 sm:mb-4">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-22 lg:h-22 flex-shrink-0 drop-shadow-[0_0_25px_rgba(0,194,255,0.6)]">
-                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
-                        <defs>
-                            <linearGradient id="cubeTopReg" x1="60" y1="20" x2="60" y2="55" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38BDF8"/>
-                                <stop offset="100%" stop-color="#0284C7"/>
-                            </linearGradient>
-                            <linearGradient id="cubeLeftReg" x1="25" y1="40" x2="60" y2="95" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0369A1"/>
-                                <stop offset="100%" stop-color="#075985"/>
-                            </linearGradient>
-                            <linearGradient id="cubeRightReg" x1="60" y1="40" x2="95" y2="95" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#0284C7"/>
-                                <stop offset="100%" stop-color="#0369A1"/>
-                            </linearGradient>
-                            <linearGradient id="orbitGlowReg" x1="10" y1="85" x2="110" y2="35" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.9"/>
-                                <stop offset="70%" stop-color="#00A8E8" stop-opacity="0.9"/>
-                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <polygon points="60,24 88,40 60,56 32,40" fill="url(#cubeTopReg)" stroke="#38BDF8" stroke-width="2.5" stroke-linejoin="round"/>
-                    </svg>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 relative flex-shrink-0 flex items-center justify-center" style="perspective: 600px;">
+                    <div class="relative w-11 h-11 sm:w-12 sm:h-12" style="transform-style: preserve-3d; transform: rotateX(-22deg) rotateY(35deg);">
+                        <div class="absolute inset-0 bg-sky-400/90 border border-sky-300/80" style="transform: translateZ(22px);"></div>
+                        <div class="absolute inset-0 bg-sky-700/90 border border-sky-400/60" style="transform: rotateY(180deg) translateZ(22px);"></div>
+                        <div class="absolute inset-0 bg-sky-600/90 border border-sky-300/70" style="transform: rotateY(90deg) translateZ(22px);"></div>
+                        <div class="absolute inset-0 bg-sky-800/90 border border-sky-400/60" style="transform: rotateY(-90deg) translateZ(22px);"></div>
+                        <div class="absolute inset-0 bg-sky-300/90 border border-sky-200/90" style="transform: rotateX(90deg) translateZ(22px);"></div>
+                        <div class="absolute inset-0 bg-sky-900/90 border border-sky-500/60" style="transform: rotateX(-90deg) translateZ(22px);"></div>
+                        <div class="absolute -inset-4 pointer-events-none" style="transform: rotateX(68deg) rotateY(-18deg); transform-style: preserve-3d;">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-[0_0_8px_rgba(0,194,255,0.65)]">
+                                <defs>
+                                    <linearGradient id="reg3dOrbit" x1="8" y1="88" x2="112" y2="28" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#00F0FF"/>
+                                        <stop offset="50%" stop-color="#00A8E8"/>
+                                        <stop offset="100%" stop-color="#38BDF8"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#reg3dOrbit)" stroke-width="5"/>
+                                <g transform="translate(99, 38) rotate(-38) scale(1.1)">
+                                    <path d="M0,0 L12,-4 L10,0 L14,3 L10,3 L8,6 L6,6 L7,2 L2,2 Z" fill="#00F0FF" stroke="#FFFFFF" stroke-width="0.8"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
                 <div class="font-outfit">
                     <div class="mb-2">
