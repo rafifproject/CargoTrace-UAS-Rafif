@@ -2181,7 +2181,7 @@
                     <div class="p-2.5 rounded-lg border text-xs space-y-1" style="background: rgba(255,255,255,0.04); border-color: var(--nav-border)">
                         <div class="font-bold" style="color: var(--text-heading)">Final Project UAS</div>
                         <div class="text-[11px]" style="color: var(--text-body)">Pemrograman Web Berbasis Framework</div>
-                        <div class="text-[10px]" style="color: var(--text-muted)">Teknik Informatika &mdash; Universitas Sriwijaya (UNSRI)</div>
+                        <div class="text-[10px]" style="color: var(--text-muted)">Sistem Informasi &mdash; Universitas Malikussaleh (UNIMAL)</div>
                     </div>
                 </div>
 
